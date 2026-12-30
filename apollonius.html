@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿氏圆全维度交互图解 — 初中几何核心专题</title>
+  <style id="standalone-theme-css">
+    /* ==================== 100% 离线自包含主题变量（亮色 / 暗色） ==================== */
+    :root {
+      color-scheme: light;
+      --background: #f3f6fb;
+      --content: #f8fafd;
+      --card: #ffffff;
+      --border: #d4dce8;
+      --card-border: #e5ebf3;
+      --foreground: #0f172a;
+      --muted-foreground: #526075;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #e11d48;
+      --chart-2: #0284c7;
+      --chart-3: #7c3aed;
+      --chart-4: #9333ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #0b1120;
+        --content: #111827;
+        --card: #162033;
+        --border: #334155;
+        --card-border: #253249;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1120;
+        --secondary: #1e293b;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #fb7185;
+        --chart-2: #38bdf8;
+        --chart-3: #a78bfa;
+        --chart-4: #c084fc;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0b1120;
+      --content: #111827;
+      --card: #162033;
+      --border: #334155;
+      --card-border: #253249;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1120;
+      --secondary: #1e293b;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #fb7185;
+      --chart-2: #38bdf8;
+      --chart-3: #a78bfa;
+      --chart-4: #c084fc;
+    }
+
+    /* ==================== 基础重置与排版 ==================== */
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    h1, h2, h3, p, ol, ul, li { margin: 0; }
+    h1 { line-height: 1.3; }
+    button, input, select { font-family: inherit; }
+    button {
+      color: inherit;
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .theme-toggle-btn:hover {
+      background-color: var(--secondary);
+      border-color: var(--primary);
+    }
+    table th, table td { vertical-align: top; }
+    details summary { list-style-position: inside; }
+
+    /* ==================== 原生布局与实用类（零 CDN 依赖） ==================== */
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    .space-y-0\.5 > * + * { margin-top: 0.125rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mr-0\.5 { margin-right: 0.125rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pl-2 { padding-left: 0.5rem; }
+    .pl-4 { padding-left: 1rem; }
+    .pr-2 { padding-right: 0.5rem; }
+
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-7 { width: 1.75rem; }
+    .w-20 { width: 5rem; }
+    .w-full { width: 100%; }
+    .max-w-6xl { max-width: 72rem; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[120px\] { min-width: 120px; }
+    .min-w-\[360px\] { min-width: 360px; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-7 { height: 1.75rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .cursor-pointer { cursor: pointer; }
+    .list-disc { list-style-type: disc; }
+    .border-collapse { border-collapse: collapse; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+
+    .text-xs { font-size: 0.75rem; line-height: 1.125rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.35rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.625rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .border { border-width: 1px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-dashed { border-style: dashed; }
+
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--content\)\] { background-color: var(--content); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+
+    .divide-y > * + * { border-top-width: 1px; border-top-style: solid; }
+    .divide-\[var\(--card-border\)\] > * + * { border-top-color: var(--card-border); }
+
+    .hover\:bg-\[var\(--secondary\)\]:hover { background-color: var(--secondary); }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .transition-all { transition: all 0.16s ease; }
+    .duration-75 { transition-duration: 75ms; }
+
+    /* 细腻卡片阴影 */
+    header.bg-\[var\(--card\)\],
+    section > .bg-\[var\(--card\)\],
+    section .grid > .bg-\[var\(--card\)\],
+    section .space-y-4 > .bg-\[var\(--card\)\] {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    /* 响应式断点 */
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.35rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+  </style>
+  <style>
+    /* 基础交互与 SVG 辅助样式，严格使用主题语义变量 */
+    * { box-sizing: border-box; }
+    svg {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      display: block;
+    }
+    .svg-label {
+      font-size: 13px;
+      font-weight: 700;
+      paint-order: stroke;
+      stroke: var(--card);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+    .svg-label-sm {
+      font-size: 12px;
+      font-weight: 600;
+      paint-order: stroke;
+      stroke: var(--card);
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    .drag-handle {
+      cursor: grab;
+      transition: transform 0.12s ease;
+    }
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.55; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.1s ease-out infinite;
+      pointer-events: none;
+    }
+    .tab-btn {
+      position: relative;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .step-btn {
+      transition: all 0.16s ease;
+    }
+    .step-btn[data-active="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+      font-size: 0.9em;
+    }
+    .math-frac > span:first-child {
+      border-bottom: 1.25px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .math-frac > span:last-child {
+      padding: 1px 3px 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .formula-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    /* 柔和切换动画 */
+    .panel-fade {
+      animation: panelFade 0.2s ease-out;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* 自定义开关 */
+    .chip-toggle[data-on="true"] {
+      background-color: var(--secondary);
+      border-color: var(--primary);
+      color: var(--foreground);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- 顶部标题栏 -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--primary)] border border-[var(--card-border)]">初中几何压轴专题</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">可拖拽动态 SVG 实验</span>
+            <button id="theme-toggle-btn" type="button" class="theme-toggle-btn" title="切换亮色 / 暗色主题">🌙 暗色</button>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">阿氏圆（阿波罗尼斯圆）全维度交互图解</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">从轨迹定理、严谨证明，到中考最值“母子相似”构造、经典母题与胡不归对比，一站式看懂。</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] shrink-0 bg-[var(--content)] border border-[var(--card-border)] rounded-xl px-3 py-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span>
+          <span>核心口诀：<strong class="text-[var(--foreground)]">一连半径算比值，二构母子找定点，三化折线连直线</strong></span>
+        </div>
+      </div>
+
+      <!-- 主导航 Tab 栏 -->
+      <nav id="main-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 border-t border-[var(--card-border)]" role="tablist">
+        <button type="button" role="tab" data-tab="theorem" aria-selected="true" class="tab-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          1. 定理与动态轨迹
+        </button>
+        <button type="button" role="tab" data-tab="proof" aria-selected="false" class="tab-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          2. 三大证明剖析
+        </button>
+        <button type="button" role="tab" data-tab="similarity" aria-selected="false" class="tab-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          3. 核心转化：母子相似
+        </button>
+        <button type="button" role="tab" data-tab="examples" aria-selected="false" class="tab-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          4. 中考母题实战 (3题)
+        </button>
+        <button type="button" role="tab" data-tab="compare" aria-selected="false" class="tab-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          5. 阿氏圆 vs 胡不归 &amp; 防坑
+        </button>
+      </nav>
+    </header>
+
+    <!-- ======================== 模块 1：定理与动态轨迹 ======================== -->
+    <section id="panel-theorem" class="panel-fade space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 左侧 SVG 交互画布 -->
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 flex flex-col gap-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div class="text-sm font-bold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[var(--primary)]"></span>
+              动态阿氏圆轨迹探索器
+              <span class="text-xs font-normal text-[var(--muted-foreground)]">（拖动动点 P，或调节比值 k）</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="t1-play-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+                ⏸ 暂停运动
+              </button>
+              <button id="t1-toggle-bis" type="button" data-on="true" class="chip-toggle px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer">
+                内/外角平分线
+              </button>
+              <button id="t1-toggle-trail" type="button" data-on="true" class="chip-toggle px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer">
+                轨迹点云
+              </button>
+              <button id="t1-toggle-inv" type="button" data-on="false" class="chip-toggle px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer">
+                OA·OB = r²
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <svg id="svg-theorem" viewBox="0 0 680 420" class="w-full h-auto rounded-xl bg-[var(--content)] border border-[var(--card-border)]"></svg>
+          </div>
+
+          <!-- 控制栏 -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+            <label class="flex items-center gap-3 text-xs sm:text-sm font-medium flex-1 min-w-0">
+              <span class="shrink-0 text-[var(--muted-foreground)]">定比 k = <strong id="t1-k-label" class="text-[var(--primary)] font-mono tabular-nums">2.00</strong></span>
+              <input id="t1-k-slider" type="range" min="0.4" max="2.6" step="0.01" value="2" class="flex-1 min-w-[120px]" />
+            </label>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="text-[var(--muted-foreground)] mr-0.5">预设：</span>
+              <button type="button" data-k="0.5" class="t1-preset px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] font-mono cursor-pointer">1/2</button>
+              <button type="button" data-k="0.67" class="t1-preset px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] font-mono cursor-pointer">2/3</button>
+              <button type="button" data-k="1" class="t1-preset px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] font-mono cursor-pointer">1(中垂线)</button>
+              <button type="button" data-k="1.5" class="t1-preset px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] font-mono cursor-pointer">3/2</button>
+              <button type="button" data-k="2" class="t1-preset px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] font-mono cursor-pointer">2</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧实时数据与定理卡 -->
+        <div class="lg:col-span-4 space-y-4 min-w-0">
+          <!-- 实时度量面板 -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <h2 class="text-sm font-bold text-[var(--foreground)] flex items-center justify-between">
+              <span>实时几何数据</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--primary)]">AB = 6</span>
+            </h2>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">PA 长度</div>
+                <div id="t1-pa" class="text-base font-bold font-mono tabular-nums mt-0.5" style="color: var(--chart-1)">0.00</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">PB 长度</div>
+                <div id="t1-pb" class="text-base font-bold font-mono tabular-nums mt-0.5" style="color: var(--chart-2)">0.00</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] col-span-2 flex items-center justify-between">
+                <div>
+                  <div class="text-[var(--muted-foreground)]">当前比值 PA ÷ PB</div>
+                  <div id="t1-ratio" class="text-lg font-bold font-mono tabular-nums text-[var(--primary)]">2.000</div>
+                </div>
+                <span class="text-xs px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--success)] font-semibold">✓ 恒等于 k</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">圆心 O 位置</div>
+                <div id="t1-center" class="text-sm font-bold font-mono tabular-nums mt-0.5">(5.00, 0)</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">阿氏圆半径 r</div>
+                <div id="t1-radius" class="text-sm font-bold font-mono tabular-nums mt-0.5">4.00</div>
+              </div>
+              <div id="t1-inv-row" class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] col-span-2 text-xs space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-[var(--muted-foreground)]">OA × OB</span>
+                  <span id="t1-oaob" class="font-mono font-bold tabular-nums text-[var(--foreground)]">8.00 × 2.00 = 16.00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-[var(--muted-foreground)]">半径平方 r²</span>
+                  <span id="t1-r2" class="font-mono font-bold tabular-nums text-[var(--primary)]">16.00</span>
+                </div>
+              </div>
+            </div>
+            <p id="t1-state-hint" class="text-xs text-[var(--muted-foreground)] leading-relaxed bg-[var(--content)] rounded-xl p-2.5 border border-[var(--card-border)]"></p>
+          </div>
+
+          <!-- 阿氏圆核心定理卡片 -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">阿波罗尼斯圆定理（核心结论）</h2>
+            <div class="text-xs leading-relaxed space-y-2 text-[var(--foreground)]">
+              <p>平面上到两个定点 <strong>A、B</strong> 的距离之比为常数 <strong>k</strong>（k &gt; 0 且 k ≠ 1），即满足 <span class="formula-box font-semibold text-[var(--primary)]">PA / PB = k</span> 的动点 <strong>P</strong> 的轨迹是一个圆。</p>
+              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+                <div class="font-semibold text-[var(--primary)]">必须记住的 4 个几何性质：</div>
+                <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                  <li><strong class="text-[var(--foreground)]">临界情况：</strong>当 k = 1 时，轨迹不是圆，而是线段 AB 的<strong>垂直平分线</strong>。</li>
+                  <li><strong class="text-[var(--foreground)]">直径端点：</strong>线段 AB 的<strong>内分点 M</strong> 与延长线上的<strong>外分点 N</strong>（满足 MA/MB = NA/NB = k）恰是阿氏圆的直径两端点。</li>
+                  <li><strong class="text-[var(--foreground)]">位置规律：</strong>k &gt; 1 时圆包围点 B（靠近 B）；0 &lt; k &lt; 1 时圆包围点 A（靠近 A）。</li>
+                  <li><strong class="text-[var(--foreground)]">黄金等式（灵魂）：</strong>圆心 O 必在直线 AB 上，且恒有 <span class="formula-box font-bold text-[var(--foreground)]">OA · OB = r²</span>（即 <span class="formula-box">OA / r = r / OB</span>）。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 模块 2：三大证明剖析 ======================== -->
+    <section id="panel-proof" class="panel-fade hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <h2 class="text-sm sm:text-base font-bold">为什么轨迹一定是圆？三种视角彻底证明</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">切换证法并点击步骤按钮，在动态 SVG 中逐步高亮对应辅助线与等量关系。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-proof="geom" class="proof-mode-btn step-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" data-active="true">
+            几何法（角平分线）
+          </button>
+          <button type="button" data-proof="alg" class="proof-mode-btn step-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" data-active="false">
+            代数法（建系配方）
+          </button>
+          <button type="button" data-proof="sim" class="proof-mode-btn step-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" data-active="false">
+            逆证法（母子相似）
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- SVG 演示区 -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-3 min-w-0">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span id="p-svg-caption" class="font-semibold text-[var(--foreground)]">演示条件：AB = 6，PA / PB = 2（可拖动圆上点 P）</span>
+            <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--primary)] font-mono">步骤 <span id="p-step-num">1</span>/4</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="svg-proof" viewBox="0 0 640 400" class="w-full h-auto rounded-xl bg-[var(--content)] border border-[var(--card-border)]"></svg>
+          </div>
+          <!-- 步进控制 -->
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="p-prev" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] cursor-pointer">← 上一步</button>
+            <div class="flex items-center gap-1.5" id="p-step-dots">
+              <button type="button" data-step="1" class="p-dot step-btn w-7 h-7 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">1</button>
+              <button type="button" data-step="2" class="p-dot step-btn w-7 h-7 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">2</button>
+              <button type="button" data-step="3" class="p-dot step-btn w-7 h-7 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">3</button>
+              <button type="button" data-step="4" class="p-dot step-btn w-7 h-7 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">4</button>
+            </div>
+            <button id="p-next" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">下一步 →</button>
+          </div>
+        </div>
+
+        <!-- 文字推导步骤区 -->
+        <div class="lg:col-span-5 space-y-3 min-w-0">
+          <div id="p-steps-container" class="space-y-2.5"></div>
+          <details class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 text-xs">
+            <summary class="font-bold cursor-pointer text-[var(--primary)]">💡 拓展：为什么有内/外角平分线定理？（初中面积法 2 行证）</summary>
+            <div class="mt-2.5 space-y-2 text-[var(--muted-foreground)] leading-relaxed border-t border-[var(--card-border)] pt-2">
+              <p><strong class="text-[var(--foreground)]">内角平分线定理：</strong>若 PM 平分 ∠APB，则点 M 到 PA、PB 的距离 h 相等。</p>
+              <p class="formula-box text-[var(--foreground)] bg-[var(--content)] p-2 rounded-lg border border-[var(--card-border)]">
+                S△PAM / S△PBM = (½·PA·h) / (½·PB·h) = PA / PB<br/>
+                S△PAM / S△PBM = (½·AM·H) / (½·BM·H) = AM / BM<br/>
+                ⇒ <strong>PA / PB = AM / BM</strong>
+              </p>
+              <p><strong class="text-[var(--foreground)]">外角平分线定理：</strong>同理，若 PN 平分 ∠APB 的邻补角，利用点 N 到直线 PA、PB 的距离相等，配合同高面积比，即得 <strong>PA / PB = AN / BN</strong>。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 模块 3：核心转化（母子相似沙盘） ======================== -->
+    <section id="panel-similarity" class="panel-fade hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 左侧母子相似动态沙盘 -->
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div class="text-sm font-bold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+              “PA + k·PB” 母子相似转化沙盘
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="s-mode-normal" type="button" data-active="true" class="step-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                标准型 (k = r/OB)
+              </button>
+              <button id="s-mode-extract" type="button" data-active="false" class="step-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                提系数型 (mPA + PB)
+              </button>
+              <button id="s-snap-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--success)] bg-[var(--secondary)] text-[var(--success)] hover:opacity-90 cursor-pointer">
+                ★ 吸附到最小值点
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <svg id="svg-sim" viewBox="0 0 680 430" class="w-full h-auto rounded-xl bg-[var(--content)] border border-[var(--card-border)]"></svg>
+          </div>
+
+          <!-- 构造步骤进度按钮 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs text-[var(--muted-foreground)] font-medium">教学步骤：</span>
+              <button type="button" data-sstep="0" class="s-step-btn step-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">0. 原题</button>
+              <button type="button" data-sstep="1" class="s-step-btn step-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">1. 连半径算比例</button>
+              <button type="button" data-sstep="2" class="s-step-btn step-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">2. 构母子找点 C</button>
+              <button type="button" data-sstep="3" class="s-step-btn step-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">3. 连 AC 取最小</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                半径 r=<strong id="s-r-val" class="font-mono text-[var(--foreground)]">3.0</strong>
+                <input id="s-r-slider" type="range" min="1.8" max="3.8" step="0.1" value="3.0" class="w-20" />
+              </label>
+              <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                OB=<strong id="s-ob-val" class="font-mono text-[var(--foreground)]">6.0</strong>
+                <input id="s-ob-slider" type="range" min="4.5" max="8.0" step="0.1" value="6.0" class="w-20" />
+              </label>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">提示：可直接拖动圆上动点 <strong class="text-[var(--foreground)]">P</strong>，也可以拖动圆外定点 <strong class="text-[var(--foreground)]">A</strong> 任意改变题设位置，实时观察最值变化！</p>
+        </div>
+
+        <!-- 右侧实时计算与三步通法 -->
+        <div class="lg:col-span-4 space-y-4 min-w-0">
+          <!-- 动态最值仪表盘 -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <h2 class="text-sm font-bold flex items-center justify-between">
+              <span id="s-goal-title">目标式：PA + k·PB</span>
+              <span id="s-k-badge" class="text-xs font-mono px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--primary)]">k = 0.50</span>
+            </h2>
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs text-[var(--muted-foreground)]">当前目标值</span>
+                <span id="s-cur-val" class="text-xl font-bold font-mono tabular-nums text-[var(--primary)]">0.000</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <div id="s-progress-bar" class="h-full rounded-full transition-all duration-75" style="width: 50%; background: var(--primary);"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-[var(--muted-foreground)]">理论最小值 <strong id="s-min-label">AC</strong> = <strong id="s-min-val" class="font-mono text-[var(--success)]">0.000</strong></span>
+                <span id="s-diff-badge" class="font-mono font-semibold text-[var(--warning)]">差值 +0.000</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">待换项 k·PB</div>
+                <div id="s-kpb" class="text-sm font-bold font-mono tabular-nums mt-0.5" style="color: var(--chart-2)">0.000</div>
+              </div>
+              <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">替换线段 PC</div>
+                <div id="s-pc" class="text-sm font-bold font-mono tabular-nums mt-0.5" style="color: var(--success)">0.000</div>
+              </div>
+              <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)] col-span-2 flex justify-between items-center">
+                <span class="text-[var(--muted-foreground)]">构造定点 C 到圆心距离 OC = r² ÷ OB</span>
+                <span id="s-oc-val" class="font-mono font-bold text-[var(--foreground)]">1.500</span>
+              </div>
+            </div>
+
+            <div id="s-alert-box" class="hidden text-xs p-2.5 rounded-xl border border-[var(--warning)] bg-[var(--content)] text-[var(--warning)] leading-relaxed"></div>
+          </div>
+
+          <!-- 提系数法则卡片 -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 text-xs">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">初中解题万能三步走</h2>
+            <ol class="space-y-2 text-[var(--muted-foreground)] leading-relaxed">
+              <li class="p-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                <strong class="text-[var(--primary)]">① 看系数、连半径：</strong>若题目是 <span class="formula-box">PA + k·PB</span>（0&lt;k&lt;1），连接圆心与动点 <strong>OP</strong>、圆心与待转化定点 <strong>OB</strong>，检查是否有 <span class="formula-box font-semibold text-[var(--foreground)]">k = r / OB</span>。若系数 &gt; 1（如 <span class="formula-box">2PA + PB</span>），先<strong>提取大系数</strong>化为 <span class="formula-box">2(PA + ½PB)</span>！
+              </li>
+              <li class="p-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                <strong class="text-[var(--primary)]">② 构母子相似找定点 C：</strong>在线段 OB（靠近圆心一侧）上取定点 C，使得 <span class="formula-box font-semibold text-[var(--foreground)]">OC = k · r = r² / OB</span>。因 <span class="formula-box">OC/OP = OP/OB</span> 且公共角 ∠O，故 <strong>△POC ∽ △BOP</strong>（SAS），立刻得到 <span class="formula-box font-bold text-[var(--success)]">PC = k · PB</span>！
+              </li>
+              <li class="p-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                <strong class="text-[var(--primary)]">③ 化折为直：</strong>原式变成 <span class="formula-box">PA + PC</span>。当 <strong>A、P、C 三点共线</strong>（即 P 为线段 AC 与圆弧交点）时，取得最小值 <strong>AC</strong>。
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 模块 4：中考母题实战 ======================== -->
+    <section id="panel-examples" class="panel-fade hidden space-y-4">
+      <!-- 选题条 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-ex="1" class="ex-tab-btn step-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">
+            母题 1：直角三角形 + 圆（基础）
+          </button>
+          <button type="button" data-ex="2" class="ex-tab-btn step-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">
+            母题 2：正方形 + 扇形弧（提系数）
+          </button>
+          <button type="button" data-ex="3" class="ex-tab-btn step-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">
+            母题 3：隐圆判定 + 面积/张角最值（逆用）
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="ex-toggle-aux" type="button" data-on="true" class="chip-toggle px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+            辅助线开关
+          </button>
+          <button id="ex-snap-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--success)] bg-[var(--secondary)] text-[var(--success)] cursor-pointer">
+            ★ 跳到最值点
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-3 min-w-0">
+          <div id="ex-problem-text" class="text-xs sm:text-sm leading-relaxed p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]"></div>
+          <div class="w-full overflow-x-auto">
+            <svg id="svg-example" viewBox="0 0 640 420" class="w-full h-auto rounded-xl bg-[var(--content)] border border-[var(--card-border)]"></svg>
+          </div>
+          <div id="ex-live-bar" class="flex flex-wrap items-center justify-between gap-2 text-xs p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">分步解析与答题模板</h3>
+            <button id="ex-reveal-btn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--primary)] cursor-pointer">
+              收起 / 展开全部解析
+            </button>
+          </div>
+          <div id="ex-solution-steps" class="space-y-2.5 text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 模块 5：阿氏圆 vs 胡不归 & 防坑指南 ======================== -->
+    <section id="panel-compare" class="panel-fade hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">双雄同屏对比：阿氏圆 vs 胡不归</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">都是求 <span class="formula-box font-semibold text-[var(--foreground)]">PA + k·PB (0 &lt; k &lt; 1)</span> 的最小值，区别只在<strong>动点 P 走的是“圆”还是“线”</strong>！两边都可拖动体验。</p>
+        </div>
+        <button id="cmp-snap-both" type="button" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--success)] bg-[var(--secondary)] text-[var(--success)] cursor-pointer">
+          ★ 同时吸附两边最值点
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 左：阿氏圆 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-2.5 min-w-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--primary)]">阿氏圆</span>
+              <span class="text-xs font-semibold">动点 P 在圆弧上</span>
+            </div>
+            <span id="cmp-a-val" class="text-xs font-mono font-bold text-[var(--primary)] tabular-nums">0.000</span>
+          </div>
+          <svg id="svg-cmp-apoll" viewBox="0 0 460 320" class="w-full h-auto rounded-xl bg-[var(--content)] border border-[var(--card-border)]"></svg>
+          <div class="text-xs text-[var(--muted-foreground)] space-y-1 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+            <div><strong class="text-[var(--foreground)]">转化手段：</strong>构<strong>母子相似</strong> △POC ∽ △BOP（OC = r²/OB）</div>
+            <div><strong class="text-[var(--foreground)]">替代关系：</strong>k·PB = ½PB → 线段 <strong class="text-[var(--success)]">PC</strong></div>
+            <div><strong class="text-[var(--foreground)]">公理依据：</strong><strong class="text-[var(--foreground)]">两点之间，线段最短</strong>（A、P、C 共线）</div>
+          </div>
+        </div>
+
+        <!-- 右：胡不归 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-2.5 min-w-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)]" style="color: var(--chart-3)">胡不归</span>
+              <span class="text-xs font-semibold">动点 P 在直线上</span>
+            </div>
+            <span id="cmp-h-val" class="text-xs font-mono font-bold tabular-nums" style="color: var(--chart-3)">0.000</span>
+          </div>
+          <svg id="svg-cmp-hbg" viewBox="0 0 460 320" class="w-full h-auto rounded-xl bg-[var(--content)] border border-[var(--card-border)]"></svg>
+          <div class="text-xs text-[var(--muted-foreground)] space-y-1 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+            <div><strong class="text-[var(--foreground)]">转化手段：</strong>过 B 作夹角 <strong>sin α = k</strong>（此处 α = 30°）的射线</div>
+            <div><strong class="text-[var(--foreground)]">替代关系：</strong>k·PB = ½PB → 垂线段 <strong class="text-[var(--success)]">PD</strong>（PD ⊥ 射线）</div>
+            <div><strong class="text-[var(--foreground)]">公理依据：</strong><strong class="text-[var(--foreground)]">点到直线，垂线段最短</strong>（AD ⊥ 射线）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 对比速查表 + 四大避坑 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 overflow-x-auto">
+          <h3 class="text-sm font-bold">一表区分：加权线段最值决策表</h3>
+          <table class="w-full text-xs text-left border-collapse min-w-[360px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-2 font-semibold">对比维度</th>
+                <th class="py-2 px-2 font-semibold text-[var(--primary)]">阿氏圆模型</th>
+                <th class="py-2 pl-2 font-semibold" style="color: var(--chart-3)">胡不归模型</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2 pr-2 font-medium">动点轨迹</td>
+                <td class="py-2 px-2">圆或圆弧（动点到圆心定长）</td>
+                <td class="py-2 pl-2">直线或射线</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-medium">核心工具</td>
+                <td class="py-2 px-2">母子相似三角形（SAS）</td>
+                <td class="py-2 pl-2">锐角三角函数（sin α = k）</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-medium">系数特征</td>
+                <td class="py-2 px-2">k 恰好等于 r/OB（或提系数后相等）</td>
+                <td class="py-2 pl-2">常见 1/2、√2/2、√3/2（特殊角）</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-medium">辅助线做法</td>
+                <td class="py-2 px-2">射线 OB 上取 OC = r²/OB，连 AC</td>
+                <td class="py-2 pl-2">以 B 为顶点在异侧作 ∠α，向其作垂线</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-medium">最值依据</td>
+                <td class="py-2 px-2">两点之间线段最短</td>
+                <td class="py-2 pl-2">垂线段最短</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-[var(--error)]">⚠️ 初中考试 4 大高频易错陷阱</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed">
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="font-bold text-[var(--foreground)] mb-1">1. 忘了提取大系数</div>
+              <p class="text-[var(--muted-foreground)]">见到 <span class="formula-box">2PA + PB</span> 别硬凑 k=2（圆外 OB &gt; r，比值 r/OB 一定小于 1）！必须先提系数化成 <span class="formula-box">2(PA + ½PB)</span>。</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="font-bold text-[var(--foreground)] mb-1">2. 转化对象选错</div>
+              <p class="text-[var(--muted-foreground)]">应该替换<strong>系数恰好等于 r/心距</strong>的那一项！比如 r=2, OA=4, OB=5，求 ½PA+PB 只能换 PA，不能去换 PB。</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="font-bold text-[var(--foreground)] mb-1">3. 定点 C 位置取反</div>
+              <p class="text-[var(--muted-foreground)]">若 B 在圆外，则新定点 C 必须在<strong>线段 OB 内部</strong>（圆内），满足 OC = r²/OB &lt; r；若题目反给 C 在圆内，则向圆外延长取 B。</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="font-bold text-[var(--foreground)] mb-1">4. 忽略动点圆弧范围</div>
+              <p class="text-[var(--muted-foreground)]">动点若限定在某段圆弧上，求出线段 AC 与整圆的交点后<strong>务必验算是否落在弧内</strong>！若在弧外，最值通常在弧端点取到。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] py-2">
+      提示：所有 SVG 图形均为实时几何方程计算渲染，支持鼠标与触屏直接拖拽动点验证性质。
+    </footer>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== 通用 SVG 与数学工具 ==================== */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  /** 创建 SVG 元素并设置属性 */
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  /** 添加文本节点 */
+  function txt(parent, x, y, content, attrs = {}) {
+    const node = el('text', {
+      x, y,
+      'font-size': 13,
+      fill: 'var(--foreground)',
+      'text-anchor': 'middle',
+      'dominant-baseline': 'central',
+      ...attrs
+    }, parent);
+    node.textContent = content;
+    return node;
+  }
+
+  /** 将数学坐标等比例映射到 SVG 视图（保证圆始终是正圆） */
+  function createMapper(viewW, viewH, cxMath, cyMath, scale) {
+    return {
+      scale,
+      toX: (x) => viewW / 2 + (x - cxMath) * scale,
+      toY: (y) => viewH / 2 - (y - cyMath) * scale,
+      toPt: (x, y) => ({
+        x: viewW / 2 + (x - cxMath) * scale,
+        y: viewH / 2 - (y - cyMath) * scale
+      }),
+      fromSvg: (sx, sy) => ({
+        x: cxMath + (sx - viewW / 2) / scale,
+        y: cyMath - (sy - viewH / 2) / scale
+      }),
+      r: (val) => val * scale
+    };
+  }
+
+  /** 绘制背景淡色坐标网格 */
+  function drawGrid(svg, viewW, viewH, map, step = 1, showAxes = true) {
+    const g = el('g', { opacity: '0.55' }, svg);
+    const tl = map.fromSvg(0, 0);
+    const br = map.fromSvg(viewW, viewH);
+    const xStart = Math.floor(tl.x / step) * step;
+    const xEnd = Math.ceil(br.x / step) * step;
+    const yStart = Math.floor(br.y / step) * step;
+    const yEnd = Math.ceil(tl.y / step) * step;
+
+    for (let x = xStart; x <= xEnd; x += step) {
+      const sx = map.toX(x);
+      el('line', {
+        x1: sx, y1: 0, x2: sx, y2: viewH,
+        stroke: 'var(--border)', 'stroke-width': Math.abs(x) < 1e-6 && showAxes ? 1.5 : 0.7,
+        opacity: Math.abs(x) < 1e-6 && showAxes ? 0.9 : 0.55
+      }, g);
+    }
+    for (let y = yStart; y <= yEnd; y += step) {
+      const sy = map.toY(y);
+      el('line', {
+        x1: 0, y1: sy, x2: viewW, y2: sy,
+        stroke: 'var(--border)', 'stroke-width': Math.abs(y) < 1e-6 && showAxes ? 1.5 : 0.7,
+        opacity: Math.abs(y) < 1e-6 && showAxes ? 0.9 : 0.55
+      }, g);
+    }
+  }
+
+  /** 绘制直角符号正方形 */
+  function drawRightAngle(parent, vx, vy, p1x, p1y, p2x, p2y, size = 10, color = 'var(--foreground)') {
+    const d1x = p1x - vx, d1y = p1y - vy;
+    const l1 = Math.hypot(d1x, d1y);
+    const d2x = p2x - vx, d2y = p2y - vy;
+    const l2 = Math.hypot(d2x, d2y);
+    if (l1 < 1e-6 || l2 < 1e-6) return;
+    const u1x = (d1x / l1) * size, u1y = (d1y / l1) * size;
+    const u2x = (d2x / l2) * size, u2y = (d2y / l2) * size;
+    const path = `M ${vx + u1x} ${vy + u1y} L ${vx + u1x + u2x} ${vy + u1y + u2y} L ${vx + u2x} ${vy + u2y}`;
+    el('path', {
+      d: path, fill: 'none', stroke: color, 'stroke-width': 1.5
+    }, parent);
+  }
+
+  /** 绘制两射线间小角弧线 */
+  function drawAngleArc(parent, vx, vy, a1, a2, r, color, strokeWidth = 1.6, double = false) {
+    let diff = a2 - a1;
+    while (diff > Math.PI) diff -= 2 * Math.PI;
+    while (diff < -Math.PI) diff += 2 * Math.PI;
+    const sweep = diff >= 0 ? 1 : 0;
+    const x1 = vx + r * Math.cos(a1), y1 = vy + r * Math.sin(a1);
+    const x2 = vx + r * Math.cos(a1 + diff), y2 = vy + r * Math.sin(a1 + diff);
+    el('path', {
+      d: `M ${x1} ${y1} A ${r} ${r} 0 0 ${sweep} ${x2} ${y2}`,
+      fill: 'none', stroke: color, 'stroke-width': strokeWidth
+    }, parent);
+    if (double) {
+      const r2 = r + 4;
+      el('path', {
+        d: `M ${vx + r2 * Math.cos(a1)} ${vy + r2 * Math.sin(a1)} A ${r2} ${r2} 0 0 ${sweep} ${vx + r2 * Math.cos(a1 + diff)} ${vy + r2 * Math.sin(a1 + diff)}`,
+        fill: 'none', stroke: color, 'stroke-width': strokeWidth
+      }, parent);
+    }
+  }
+
+  /** 绘制带脉动光环的可拖拽点 */
+  function drawDraggablePoint(parent, sx, sy, color, label, dx = 0, dy = -16, onPointerDown = null) {
+    const g = el('g', { class: 'drag-handle' }, parent);
+    el('circle', { cx: sx, cy: sy, r: 10, fill: color, opacity: 0.35, class: 'pulse-ring' }, g);
+    el('circle', { cx: sx, cy: sy, r: 6.5, fill: color, stroke: 'var(--card)', 'stroke-width': 2.2 }, g);
+    if (label) {
+      txt(g, sx + dx, sy + dy, label, { class: 'svg-label', fill: color });
+    }
+    const hit = el('circle', { cx: sx, cy: sy, r: 22, fill: 'transparent', style: 'cursor:grab' }, g);
+    if (onPointerDown) {
+      hit.addEventListener('pointerdown', onPointerDown);
+    }
+    return g;
+  }
+
+  /** 绘制普通几何点 */
+  function drawPoint(parent, sx, sy, color, label, dx = 0, dy = -16, r = 4.8) {
+    el('circle', { cx: sx, cy: sy, r, fill: color, stroke: 'var(--card)', 'stroke-width': 1.8 }, parent);
+    if (label) {
+      txt(parent, sx + dx, sy + dy, label, { class: 'svg-label', fill: color });
+    }
+  }
+
+  /** 将 PointerEvent 精准转换为 SVG viewBox 坐标 */
+  function getSvgPoint(svg, evt) {
+    const pt = svg.createSVGPoint();
+    pt.x = evt.clientX;
+    pt.y = evt.clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return { x: 0, y: 0 };
+    return pt.matrixTransform(ctm.inverse());
+  }
+
+  /** 为 SVG 添加拖拽辅助器 */
+  function attachDrag(svg, onMove) {
+    let active = false;
+    function start(evt) {
+      evt.preventDefault();
+      evt.stopPropagation();
+      active = true;
+      try { svg.setPointerCapture?.(evt.pointerId); } catch (_) {}
+      onMove(getSvgPoint(svg, evt));
+    }
+    svg.addEventListener('pointermove', (evt) => {
+      if (!active) return;
+      evt.preventDefault();
+      onMove(getSvgPoint(svg, evt));
+    });
+    const end = (evt) => {
+      if (!active) return;
+      active = false;
+      try { svg.releasePointerCapture?.(evt.pointerId); } catch (_) {}
+    };
+    svg.addEventListener('pointerup', end);
+    svg.addEventListener('pointercancel', end);
+    return start;
+  }
+
+  /** 计算线段 AB 与圆 (O, r) 的交点（返回 t ∈ [0,1] 的列表） */
+  function segmentCircleIntersections(A, B, O, r) {
+    const dx = B.x - A.x, dy = B.y - A.y;
+    const fx = A.x - O.x, fy = A.y - O.y;
+    const a = dx * dx + dy * dy;
+    const b = 2 * (fx * dx + fy * dy);
+    const c = fx * fx + fy * fy - r * r;
+    const disc = b * b - 4 * a * c;
+    if (disc < 0 || a < 1e-12) return [];
+    const s = Math.sqrt(disc);
+    const ts = [(-b - s) / (2 * a), (-b + s) / (2 * a)];
+    return ts.filter((t) => t >= -1e-6 && t <= 1 + 1e-6).map((t) => ({
+      t, x: A.x + t * dx, y: A.y + t * dy
+    }));
+  }
+
+  /** 计算两数值距离 */
+  function dist(p1, p2) {
+    return Math.hypot(p1.x - p2.x, p1.y - p2.y);
+  }
+
+  /* ==================== Tab 切换系统 ==================== */
+  let currentTab = 'theorem';
+  const tabBtns = document.querySelectorAll('#main-tabs [data-tab]');
+  const panels = {
+    theorem: document.getElementById('panel-theorem'),
+    proof: document.getElementById('panel-proof'),
+    similarity: document.getElementById('panel-similarity'),
+    examples: document.getElementById('panel-examples'),
+    compare: document.getElementById('panel-compare'),
+  };
+
+  function switchTab(name) {
+    currentTab = name;
+    tabBtns.forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+    Object.entries(panels).forEach(([k, p]) => {
+      if (k === name) {
+        p.classList.remove('hidden');
+        p.classList.remove('panel-fade');
+        void p.offsetWidth;
+        p.classList.add('panel-fade');
+      } else {
+        p.classList.add('hidden');
+      }
+    });
+    if (name === 'theorem') renderTheorem();
+    if (name === 'proof') renderProof();
+    if (name === 'similarity') renderSim();
+    if (name === 'examples') renderExample();
+    if (name === 'compare') { renderCmpApoll(); renderCmpHbg(); }
+  }
+
+  tabBtns.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+  /* ==================== 模块 1：定理与动态轨迹 ==================== */
+  const t1State = {
+    k: 2.0,
+    angle: Math.PI * 0.58,
+    lineY: 2.6,
+    playing: true,
+    showBis: true,
+    showTrail: true,
+    showInv: false,
+    A: { x: -3, y: 0 },
+    B: { x: 3, y: 0 }
+  };
+
+  const t1Svg = document.getElementById('svg-theorem');
+  const t1KSlider = document.getElementById('t1-k-slider');
+  const t1PlayBtn = document.getElementById('t1-play-btn');
+
+  /** 根据 k 计算阿氏圆参数（k=1 时返回垂直平分线模式） */
+  function calcApollonius(A, B, k) {
+    if (Math.abs(k - 1) < 0.035) {
+      return { isLine: true, xLine: (A.x + B.x) / 2 };
+    }
+    const k2 = k * k;
+    const ox = (A.x - k2 * B.x) / (1 - k2);
+    const r = (k * Math.abs(A.x - B.x)) / Math.abs(1 - k2);
+    const mx = (A.x + k * B.x) / (1 + k);
+    const nx = (A.x - k * B.x) / (1 - k);
+    return { isLine: false, O: { x: ox, y: 0 }, r, M: { x: mx, y: 0 }, N: { x: nx, y: 0 } };
+  }
+
+  /** 动态适配视图范围以完整显示圆 */
+  function getTheoremMapper(geom) {
+    if (geom.isLine) {
+      return createMapper(680, 420, 0, 0, 34);
+    }
+    const minX = Math.min(t1State.A.x, t1State.B.x, geom.O.x - geom.r) - 1.2;
+    const maxX = Math.max(t1State.A.x, t1State.B.x, geom.O.x + geom.r) + 1.2;
+    const spanX = maxX - minX;
+    const spanY = geom.r * 2 + 2.8;
+    const scale = Math.min(620 / spanX, 380 / spanY, 44);
+    const cx = (minX + maxX) / 2;
+    return createMapper(680, 420, cx, 0, scale);
+  }
+
+  const t1StartDrag = attachDrag(t1Svg, (pt) => {
+    const geom = calcApollonius(t1State.A, t1State.B, t1State.k);
+    const map = getTheoremMapper(geom);
+    const mp = map.fromSvg(pt.x, pt.y);
+    t1State.playing = false;
+    t1PlayBtn.textContent = '▶ 自动运动';
+    if (geom.isLine) {
+      t1State.lineY = Math.max(-4.6, Math.min(4.6, mp.y));
+    } else {
+      t1State.angle = Math.atan2(mp.y - geom.O.y, mp.x - geom.O.x);
+    }
+    renderTheorem();
+  });
+
+  function renderTheorem() {
+    const k = Math.abs(t1State.k - 1) < 0.035 ? 1 : t1State.k;
+    const geom = calcApollonius(t1State.A, t1State.B, k);
+    const map = getTheoremMapper(geom);
+    t1Svg.innerHTML = '';
+
+    drawGrid(t1Svg, 680, 420, map, 1, true);
+
+    const sA = map.toPt(t1State.A.x, t1State.A.y);
+    const sB = map.toPt(t1State.B.x, t1State.B.y);
+
+    // 绘制 AB 所在直线（辅助）
+    el('line', { x1: 0, y1: sA.y, x2: 680, y2: sA.y, stroke: 'var(--border)', 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }, t1Svg);
+    el('line', { x1: sA.x, y1: sA.y, x2: sB.x, y2: sB.y, stroke: 'var(--foreground)', 'stroke-width': 2.4 }, t1Svg);
+
+    let P;
+    if (geom.isLine) {
+      const sMid = map.toPt(0, 0);
+      el('line', { x1: sMid.x, y1: 12, x2: sMid.x, y2: 408, stroke: 'var(--primary)', 'stroke-width': 2.6, 'stroke-dasharray': '8 5' }, t1Svg);
+      P = { x: 0, y: t1State.lineY };
+      const sP = map.toPt(P.x, P.y);
+      el('line', { x1: sP.x, y1: sP.y, x2: sA.x, y2: sA.y, stroke: 'var(--chart-1)', 'stroke-width': 2.4 }, t1Svg);
+      el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-2)', 'stroke-width': 2.4 }, t1Svg);
+      drawRightAngle(t1Svg, sMid.x, sMid.y, sA.x, sA.y, sP.x, sP.y, 10, 'var(--primary)');
+      drawPoint(t1Svg, sMid.x, sMid.y, 'var(--muted-foreground)', 'M (中点)', 34, 16, 4);
+      drawPoint(t1Svg, sA.x, sA.y, 'var(--chart-1)', 'A', -12, 18);
+      drawPoint(t1Svg, sB.x, sB.y, 'var(--chart-2)', 'B', 12, 18);
+      drawDraggablePoint(t1Svg, sP.x, sP.y, 'var(--primary)', 'P (拖动我)', 48, -14, t1StartDrag);
+      txt(t1Svg, sMid.x + 122, 34, 'k = 1：阿氏圆退化为 AB 的垂直平分线', { class: 'svg-label-sm', fill: 'var(--primary)' });
+
+      // 更新面板
+      const pa = dist(P, t1State.A), pb = dist(P, t1State.B);
+      document.getElementById('t1-k-label').textContent = '1.00';
+      document.getElementById('t1-pa').textContent = pa.toFixed(2);
+      document.getElementById('t1-pb').textContent = pb.toFixed(2);
+      document.getElementById('t1-ratio').textContent = '1.000';
+      document.getElementById('t1-center').textContent = '∞ (直线)';
+      document.getElementById('t1-radius').textContent = '∞';
+      document.getElementById('t1-oaob').textContent = '不适用 (k = 1)';
+      document.getElementById('t1-r2').textContent = '∞';
+      document.getElementById('t1-state-hint').textContent = '当 k = 1 时，PA = PB，外分点 N 跑到无穷远处，阿氏圆“展开”成为线段 AB 的垂直平分线！';
+      return;
+    }
+
+    const sO = map.toPt(geom.O.x, geom.O.y);
+    const sM = map.toPt(geom.M.x, geom.M.y);
+    const sN = map.toPt(geom.N.x, geom.N.y);
+    const sr = map.r(geom.r);
+
+    // 轨迹圆填充与描边
+    el('circle', { cx: sO.x, cy: sO.y, r: sr, fill: 'var(--primary)', 'fill-opacity': 0.06, stroke: 'var(--primary)', 'stroke-width': 2.5 }, t1Svg);
+
+    // 轨迹点云
+    if (t1State.showTrail) {
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        const px = geom.O.x + geom.r * Math.cos(a);
+        const py = geom.O.y + geom.r * Math.sin(a);
+        const sp = map.toPt(px, py);
+        el('circle', { cx: sp.x, cy: sp.y, r: 2.3, fill: 'var(--primary)', opacity: 0.45 }, t1Svg);
+      }
+    }
+
+    P = {
+      x: geom.O.x + geom.r * Math.cos(t1State.angle),
+      y: geom.O.y + geom.r * Math.sin(t1State.angle)
+    };
+    const sP = map.toPt(P.x, P.y);
+
+    // OA·OB = r² 可视化
+    if (t1State.showInv) {
+      el('line', { x1: sO.x, y1: sO.y, x2: sP.x, y2: sP.y, stroke: 'var(--warning)', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }, t1Svg);
+      const midOP = { x: (sO.x + sP.x) / 2, y: (sO.y + sP.y) / 2 };
+      txt(t1Svg, midOP.x + 12, midOP.y - 10, `r = ${geom.r.toFixed(2)}`, { class: 'svg-label-sm', fill: 'var(--warning)' });
+    }
+
+    // 直径 MN
+    el('line', { x1: sM.x, y1: sM.y, x2: sN.x, y2: sN.y, stroke: 'var(--muted-foreground)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, t1Svg);
+
+    // PA 与 PB
+    el('line', { x1: sP.x, y1: sP.y, x2: sA.x, y2: sA.y, stroke: 'var(--chart-1)', 'stroke-width': 2.5 }, t1Svg);
+    el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-2)', 'stroke-width': 2.5 }, t1Svg);
+
+    // PA, PB 线上长度标记
+    const pa = dist(P, t1State.A), pb = dist(P, t1State.B);
+    txt(t1Svg, (sP.x + sA.x) / 2 - 14, (sP.y + sA.y) / 2 - 10, `PA=${pa.toFixed(1)}`, { class: 'svg-label-sm', fill: 'var(--chart-1)' });
+    txt(t1Svg, (sP.x + sB.x) / 2 + 16, (sP.y + sB.y) / 2 - 10, `PB=${pb.toFixed(1)}`, { class: 'svg-label-sm', fill: 'var(--chart-2)' });
+
+    // 内/外角平分线 PM, PN 及直角符号
+    if (t1State.showBis && Math.abs(P.y) > 0.08) {
+      el('line', { x1: sP.x, y1: sP.y, x2: sM.x, y2: sM.y, stroke: 'var(--success)', 'stroke-width': 1.9, 'stroke-dasharray': '6 4' }, t1Svg);
+      el('line', { x1: sP.x, y1: sP.y, x2: sN.x, y2: sN.y, stroke: 'var(--chart-4)', 'stroke-width': 1.9, 'stroke-dasharray': '6 4' }, t1Svg);
+      drawRightAngle(t1Svg, sP.x, sP.y, sM.x, sM.y, sN.x, sN.y, 11, 'var(--success)');
+
+      const angA = Math.atan2(sA.y - sP.y, sA.x - sP.x);
+      const angM = Math.atan2(sM.y - sP.y, sM.x - sP.x);
+      const angB = Math.atan2(sB.y - sP.y, sB.x - sP.x);
+      drawAngleArc(t1Svg, sP.x, sP.y, angA, angM, 20, 'var(--success)', 1.5, false);
+      drawAngleArc(t1Svg, sP.x, sP.y, angM, angB, 20, 'var(--success)', 1.5, false);
+    }
+
+    // 关键点标注
+    drawPoint(t1Svg, sO.x, sO.y, 'var(--primary)', 'O', 0, 18, 4.5);
+    drawPoint(t1Svg, sM.x, sM.y, 'var(--success)', 'M', 0, 18, 4.5);
+    drawPoint(t1Svg, sN.x, sN.y, 'var(--chart-4)', 'N', geom.N.x > geom.O.x ? 14 : -14, 18, 4.5);
+    drawPoint(t1Svg, sA.x, sA.y, 'var(--chart-1)', 'A', -10, -16, 5.2);
+    drawPoint(t1Svg, sB.x, sB.y, 'var(--chart-2)', 'B', 10, -16, 5.2);
+    drawDraggablePoint(t1Svg, sP.x, sP.y, 'var(--primary)', 'P', 0, -18, t1StartDrag);
+
+    // 右侧数据更新
+    const oa = Math.abs(geom.O.x - t1State.A.x);
+    const ob = Math.abs(geom.O.x - t1State.B.x);
+    document.getElementById('t1-k-label').textContent = k.toFixed(2);
+    document.getElementById('t1-pa').textContent = pa.toFixed(2);
+    document.getElementById('t1-pb').textContent = pb.toFixed(2);
+    document.getElementById('t1-ratio').textContent = (pa / pb).toFixed(3);
+    document.getElementById('t1-center').textContent = `(${geom.O.x.toFixed(2)}, 0)`;
+    document.getElementById('t1-radius').textContent = geom.r.toFixed(2);
+    document.getElementById('t1-oaob').textContent = `${oa.toFixed(2)} × ${ob.toFixed(2)} = ${(oa * ob).toFixed(2)}`;
+    document.getElementById('t1-r2').textContent = (geom.r * geom.r).toFixed(2);
+    document.getElementById('t1-state-hint').innerHTML = k > 1
+      ? `当前 <strong>k &gt; 1</strong>，点 P 离 B 更近，阿氏圆将点 <strong>B</strong> 包围在圆内，圆心在 AB 延长线右侧。注意 <strong>∠MPN = 90°</strong> 恒成立！`
+      : `当前 <strong>0 &lt; k &lt; 1</strong>，点 P 离 A 更近，阿氏圆将点 <strong>A</strong> 包围在圆内，圆心在 AB 延长线左侧。注意 <strong>∠MPN = 90°</strong> 恒成立！`;
+  }
+
+  t1KSlider.addEventListener('input', (e) => {
+    const val = parseFloat(e.target.value);
+    t1State.k = Math.abs(val - 1) < 0.035 ? 1 : val;
+    renderTheorem();
+  });
+  document.querySelectorAll('.t1-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      t1State.k = parseFloat(btn.dataset.k);
+      t1KSlider.value = String(t1State.k);
+      renderTheorem();
+    });
+  });
+  t1PlayBtn.addEventListener('click', () => {
+    t1State.playing = !t1State.playing;
+    t1PlayBtn.textContent = t1State.playing ? '⏸ 暂停运动' : '▶ 自动运动';
+  });
+  function bindChipToggle(id, getter, setter, cb) {
+    const btn = document.getElementById(id);
+    btn.addEventListener('click', () => {
+      const next = !getter();
+      setter(next);
+      btn.setAttribute('data-on', next ? 'true' : 'false');
+      cb();
+    });
+  }
+  bindChipToggle('t1-toggle-bis', () => t1State.showBis, (v) => t1State.showBis = v, renderTheorem);
+  bindChipToggle('t1-toggle-trail', () => t1State.showTrail, (v) => t1State.showTrail = v, renderTheorem);
+  bindChipToggle('t1-toggle-inv', () => t1State.showInv, (v) => t1State.showInv = v, renderTheorem);
+
+  // 动画主循环（仅在定理页处于播放时推进）
+  let lastTs = 0;
+  function animate(ts) {
+    const dt = lastTs ? (ts - lastTs) / 1000 : 0;
+    lastTs = ts;
+    if (currentTab === 'theorem' && t1State.playing) {
+      if (Math.abs(t1State.k - 1) < 0.035) {
+        t1State.lineY = Math.sin(ts / 1100) * 3.8;
+      } else {
+        t1State.angle = (t1State.angle + dt * 0.72) % (Math.PI * 2);
+      }
+      renderTheorem();
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  /* ==================== 模块 2：三大证明剖析 ==================== */
+  const pState = {
+    mode: 'geom', // geom | alg | sim
+    step: 1,
+    angle: Math.PI * 0.62
+  };
+  const proofSvg = document.getElementById('svg-proof');
+
+  const proofData = {
+    geom: {
+      caption: '几何证法：A(-3,0)、B(3,0)、PA/PB = 2（可拖动点 P）',
+      steps: [
+        { title: '第 1 步：构造内分点 M 与外分点 N', body: '在直线 AB 上确定两个定点：线段 AB 内的 <strong>M</strong> 和 AB 延长线上的 <strong>N</strong>，使 <span class="formula-box font-semibold text-[var(--primary)]">MA / MB = NA / NB = k</span>（此处 k=2，得 M(1,0)、N(9,0)）。注意 M、N 仅由 A、B、k 决定，是<strong>不动点</strong>！' },
+        { title: '第 2 步：内角平分线逆定理', body: '因已知 <span class="formula-box">PA / PB = k = MA / MB</span>，连接 PM，由三角形内角平分线逆定理，<strong>PM 必然平分 ∠APB</strong>（图中两个绿色单弧相等）。' },
+        { title: '第 3 步：外角平分线逆定理', body: '延长 AP，由 <span class="formula-box">PA / PB = k = NA / NB</span>，连接 PN，由外角平分线逆定理，<strong>PN 必然平分 ∠APB 的外角</strong>（图中两个紫色双弧相等）。' },
+        { title: '第 4 步：直径所对圆周角是直角', body: '内角与外角互补（相加 180°），它们的一半相加必为 <strong>90°</strong>，故 <span class="formula-box font-bold text-[var(--success)]">∠MPN = 90°</span>！由于 M、N 是定点，根据“90° 圆周角所对弦是直径”，点 P 必在以 <strong>MN 为直径的圆</strong>上！（反过来，圆上任意点也满足 PA/PB=k）' }
+      ]
+    },
+    alg: {
+      caption: '代数证法：以 AB 中点为原点建系，A(-a,0)、B(a,0)（此处 a=3, k=2）',
+      steps: [
+        { title: '第 1 步：建立直角坐标系', body: '取 AB 所在直线为 x 轴，AB 中垂线为 y 轴，设 <strong>A(-a, 0)</strong>、<strong>B(a, 0)</strong>，动点 <strong>P(x, y)</strong>。' },
+        { title: '第 2 步：用两点距离公式列方程', body: '由 <span class="formula-box">PA = k·PB</span> 两边平方：<br/><span class="formula-box text-[var(--primary)]">(x + a)² + y² = k² [(x - a)² + y²]</span>' },
+        { title: '第 3 步：展开并合并同类项', body: '展开移项得：<br/><span class="formula-box">(1 - k²)x² + 2a(1 + k²)x + (1 - k²)y² + a²(1 - k²) = 0</span><br/>两边同除以 <strong>(1 - k²)</strong>（要求 k ≠ 1！若 k=1 则化为 x=0 即中垂线）。' },
+        { title: '第 4 步：配方得圆的标准方程', body: '配平方得到：<br/><span class="formula-box font-bold text-[var(--success)]">(x - x₀)² + y² = r²</span><br/>其中圆心 <span class="formula-box">x₀ = a(k²+1)/(k²-1)</span>，半径 <span class="formula-box">r = 2ak / |k²-1|</span>。代入 a=3, k=2：得 <strong>(x-5)² + y² = 16</strong>，即圆心 (5,0)、半径 4！' }
+      ]
+    },
+    sim: {
+      caption: '逆证法（初中解题核心）：已知圆 O(r=3) 与圆外点 B(6,0)，反求定比点 A',
+      steps: [
+        { title: '第 1 步：已知圆 O 与圆外定点 B', body: '这是初中压轴题的常见面貌：题目<strong>直接给你一个圆 O（半径 r）</strong>和圆外定点 B，动点 P 在圆上运动。此时 <span class="formula-box">OP = r</span> 是定值，OB 也是定值。' },
+        { title: '第 2 步：在线段 OB 上构造定点 A', body: '在射线 OB 上取点 A，使得 <span class="formula-box font-bold text-[var(--primary)]">OA · OB = r²</span>（即 <span class="formula-box">OA = r² / OB</span>）。此处 r=3, OB=6，故取 <strong>OA = 1.5</strong>。' },
+        { title: '第 3 步：锁定母子相似（SAS）', body: '在 △POA 与 △BOP 中：<br/>① <span class="formula-box">OA / OP = OP / OB = r / OB</span>（夹边成比例）<br/>② <strong>∠POA = ∠BOP</strong>（公共角）<br/>故 <strong>△POA ∽ △BOP</strong>！' },
+        { title: '第 4 步：秒出定比 PA / PB = k', body: '由相似三角形对应边成比例得：<br/><span class="formula-box font-bold text-[var(--success)]">PA / PB = OA / OP = OP / OB = r / OB</span>（此处恒等于 ½）！<br/>也就是说：<strong>只要满足 OA·OB = r²，圆上的每一点 P 都天然构成阿氏圆比例！</strong>' }
+      ]
+    }
+  };
+
+  const pStartDrag = attachDrag(proofSvg, (pt) => {
+    const map = pState.mode === 'sim'
+      ? createMapper(640, 400, 1.5, 0, 42)
+      : createMapper(640, 400, 3, 0, 38);
+    const mp = map.fromSvg(pt.x, pt.y);
+    const center = pState.mode === 'sim' ? { x: 0, y: 0 } : { x: 5, y: 0 };
+    pState.angle = Math.atan2(mp.y - center.y, mp.x - center.x);
+    renderProof();
+  });
+
+  function renderProof() {
+    const data = proofData[pState.mode];
+    document.getElementById('p-svg-caption').textContent = data.caption;
+    document.getElementById('p-step-num').textContent = String(pState.step);
+
+    document.querySelectorAll('.proof-mode-btn').forEach((b) => b.setAttribute('data-active', b.dataset.proof === pState.mode ? 'true' : 'false'));
+    document.querySelectorAll('.p-dot').forEach((b) => b.setAttribute('data-active', Number(b.dataset.step) === pState.step ? 'true' : 'false'));
+
+    // 渲染右侧步骤卡片
+    const box = document.getElementById('p-steps-container');
+    box.innerHTML = data.steps.map((st, idx) => {
+      const n = idx + 1;
+      const active = n === pState.step;
+      const past = n < pState.step;
+      return `
+        <div data-jump="${n}" style="opacity:${active ? '1' : past ? '0.92' : '0.72'}" class="p-step-card cursor-pointer rounded-2xl p-3.5 border transition-all text-xs leading-relaxed ${active ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)]'}">
+          <div class="font-bold ${active ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'} mb-1 flex items-center justify-between">
+            <span>${st.title}</span>
+            ${active ? '<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">当前</span>' : ''}
+          </div>
+          <div class="text-[var(--muted-foreground)]">${st.body}</div>
+        </div>`;
+    }).join('');
+    box.querySelectorAll('.p-step-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        pState.step = Number(card.dataset.jump);
+        renderProof();
+      });
+    });
+
+    // 绘制 SVG
+    proofSvg.innerHTML = '';
+    if (pState.mode === 'sim') {
+      const map = createMapper(640, 400, 1.5, 0, 42);
+      drawGrid(proofSvg, 640, 400, map, 1, true);
+      const O = { x: 0, y: 0 }, r = 3, B = { x: 6, y: 0 }, A = { x: 1.5, y: 0 };
+      const P = { x: r * Math.cos(pState.angle), y: r * Math.sin(pState.angle) };
+      const sO = map.toPt(O.x, O.y), sA = map.toPt(A.x, A.y), sB = map.toPt(B.x, B.y), sP = map.toPt(P.x, P.y);
+
+      el('circle', { cx: sO.x, cy: sO.y, r: map.r(r), fill: 'var(--primary)', 'fill-opacity': 0.06, stroke: 'var(--primary)', 'stroke-width': 2.2 }, proofSvg);
+      el('line', { x1: sO.x, y1: sO.y, x2: sB.x, y2: sB.y, stroke: 'var(--foreground)', 'stroke-width': 2 }, proofSvg);
+      el('line', { x1: sO.x, y1: sO.y, x2: sP.x, y2: sP.y, stroke: 'var(--primary)', 'stroke-width': 2.3 }, proofSvg);
+
+      if (pState.step >= 3) {
+        // 高亮两个母子相似三角形
+        el('polygon', {
+          points: `${sO.x},${sO.y} ${sP.x},${sP.y} ${sB.x},${sB.y}`,
+          fill: 'var(--chart-2)', 'fill-opacity': 0.14, stroke: 'none'
+        }, proofSvg);
+        el('polygon', {
+          points: `${sO.x},${sO.y} ${sP.x},${sP.y} ${sA.x},${sA.y}`,
+          fill: 'var(--success)', 'fill-opacity': 0.24, stroke: 'none'
+        }, proofSvg);
+        const angP = Math.atan2(sP.y - sO.y, sP.x - sO.x);
+        drawAngleArc(proofSvg, sO.x, sO.y, 0, angP, 22, 'var(--warning)', 2, false);
+      }
+
+      if (pState.step >= 2) {
+        el('line', { x1: sP.x, y1: sP.y, x2: sA.x, y2: sA.y, stroke: 'var(--success)', 'stroke-width': 2.5 }, proofSvg);
+        drawPoint(proofSvg, sA.x, sA.y, 'var(--success)', 'A (1.5,0)', 0, 19, 5);
+      }
+      el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-2)', 'stroke-width': 2.3 }, proofSvg);
+
+      if (pState.step >= 4) {
+        const pa = dist(P, A), pb = dist(P, B);
+        txt(proofSvg, 320, 32, `PA = ${pa.toFixed(2)}，PB = ${pb.toFixed(2)}，PA ÷ PB = ${(pa / pb).toFixed(3)} = 1/2`, { class: 'svg-label-sm', fill: 'var(--success)' });
+      }
+      drawPoint(proofSvg, sO.x, sO.y, 'var(--primary)', 'O (0,0)', -12, 19);
+      drawPoint(proofSvg, sB.x, sB.y, 'var(--chart-2)', 'B (6,0)', 8, 19);
+      drawDraggablePoint(proofSvg, sP.x, sP.y, 'var(--primary)', 'P', 0, -18, pStartDrag);
+      return;
+    }
+
+    // 几何法 & 代数法 共用图
+    const map = createMapper(640, 400, 3, 0, 38);
+    drawGrid(proofSvg, 640, 400, map, 1, true);
+    const A = { x: -3, y: 0 }, B = { x: 3, y: 0 }, M = { x: 1, y: 0 }, N = { x: 9, y: 0 }, O = { x: 5, y: 0 }, r = 4;
+    const P = { x: O.x + r * Math.cos(pState.angle), y: r * Math.sin(pState.angle) };
+    const sA = map.toPt(A.x, A.y), sB = map.toPt(B.x, B.y), sM = map.toPt(M.x, M.y), sN = map.toPt(N.x, N.y), sO = map.toPt(O.x, O.y), sP = map.toPt(P.x, P.y);
+
+    if (pState.step >= 4 || pState.mode === 'alg') {
+      el('circle', {
+        cx: sO.x, cy: sO.y, r: map.r(r),
+        fill: 'var(--primary)', 'fill-opacity': pState.step >= 4 ? 0.09 : 0.03,
+        stroke: 'var(--primary)', 'stroke-width': pState.step >= 4 ? 2.8 : 1.5,
+        'stroke-dasharray': pState.step >= 4 ? 'none' : '6 5'
+      }, proofSvg);
+    }
+
+    el('line', { x1: 20, y1: sA.y, x2: 620, y2: sA.y, stroke: 'var(--border)', 'stroke-width': 1.5 }, proofSvg);
+    el('line', { x1: sA.x, y1: sA.y, x2: sB.x, y2: sB.y, stroke: 'var(--foreground)', 'stroke-width': 2.2 }, proofSvg);
+    el('line', { x1: sP.x, y1: sP.y, x2: sA.x, y2: sA.y, stroke: 'var(--chart-1)', 'stroke-width': 2.4 }, proofSvg);
+    el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-2)', 'stroke-width': 2.4 }, proofSvg);
+
+    if (pState.mode === 'geom') {
+      // 延长 AP 显示外角
+      if (pState.step >= 3) {
+        const dx = sP.x - sA.x, dy = sP.y - sA.y, len = Math.hypot(dx, dy);
+        el('line', {
+          x1: sP.x, y1: sP.y, x2: sP.x + (dx / len) * 65, y2: sP.y + (dy / len) * 65,
+          stroke: 'var(--chart-1)', 'stroke-width': 1.6, 'stroke-dasharray': '5 4'
+        }, proofSvg);
+      }
+      if (pState.step >= 2) {
+        el('line', { x1: sP.x, y1: sP.y, x2: sM.x, y2: sM.y, stroke: 'var(--success)', 'stroke-width': 2.4 }, proofSvg);
+        const aA = Math.atan2(sA.y - sP.y, sA.x - sP.x);
+        const aM = Math.atan2(sM.y - sP.y, sM.x - sP.x);
+        const aB = Math.atan2(sB.y - sP.y, sB.x - sP.x);
+        drawAngleArc(proofSvg, sP.x, sP.y, aA, aM, 22, 'var(--success)', 1.8, false);
+        drawAngleArc(proofSvg, sP.x, sP.y, aM, aB, 22, 'var(--success)', 1.8, false);
+      }
+      if (pState.step >= 3) {
+        el('line', { x1: sP.x, y1: sP.y, x2: sN.x, y2: sN.y, stroke: 'var(--chart-4)', 'stroke-width': 2.4 }, proofSvg);
+        const aB = Math.atan2(sB.y - sP.y, sB.x - sP.x);
+        const aN = Math.atan2(sN.y - sP.y, sN.x - sP.x);
+        const aExt = Math.atan2(sP.y - sA.y, sP.x - sA.x);
+        drawAngleArc(proofSvg, sP.x, sP.y, aB, aN, 28, 'var(--chart-4)', 1.6, true);
+        drawAngleArc(proofSvg, sP.x, sP.y, aN, aExt, 28, 'var(--chart-4)', 1.6, true);
+      }
+      if (pState.step >= 4) {
+        drawRightAngle(proofSvg, sP.x, sP.y, sM.x, sM.y, sN.x, sN.y, 12, 'var(--foreground)');
+        txt(proofSvg, 320, 30, '∠MPN = 90° ⇒ 点 P 在以 MN 为直径的圆上！', { class: 'svg-label-sm', fill: 'var(--primary)' });
+      }
+      drawPoint(proofSvg, sM.x, sM.y, 'var(--success)', 'M(1,0)', 0, 19);
+      drawPoint(proofSvg, sN.x, sN.y, 'var(--chart-4)', 'N(9,0)', -6, 19);
+      if (pState.step >= 4) drawPoint(proofSvg, sO.x, sO.y, 'var(--primary)', 'O(5,0)', 0, 19, 4.5);
+    } else {
+      // 代数法显示 P(x,y) 坐标投影与圆方程
+      const sPx = map.toPt(P.x, 0);
+      el('line', { x1: sP.x, y1: sP.y, x2: sPx.x, y2: sPx.y, stroke: 'var(--muted-foreground)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, proofSvg);
+      drawPoint(proofSvg, sO.x, sO.y, 'var(--primary)', 'O(5,0)', 0, 19, 4.8);
+      if (pState.step >= 4) {
+        el('line', { x1: sO.x, y1: sO.y, x2: sP.x, y2: sP.y, stroke: 'var(--primary)', 'stroke-width': 2.2 }, proofSvg);
+        txt(proofSvg, (sO.x + sP.x) / 2 + 12, (sO.y + sP.y) / 2, 'r = 4', { class: 'svg-label-sm', fill: 'var(--primary)' });
+      }
+      txt(proofSvg, 320, 30, `(x - 5)² + y² = 16  ⇒  代入 P(${P.x.toFixed(2)}, ${P.y.toFixed(2)}) 误差 ≈ 0.000`, { class: 'svg-label-sm', fill: 'var(--primary)' });
+    }
+
+    drawPoint(proofSvg, sA.x, sA.y, 'var(--chart-1)', 'A(-3,0)', 0, 19);
+    drawPoint(proofSvg, sB.x, sB.y, 'var(--chart-2)', 'B(3,0)', 0, 19);
+    drawDraggablePoint(proofSvg, sP.x, sP.y, 'var(--primary)', pState.mode === 'alg' ? `P(${P.x.toFixed(1)},${P.y.toFixed(1)})` : 'P', 0, -18, pStartDrag);
+  }
+
+  document.querySelectorAll('.proof-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => { pState.mode = btn.dataset.proof; pState.step = 1; renderProof(); });
+  });
+  document.querySelectorAll('.p-dot').forEach((btn) => {
+    btn.addEventListener('click', () => { pState.step = Number(btn.dataset.step); renderProof(); });
+  });
+  document.getElementById('p-prev').addEventListener('click', () => { pState.step = Math.max(1, pState.step - 1); renderProof(); });
+  document.getElementById('p-next').addEventListener('click', () => { pState.step = Math.min(4, pState.step + 1); renderProof(); });
+
+  /* ==================== 模块 3：母子相似转化沙盘 ==================== */
+  const sState = {
+    mode: 'normal', // normal: PA + k*PB | extract: m*PA + PB = m*(PA + (1/m)*PB)
+    step: 3,
+    r: 3.0,
+    ob: 6.0,
+    pAngle: 1.95,
+    A: { x: -1.6, y: 4.3 },
+    dragTarget: 'P'
+  };
+
+  const sSvg = document.getElementById('svg-sim');
+  const sMap = createMapper(680, 430, 1.4, 0.5, 42);
+
+  function getSimGeom() {
+    const O = { x: 0, y: 0 };
+    const B = { x: sState.ob, y: 0 };
+    const k = sState.r / sState.ob;
+    const oc = (sState.r * sState.r) / sState.ob;
+    const C = { x: oc, y: 0 };
+    const P = { x: sState.r * Math.cos(sState.pAngle), y: sState.r * Math.sin(sState.pAngle) };
+    const inters = segmentCircleIntersections(sState.A, C, O, sState.r);
+    const Popt = inters.length ? inters[0] : null;
+    const m = 1 / k; // 提系数模式下的外部系数
+    return { O, B, C, P, k, oc, Popt, m, minAC: dist(sState.A, C) };
+  }
+
+  const sStartDrag = attachDrag(sSvg, (pt) => {
+    const mp = sMap.fromSvg(pt.x, pt.y);
+    if (sState.dragTarget === 'A') {
+      sState.A.x = Math.max(-5.8, Math.min(7.8, mp.x));
+      sState.A.y = Math.max(-4.2, Math.min(5.2, mp.y));
+    } else {
+      sState.pAngle = Math.atan2(mp.y, mp.x);
+    }
+    renderSim();
+  });
+
+  function renderSim() {
+    const g = getSimGeom();
+    sSvg.innerHTML = '';
+    drawGrid(sSvg, 680, 430, sMap, 1, true);
+
+    const sO = sMap.toPt(0, 0), sB = sMap.toPt(g.B.x, g.B.y), sC = sMap.toPt(g.C.x, g.C.y);
+    const sA = sMap.toPt(sState.A.x, sState.A.y), sP = sMap.toPt(g.P.x, g.P.y);
+
+    // 主圆
+    el('circle', { cx: sO.x, cy: sO.y, r: sMap.r(sState.r), fill: 'var(--primary)', 'fill-opacity': 0.05, stroke: 'var(--primary)', 'stroke-width': 2.4 }, sSvg);
+
+    // 步 1：连半径与 OB
+    if (sState.step >= 1) {
+      el('line', { x1: sO.x, y1: sO.y, x2: sB.x, y2: sB.y, stroke: 'var(--foreground)', 'stroke-width': 2 }, sSvg);
+      el('line', { x1: sO.x, y1: sO.y, x2: sP.x, y2: sP.y, stroke: 'var(--primary)', 'stroke-width': 2.1, 'stroke-dasharray': '5 3' }, sSvg);
+    }
+
+    // 步 2：高亮母子相似三角形
+    if (sState.step >= 2) {
+      el('polygon', {
+        points: `${sO.x},${sO.y} ${sP.x},${sP.y} ${sB.x},${sB.y}`,
+        fill: 'var(--chart-2)', 'fill-opacity': 0.12, stroke: 'none'
+      }, sSvg);
+      el('polygon', {
+        points: `${sO.x},${sO.y} ${sP.x},${sP.y} ${sC.x},${sC.y}`,
+        fill: 'var(--success)', 'fill-opacity': 0.22, stroke: 'none'
+      }, sSvg);
+      el('line', { x1: sP.x, y1: sP.y, x2: sC.x, y2: sC.y, stroke: 'var(--success)', 'stroke-width': 2.7 }, sSvg);
+      const angP = Math.atan2(sP.y - sO.y, sP.x - sO.x);
+      drawAngleArc(sSvg, sO.x, sO.y, 0, angP, 20, 'var(--warning)', 1.8, false);
+    }
+
+    // 步 3：连接 AC，标出最优交点 P*
+    if (sState.step >= 3) {
+      el('line', { x1: sA.x, y1: sA.y, x2: sC.x, y2: sC.y, stroke: 'var(--error)', 'stroke-width': 2.1, 'stroke-dasharray': '7 4' }, sSvg);
+      if (g.Popt) {
+        const sOpt = sMap.toPt(g.Popt.x, g.Popt.y);
+        el('circle', { cx: sOpt.x, cy: sOpt.y, r: 5.5, fill: 'none', stroke: 'var(--error)', 'stroke-width': 2.2 }, sSvg);
+        txt(sSvg, sOpt.x - 18, sOpt.y + 16, '最值点 P*', { class: 'svg-label-sm', fill: 'var(--error)' });
+      }
+    }
+
+    // 原始线段 PA 和 PB
+    el('line', { x1: sP.x, y1: sP.y, x2: sA.x, y2: sA.y, stroke: 'var(--chart-1)', 'stroke-width': 2.6 }, sSvg);
+    el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-2)', 'stroke-width': 2.6 }, sSvg);
+
+    // 文本提示
+    if (sState.step >= 2) {
+      txt(sSvg, (sP.x + sC.x) / 2 + 12, (sP.y + sC.y) / 2 + 6, `PC = ${dist(g.P, g.C).toFixed(2)}`, { class: 'svg-label-sm', fill: 'var(--success)' });
+    }
+    txt(sSvg, (sP.x + sA.x) / 2 - 14, (sP.y + sA.y) / 2 - 12, `PA = ${dist(g.P, sState.A).toFixed(2)}`, { class: 'svg-label-sm', fill: 'var(--chart-1)' });
+
+    // 绘制点
+    drawPoint(sSvg, sO.x, sO.y, 'var(--primary)', 'O', -12, 18, 4.8);
+    drawPoint(sSvg, sB.x, sB.y, 'var(--chart-2)', `B(${g.B.x.toFixed(1)},0)`, 0, 20, 5.2);
+    if (sState.step >= 2) {
+      drawPoint(sSvg, sC.x, sC.y, 'var(--success)', `C(${g.oc.toFixed(2)},0)`, 0, 20, 5.2);
+    }
+    drawDraggablePoint(sSvg, sA.x, sA.y, 'var(--chart-1)', 'A (可拖)', 0, -18, (evt) => { sState.dragTarget = 'A'; sStartDrag(evt); });
+    drawDraggablePoint(sSvg, sP.x, sP.y, 'var(--primary)', 'P (可拖)', 0, -18, (evt) => { sState.dragTarget = 'P'; sStartDrag(evt); });
+
+    // 右侧仪表盘
+    const pa = dist(g.P, sState.A), pb = dist(g.P, g.B), pc = dist(g.P, g.C);
+    const factor = sState.mode === 'extract' ? g.m : 1;
+    const curVal = factor * (pa + g.k * pb);
+    const minVal = factor * g.minAC;
+    const diff = Math.max(0, curVal - minVal);
+    const pct = Math.min(100, Math.max(6, (minVal / Math.max(curVal, 1e-4)) * 100));
+
+    document.getElementById('s-goal-title').textContent = sState.mode === 'extract'
+      ? `提系数：${g.m.toFixed(2)}·PA + PB = ${g.m.toFixed(2)}(PA + ${g.k.toFixed(2)}·PB)`
+      : `目标式：PA + ${g.k.toFixed(2)}·PB`;
+    document.getElementById('s-k-badge').textContent = `k = r/OB = ${g.k.toFixed(2)}`;
+    document.getElementById('s-cur-val').textContent = curVal.toFixed(3);
+    document.getElementById('s-min-label').textContent = sState.mode === 'extract' ? `${g.m.toFixed(2)}·AC` : 'AC';
+    document.getElementById('s-min-val').textContent = minVal.toFixed(3);
+    document.getElementById('s-diff-badge').textContent = diff < 0.015 ? '✓ 已达最小值！' : `差值 +${diff.toFixed(3)}`;
+    document.getElementById('s-diff-badge').style.color = diff < 0.015 ? 'var(--success)' : 'var(--warning)';
+    const bar = document.getElementById('s-progress-bar');
+    bar.style.width = `${pct}%`;
+    bar.style.background = diff < 0.015 ? 'var(--success)' : 'var(--primary)';
+
+    document.getElementById('s-kpb').textContent = (g.k * pb).toFixed(3);
+    document.getElementById('s-pc').textContent = pc.toFixed(3);
+    document.getElementById('s-oc-val').textContent = g.oc.toFixed(3);
+    document.getElementById('s-r-val').textContent = sState.r.toFixed(1);
+    document.getElementById('s-ob-val').textContent = sState.ob.toFixed(1);
+
+    const alertBox = document.getElementById('s-alert-box');
+    if (dist(sState.A, g.O) <= sState.r) {
+      alertBox.classList.remove('hidden');
+      alertBox.textContent = '提示：当前点 A 被拖进了圆内，线段 AC 不与圆周相交！此时最小值不再是 AC（需在延长线交点处取得）。请把 A 拖回圆外体验标准阿氏圆题型。';
+    } else {
+      alertBox.classList.add('hidden');
+    }
+
+    document.getElementById('s-mode-normal').setAttribute('data-active', sState.mode === 'normal' ? 'true' : 'false');
+    document.getElementById('s-mode-extract').setAttribute('data-active', sState.mode === 'extract' ? 'true' : 'false');
+    document.querySelectorAll('.s-step-btn').forEach((b) => b.setAttribute('data-active', Number(b.dataset.sstep) === sState.step ? 'true' : 'false'));
+  }
+
+  document.getElementById('s-mode-normal').addEventListener('click', () => { sState.mode = 'normal'; renderSim(); });
+  document.getElementById('s-mode-extract').addEventListener('click', () => { sState.mode = 'extract'; renderSim(); });
+  document.querySelectorAll('.s-step-btn').forEach((b) => b.addEventListener('click', () => { sState.step = Number(b.dataset.sstep); renderSim(); }));
+  document.getElementById('s-r-slider').addEventListener('input', (e) => {
+    sState.r = Math.min(parseFloat(e.target.value), sState.ob - 0.6);
+    e.target.value = String(sState.r.toFixed(1));
+    renderSim();
+  });
+  document.getElementById('s-ob-slider').addEventListener('input', (e) => {
+    sState.ob = Math.max(parseFloat(e.target.value), sState.r + 0.6);
+    e.target.value = String(sState.ob.toFixed(1));
+    renderSim();
+  });
+  document.getElementById('s-snap-btn').addEventListener('click', () => {
+    const g = getSimGeom();
+    if (g.Popt) {
+      sState.pAngle = Math.atan2(g.Popt.y, g.Popt.x);
+      sState.step = 3;
+      renderSim();
+    }
+  });
+
+  /* ==================== 模块 4：中考母题实战 ==================== */
+  const exState = {
+    current: 1,
+    showAux: true,
+    showAllSol: true,
+    angle: { 1: 1.05, 2: 0.9, 3: 1.1 }
+  };
+  const exSvg = document.getElementById('svg-example');
+
+  const exConfigs = {
+    1: {
+      prompt: '<strong>【母题 1 · 基础直角三角形】</strong> 在 Rt△ABC 中，∠C = 90°，AC = 8，BC = 6。以 C 为圆心、半径 r = 4 作 ⊙C，点 P 为 ⊙C 上一动点。求 <span class="formula-box font-bold text-[var(--primary)]">PB + ½PA</span> 的最小值。',
+      steps: [
+        { t: '① 连半径、验比值', c: '连接 CP、CA。已知半径 r = CP = 4，CA = 8，发现系数 <span class="formula-box font-semibold text-[var(--primary)]">½ = 4/8 = CP/CA</span>！正好匹配，无需提取系数。' },
+        { t: '② 构母子相似找定点 D', c: '在线段 CA 上取点 D，使得 <span class="formula-box">CD / CP = CP / CA = ½</span>，解得 <strong>CD = 2</strong>（点 D 位于圆内，坐标 (2, 0)）。<br/>∵ ∠PCD = ∠ACP（公共角），<span class="formula-box">CD/CP = CP/CA</span>，<br/>∴ <strong>△PCD ∽ △ACP</strong>（SAS）。' },
+        { t: '③ 线段替换', c: '由相似得 <span class="formula-box font-semibold text-[var(--success)]">PD / PA = CD / CP = ½</span>，即 <strong>½PA = PD</strong>。' },
+        { t: '④ 化折为直求答案', c: '原式 = <span class="formula-box">PB + PD ≥ BD</span>。当 B、P、D 三点共线（P 在线段 BD 与 ⊙C 的交点处）时取得最小值。<br/>在 Rt△BCD 中，由勾股定理：<br/><span class="formula-box font-bold text-[var(--success)]">BD = √(BC² + CD²) = √(6² + 2²) = √40 = 2√10 ≈ 6.325</span>。' }
+      ]
+    },
+    2: {
+      prompt: '<strong>【母题 2 · 提系数 + 圆弧范围】</strong> 正方形 ABCD 边长为 4，以 A 为圆心、半径 r = 2 作四分之一圆弧 EF（E 在 AB 上，F 在 AD 上）。点 P 为圆弧 EF 上一动点，求 <span class="formula-box font-bold text-[var(--primary)]">PB + 2PC</span> 的最小值。',
+      steps: [
+        { t: '① 发现系数 &gt; 1，先提取大系数！', c: '不能直接换 2PC！先把 2 提取出来：<br/><span class="formula-box font-bold text-[var(--primary)]">PB + 2PC = 2 (½PB + PC)</span>。<br/>再验算半径与心距比：<strong>AE / AB = 2 / 4 = ½</strong>，恰好与 ½PB 完美匹配！' },
+        { t: '② 在 AB 上构定点 M', c: '在 AB 上取点 M，使 <span class="formula-box">AM = r² / AB = 2² / 4 = 1</span>（即 M(1, 0)，是 AE 的中点）。<br/>由 ∠PAM = ∠BAP 且 AM/AP = AP/AB = ½，得 <strong>△PAM ∽ △BAP</strong>。' },
+        { t: '③ 替换并连 MC', c: '得 <span class="formula-box font-semibold text-[var(--success)]">½PB = PM</span>，于是 <span class="formula-box">½PB + PC = PM + PC ≥ MC</span>。' },
+        { t: '④ 验弧内 + 勾股求值', c: '线段 MC 完全在正方形第一象限内，必与圆弧 EF 相交于点 P*（<strong>落在限定弧内，有效！</strong>）。<br/>在 Rt△MBC 中，MB = 4 - 1 = 3，BC = 4，<span class="formula-box">MC = √(3² + 4²) = 5</span>。<br/>别忘了乘回提取的 2！<span class="formula-box font-bold text-[var(--success)]">最小值 = 2 × 5 = 10</span>！' }
+      ]
+    },
+    3: {
+      prompt: '<strong>【母题 3 · 阿氏圆隐圆判定】</strong> 已知线段 AB = 6，平面上动点 P 满足 <span class="formula-box font-bold text-[var(--primary)]">PA = 2PB</span>。求：(1) <strong>△PAB 面积的最大值</strong>；(2) <strong>∠PAB 的最大值</strong>。',
+      steps: [
+        { t: '① 识别隐藏轨迹（阿氏圆）', c: '条件 PA / PB = 2（常数 k = 2 ≠ 1），动点 P 的轨迹是以线段 AB 的<strong>内分点 M</strong> 和<strong>外分点 N</strong> 为直径的阿氏圆！' },
+        { t: '② 算出圆心 O 和半径 r', c: '设 A(-3, 0)、B(3, 0)。<br/>内分点：MA/MB = 2 ⇒ <strong>M(1, 0)</strong>（MA=4, MB=2）。<br/>外分点：NA/NB = 2 ⇒ <strong>N(9, 0)</strong>（NA=12, NB=6）。<br/>故圆心 <strong>O(5, 0)</strong>，半径 <strong>r = (9-1)/2 = 4</strong>！' },
+        { t: '③ 求 △PAB 面积最大值', c: '底边 AB = 6 固定，当 OP ⊥ AB 时 P 到直线 AB 距离最大，等于半径 <strong>r = 4</strong>。<br/><span class="formula-box font-bold text-[var(--success)]">S_max = ½ × 6 × 4 = 12</span>。' },
+        { t: '④ 求 ∠PAB 最大值（相切！）', c: '当直线 AP 与阿氏圆 <strong>相切于 P</strong> 时，∠PAB 达到最大！<br/>此时 OP ⊥ AP，OA = 5 - (-3) = 8，OP = 4。<br/>在 Rt△AOP 中，<span class="formula-box">sin ∠OAP = OP / OA = 4/8 = ½</span> ⇒ <span class="formula-box font-bold text-[var(--success)]">∠PAB_max = 30°</span>！' }
+      ]
+    }
+  };
+
+  function getExMapper(idx) {
+    if (idx === 1) return createMapper(640, 420, 2.2, 1.8, 39);
+    if (idx === 2) return createMapper(640, 420, 2.0, 2.0, 74);
+    return createMapper(640, 420, 3.0, 0.2, 40);
+  }
+
+  const exStartDrag = attachDrag(exSvg, (pt) => {
+    const idx = exState.current;
+    const map = getExMapper(idx);
+    const mp = map.fromSvg(pt.x, pt.y);
+    if (idx === 1) {
+      exState.angle[1] = Math.atan2(mp.y, mp.x);
+    } else if (idx === 2) {
+      let a = Math.atan2(mp.y, mp.x);
+      a = Math.max(0.02, Math.min(Math.PI / 2 - 0.02, a));
+      exState.angle[2] = a;
+    } else {
+      exState.angle[3] = Math.atan2(mp.y, mp.x - 5);
+    }
+    renderExample();
+  });
+
+  function renderExample() {
+    const idx = exState.current;
+    const cfg = exConfigs[idx];
+    document.getElementById('ex-problem-text').innerHTML = cfg.prompt;
+    document.querySelectorAll('.ex-tab-btn').forEach((b) => b.setAttribute('data-active', Number(b.dataset.ex) === idx ? 'true' : 'false'));
+
+    const solBox = document.getElementById('ex-solution-steps');
+    if (exState.showAllSol) {
+      solBox.innerHTML = cfg.steps.map((s) => `
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+          <div class="font-bold text-[var(--primary)]">${s.t}</div>
+          <div class="text-[var(--muted-foreground)]">${s.c}</div>
+        </div>`).join('');
+    } else {
+      solBox.innerHTML = `<div class="p-4 rounded-xl bg-[var(--content)] border border-dashed border-[var(--border)] text-center text-[var(--muted-foreground)]">已收起解析，先试着拖动左侧动点 P 思考，再点击右上角“展开全部解析”！</div>`;
+    }
+
+    const map = getExMapper(idx);
+    exSvg.innerHTML = '';
+    drawGrid(exSvg, 640, 420, map, 1, false);
+    const liveBar = document.getElementById('ex-live-bar');
+
+    if (idx === 1) {
+      const C = { x: 0, y: 0 }, A = { x: 8, y: 0 }, B = { x: 0, y: 6 }, D = { x: 2, y: 0 }, r = 4;
+      const P = { x: r * Math.cos(exState.angle[1]), y: r * Math.sin(exState.angle[1]) };
+      const sC = map.toPt(0, 0), sA = map.toPt(8, 0), sB = map.toPt(0, 6), sD = map.toPt(2, 0), sP = map.toPt(P.x, P.y);
+
+      el('polygon', { points: `${sC.x},${sC.y} ${sA.x},${sA.y} ${sB.x},${sB.y}`, fill: 'var(--border)', 'fill-opacity': 0.16, stroke: 'var(--foreground)', 'stroke-width': 2 }, exSvg);
+      drawRightAngle(exSvg, sC.x, sC.y, sA.x, sC.y, sB.x, sB.y, 12, 'var(--foreground)');
+      el('circle', { cx: sC.x, cy: sC.y, r: map.r(r), fill: 'var(--primary)', 'fill-opacity': 0.06, stroke: 'var(--primary)', 'stroke-width': 2.2 }, exSvg);
+
+      if (exState.showAux) {
+        el('line', { x1: sC.x, y1: sC.y, x2: sP.x, y2: sP.y, stroke: 'var(--primary)', 'stroke-width': 1.8, 'stroke-dasharray': '5 3' }, exSvg);
+        el('line', { x1: sP.x, y1: sP.y, x2: sD.x, y2: sD.y, stroke: 'var(--success)', 'stroke-width': 2.5 }, exSvg);
+        el('line', { x1: sB.x, y1: sB.y, x2: sD.x, y2: sD.y, stroke: 'var(--error)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, exSvg);
+        const opt = segmentCircleIntersections(B, D, C, r)[0];
+        if (opt) {
+          const sOpt = map.toPt(opt.x, opt.y);
+          el('circle', { cx: sOpt.x, cy: sOpt.y, r: 5, fill: 'none', stroke: 'var(--error)', 'stroke-width': 2 }, exSvg);
+        }
+        drawPoint(exSvg, sD.x, sD.y, 'var(--success)', 'D(2,0)', 0, 19);
+      }
+
+      el('line', { x1: sP.x, y1: sP.y, x2: sA.x, y2: sA.y, stroke: 'var(--chart-1)', 'stroke-width': 2.4 }, exSvg);
+      el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-2)', 'stroke-width': 2.4 }, exSvg);
+      drawPoint(exSvg, sC.x, sC.y, 'var(--primary)', 'C', -14, 18);
+      drawPoint(exSvg, sA.x, sA.y, 'var(--chart-1)', 'A', 14, 18);
+      drawPoint(exSvg, sB.x, sB.y, 'var(--chart-2)', 'B', -16, -8);
+      drawDraggablePoint(exSvg, sP.x, sP.y, 'var(--primary)', 'P', 0, -18, exStartDrag);
+
+      const pa = dist(P, A), pb = dist(P, B), val = pb + 0.5 * pa, min = Math.sqrt(40);
+      liveBar.innerHTML = `<span>当前 <strong>PB + ½PA</strong> = <strong class="font-mono text-[var(--primary)]">${val.toFixed(3)}</strong></span><span>理论最小值 <strong>2√10</strong> ≈ <strong class="font-mono text-[var(--success)]">${min.toFixed(3)}</strong></span><span class="font-mono font-semibold" style="color:${Math.abs(val - min) < 0.02 ? 'var(--success)' : 'var(--warning)'}">${Math.abs(val - min) < 0.02 ? '✓ 已达最小' : '差值 +' + (val - min).toFixed(3)}</span>`;
+    } else if (idx === 2) {
+      const A = { x: 0, y: 0 }, B = { x: 4, y: 0 }, C = { x: 4, y: 4 }, D = { x: 0, y: 4 }, M = { x: 1, y: 0 }, r = 2;
+      const P = { x: r * Math.cos(exState.angle[2]), y: r * Math.sin(exState.angle[2]) };
+      const sA = map.toPt(0, 0), sB = map.toPt(4, 0), sC = map.toPt(4, 4), sD = map.toPt(0, 4), sM = map.toPt(1, 0), sP = map.toPt(P.x, P.y);
+      const sE = map.toPt(2, 0), sF = map.toPt(0, 2);
+
+      el('polygon', { points: `${sA.x},${sA.y} ${sB.x},${sB.y} ${sC.x},${sC.y} ${sD.x},${sD.y}`, fill: 'var(--border)', 'fill-opacity': 0.14, stroke: 'var(--foreground)', 'stroke-width': 2 }, exSvg);
+      el('path', { d: `M ${sE.x} ${sE.y} A ${map.r(r)} ${map.r(r)} 0 0 0 ${sF.x} ${sF.y}`, fill: 'none', stroke: 'var(--primary)', 'stroke-width': 3 }, exSvg);
+      el('path', { d: `M ${sA.x} ${sA.y} L ${sE.x} ${sE.y} A ${map.r(r)} ${map.r(r)} 0 0 0 ${sF.x} ${sF.y} Z`, fill: 'var(--primary)', 'fill-opacity': 0.08, stroke: 'none' }, exSvg);
+
+      if (exState.showAux) {
+        el('line', { x1: sA.x, y1: sA.y, x2: sP.x, y2: sP.y, stroke: 'var(--primary)', 'stroke-width': 1.8, 'stroke-dasharray': '5 3' }, exSvg);
+        el('line', { x1: sP.x, y1: sP.y, x2: sM.x, y2: sM.y, stroke: 'var(--success)', 'stroke-width': 2.5 }, exSvg);
+        el('line', { x1: sM.x, y1: sM.y, x2: sC.x, y2: sC.y, stroke: 'var(--error)', 'stroke-width': 2.1, 'stroke-dasharray': '6 4' }, exSvg);
+        const opt = segmentCircleIntersections(M, C, A, r)[0];
+        if (opt) {
+          const sOpt = map.toPt(opt.x, opt.y);
+          el('circle', { cx: sOpt.x, cy: sOpt.y, r: 5.5, fill: 'none', stroke: 'var(--error)', 'stroke-width': 2 }, exSvg);
+          txt(exSvg, sOpt.x + 18, sOpt.y - 12, 'P*', { class: 'svg-label-sm', fill: 'var(--error)' });
+        }
+        drawPoint(exSvg, sM.x, sM.y, 'var(--success)', 'M(1,0)', 0, 19);
+      }
+
+      el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-1)', 'stroke-width': 2.4 }, exSvg);
+      el('line', { x1: sP.x, y1: sP.y, x2: sC.x, y2: sC.y, stroke: 'var(--chart-2)', 'stroke-width': 2.4 }, exSvg);
+      drawPoint(exSvg, sA.x, sA.y, 'var(--foreground)', 'A', -15, 16);
+      drawPoint(exSvg, sB.x, sB.y, 'var(--chart-1)', 'B', 15, 16);
+      drawPoint(exSvg, sC.x, sC.y, 'var(--chart-2)', 'C', 15, -12);
+      drawPoint(exSvg, sD.x, sD.y, 'var(--foreground)', 'D', -15, -12);
+      drawPoint(exSvg, sE.x, sE.y, 'var(--primary)', 'E', 0, 19, 3.8);
+      drawPoint(exSvg, sF.x, sF.y, 'var(--primary)', 'F', -16, 0, 3.8);
+      drawDraggablePoint(exSvg, sP.x, sP.y, 'var(--primary)', 'P', -12, -16, exStartDrag);
+
+      const pb = dist(P, B), pc = dist(P, C), val = pb + 2 * pc;
+      liveBar.innerHTML = `<span>当前 <strong>PB + 2PC</strong> = <strong class="font-mono text-[var(--primary)]">${val.toFixed(3)}</strong></span><span>理论最小值 <strong>2×MC</strong> = <strong class="font-mono text-[var(--success)]">10.000</strong></span><span class="font-mono font-semibold" style="color:${Math.abs(val - 10) < 0.03 ? 'var(--success)' : 'var(--warning)'}">${Math.abs(val - 10) < 0.03 ? '✓ 已达最小' : '差值 +' + (val - 10).toFixed(3)}</span>`;
+    } else {
+      const A = { x: -3, y: 0 }, B = { x: 3, y: 0 }, O = { x: 5, y: 0 }, r = 4, M = { x: 1, y: 0 }, N = { x: 9, y: 0 };
+      const P = { x: O.x + r * Math.cos(exState.angle[3]), y: r * Math.sin(exState.angle[3]) };
+      const sA = map.toPt(A.x, 0), sB = map.toPt(B.x, 0), sO = map.toPt(O.x, 0), sM = map.toPt(M.x, 0), sN = map.toPt(N.x, 0), sP = map.toPt(P.x, P.y);
+      const sPh = map.toPt(P.x, 0);
+
+      // 三角形 PAB 填充
+      el('polygon', { points: `${sA.x},${sA.y} ${sB.x},${sB.y} ${sP.x},${sP.y}`, fill: 'var(--chart-3)', 'fill-opacity': 0.16, stroke: 'none' }, exSvg);
+      el('circle', { cx: sO.x, cy: sO.y, r: map.r(r), fill: 'var(--primary)', 'fill-opacity': 0.06, stroke: 'var(--primary)', 'stroke-width': 2.2 }, exSvg);
+      el('line', { x1: 15, y1: sA.y, x2: 625, y2: sA.y, stroke: 'var(--border)', 'stroke-width': 1.3 }, exSvg);
+      el('line', { x1: sA.x, y1: sA.y, x2: sB.x, y2: sB.y, stroke: 'var(--foreground)', 'stroke-width': 2.6 }, exSvg);
+
+      if (exState.showAux) {
+        el('line', { x1: sP.x, y1: sP.y, x2: sPh.x, y2: sPh.y, stroke: 'var(--success)', 'stroke-width': 1.8, 'stroke-dasharray': '5 3' }, exSvg);
+        // 切线参考点 (OA=8, OP=4 => 切点角度 = 120°)
+        const T = { x: 5 + 4 * Math.cos(2 * Math.PI / 3), y: 4 * Math.sin(2 * Math.PI / 3) };
+        const sT = map.toPt(T.x, T.y);
+        el('line', { x1: sA.x, y1: sA.y, x2: sT.x, y2: sT.y, stroke: 'var(--error)', 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }, exSvg);
+        el('line', { x1: sO.x, y1: sO.y, x2: sT.x, y2: sT.y, stroke: 'var(--error)', 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }, exSvg);
+        drawRightAngle(exSvg, sT.x, sT.y, sA.x, sA.y, sO.x, sO.y, 10, 'var(--error)');
+        txt(exSvg, sT.x - 20, sT.y - 16, '切点(30°)', { class: 'svg-label-sm', fill: 'var(--error)' });
+        drawPoint(exSvg, sO.x, sO.y, 'var(--primary)', 'O(5,0)', 0, 19, 4.5);
+        drawPoint(exSvg, sM.x, sM.y, 'var(--muted-foreground)', 'M', 0, 19, 3.8);
+        drawPoint(exSvg, sN.x, sN.y, 'var(--muted-foreground)', 'N', 6, 19, 3.8);
+      }
+
+      el('line', { x1: sP.x, y1: sP.y, x2: sA.x, y2: sA.y, stroke: 'var(--chart-1)', 'stroke-width': 2.5 }, exSvg);
+      el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-2)', 'stroke-width': 2.5 }, exSvg);
+      drawPoint(exSvg, sA.x, sA.y, 'var(--chart-1)', 'A(-3,0)', 0, 19);
+      drawPoint(exSvg, sB.x, sB.y, 'var(--chart-2)', 'B(3,0)', 0, 19);
+      drawDraggablePoint(exSvg, sP.x, sP.y, 'var(--primary)', 'P', 0, -18, exStartDrag);
+
+      const area = 0.5 * 6 * Math.abs(P.y);
+      const ang = (Math.atan2(Math.abs(P.y), P.x - A.x) * 180) / Math.PI;
+      liveBar.innerHTML = `<span>当前面积 <strong>S</strong> = <strong class="font-mono text-[var(--success)]">${area.toFixed(2)}</strong>（最大 12）</span><span>当前 <strong>∠PAB</strong> = <strong class="font-mono text-[var(--error)]">${ang.toFixed(1)}°</strong>（最大 30°）</span><span class="font-mono text-[var(--primary)]">PA/PB = ${(dist(P, A) / dist(P, B)).toFixed(3)}</span>`;
+    }
+  }
+
+  document.querySelectorAll('.ex-tab-btn').forEach((b) => b.addEventListener('click', () => { exState.current = Number(b.dataset.ex); renderExample(); }));
+  bindChipToggle('ex-toggle-aux', () => exState.showAux, (v) => exState.showAux = v, renderExample);
+  document.getElementById('ex-reveal-btn').addEventListener('click', () => { exState.showAllSol = !exState.showAllSol; renderExample(); });
+  document.getElementById('ex-snap-btn').addEventListener('click', () => {
+    const idx = exState.current;
+    if (idx === 1) {
+      const opt = segmentCircleIntersections({ x: 0, y: 6 }, { x: 2, y: 0 }, { x: 0, y: 0 }, 4)[0];
+      if (opt) exState.angle[1] = Math.atan2(opt.y, opt.x);
+    } else if (idx === 2) {
+      const opt = segmentCircleIntersections({ x: 1, y: 0 }, { x: 4, y: 4 }, { x: 0, y: 0 }, 2)[0];
+      if (opt) exState.angle[2] = Math.atan2(opt.y, opt.x);
+    } else {
+      exState.angle[3] = (2 * Math.PI) / 3; // 30° 切点
+    }
+    renderExample();
+  });
+
+  /* ==================== 模块 5：阿氏圆 vs 胡不归 同屏对比 ==================== */
+  const cmpState = {
+    aAngle: 1.85,
+    hX: 0.2
+  };
+  const cmpASvg = document.getElementById('svg-cmp-apoll');
+  const cmpHSvg = document.getElementById('svg-cmp-hbg');
+  const cmpAMap = createMapper(460, 320, 1.5, 0.9, 34);
+  const cmpHMap = createMapper(460, 320, 1.8, 0.5, 34);
+
+  const cmpAStartDrag = attachDrag(cmpASvg, (pt) => {
+    const mp = cmpAMap.fromSvg(pt.x, pt.y);
+    cmpState.aAngle = Math.atan2(mp.y, mp.x);
+    renderCmpApoll();
+  });
+
+  const cmpHStartDrag = attachDrag(cmpHSvg, (pt) => {
+    const mp = cmpHMap.fromSvg(pt.x, pt.y);
+    cmpState.hX = Math.max(-3.6, Math.min(5.6, mp.x));
+    renderCmpHbg();
+  });
+
+  function renderCmpApoll() {
+    cmpASvg.innerHTML = '';
+    drawGrid(cmpASvg, 460, 320, cmpAMap, 1, false);
+    const O = { x: 0, y: 0 }, r = 3, B = { x: 6, y: 0 }, C = { x: 1.5, y: 0 }, A = { x: 0, y: 4.5 };
+    const P = { x: r * Math.cos(cmpState.aAngle), y: r * Math.sin(cmpState.aAngle) };
+    const sO = cmpAMap.toPt(0, 0), sB = cmpAMap.toPt(6, 0), sC = cmpAMap.toPt(1.5, 0), sA = cmpAMap.toPt(0, 4.5), sP = cmpAMap.toPt(P.x, P.y);
+
+    el('circle', { cx: sO.x, cy: sO.y, r: cmpAMap.r(r), fill: 'var(--primary)', 'fill-opacity': 0.06, stroke: 'var(--primary)', 'stroke-width': 2.2 }, cmpASvg);
+    el('line', { x1: sO.x, y1: sO.y, x2: sB.x, y2: sB.y, stroke: 'var(--muted-foreground)', 'stroke-width': 1.5 }, cmpASvg);
+    el('line', { x1: sA.x, y1: sA.y, x2: sC.x, y2: sC.y, stroke: 'var(--error)', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, cmpASvg);
+    el('line', { x1: sP.x, y1: sP.y, x2: sC.x, y2: sC.y, stroke: 'var(--success)', 'stroke-width': 2.4 }, cmpASvg);
+    el('line', { x1: sP.x, y1: sP.y, x2: sA.x, y2: sA.y, stroke: 'var(--chart-1)', 'stroke-width': 2.4 }, cmpASvg);
+    el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-2)', 'stroke-width': 2.2 }, cmpASvg);
+
+    const opt = segmentCircleIntersections(A, C, O, r)[0];
+    if (opt) {
+      const sOpt = cmpAMap.toPt(opt.x, opt.y);
+      el('circle', { cx: sOpt.x, cy: sOpt.y, r: 4.5, fill: 'none', stroke: 'var(--error)', 'stroke-width': 2 }, cmpASvg);
+    }
+    drawPoint(cmpASvg, sO.x, sO.y, 'var(--primary)', 'O', -12, 16, 4);
+    drawPoint(cmpASvg, sC.x, sC.y, 'var(--success)', 'C', 0, 17, 4.5);
+    drawPoint(cmpASvg, sB.x, sB.y, 'var(--chart-2)', 'B', 10, 17, 4.5);
+    drawPoint(cmpASvg, sA.x, sA.y, 'var(--chart-1)', 'A', -15, -6, 4.5);
+    drawDraggablePoint(cmpASvg, sP.x, sP.y, 'var(--primary)', 'P', 0, -16, cmpAStartDrag);
+
+    const val = dist(P, A) + 0.5 * dist(P, B);
+    const min = dist(A, C);
+    document.getElementById('cmp-a-val').textContent = `PA+½PB = ${val.toFixed(3)}（最小 ${min.toFixed(3)}）`;
+  }
+
+  function renderCmpHbg() {
+    cmpHSvg.innerHTML = '';
+    drawGrid(cmpHSvg, 460, 320, cmpHMap, 1, false);
+    const A = { x: 0, y: 4 }, B = { x: 6, y: 0 }, P = { x: cmpState.hX, y: 0 };
+    // 射线 Bm 与水平线夹角 30°（sin 30° = 1/2）
+    const ux = -Math.cos(Math.PI / 6), uy = -Math.sin(Math.PI / 6);
+    const endRay = { x: B.x + 11.5 * ux, y: B.y + 11.5 * uy };
+    // 垂足 D：向量 BP 在 u 上投影
+    const proj = (P.x - B.x) * ux + (P.y - B.y) * uy;
+    const D = { x: B.x + proj * ux, y: B.y + proj * uy };
+    // A 到射线的垂足 D*
+    const projOpt = (A.x - B.x) * ux + (A.y - B.y) * uy;
+    const Dopt = { x: B.x + projOpt * ux, y: B.y + projOpt * uy };
+
+    const sA = cmpHMap.toPt(A.x, A.y), sB = cmpHMap.toPt(B.x, B.y), sP = cmpHMap.toPt(P.x, P.y);
+    const sRay = cmpHMap.toPt(endRay.x, endRay.y), sD = cmpHMap.toPt(D.x, D.y), sDopt = cmpHMap.toPt(Dopt.x, Dopt.y);
+
+    // 动点直线 l
+    el('line', { x1: 12, y1: sB.y, x2: 448, y2: sB.y, stroke: 'var(--chart-3)', 'stroke-width': 2.4 }, cmpHSvg);
+    // 30° 射线
+    el('line', { x1: sB.x, y1: sB.y, x2: sRay.x, y2: sRay.y, stroke: 'var(--muted-foreground)', 'stroke-width': 2 }, cmpHSvg);
+    drawAngleArc(cmpHSvg, sB.x, sB.y, Math.PI, Math.PI - Math.PI / 6, 30, 'var(--warning)', 1.8, false);
+    txt(cmpHSvg, sB.x - 48, sB.y + 14, '30°', { class: 'svg-label-sm', fill: 'var(--warning)' });
+
+    // 最优垂线段 AD*
+    el('line', { x1: sA.x, y1: sA.y, x2: sDopt.x, y2: sDopt.y, stroke: 'var(--error)', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, cmpHSvg);
+    drawRightAngle(cmpHSvg, sDopt.x, sDopt.y, sA.x, sA.y, sRay.x, sRay.y, 9, 'var(--error)');
+
+    // 当前垂线段 PD
+    el('line', { x1: sP.x, y1: sP.y, x2: sD.x, y2: sD.y, stroke: 'var(--success)', 'stroke-width': 2.4 }, cmpHSvg);
+    drawRightAngle(cmpHSvg, sD.x, sD.y, sP.x, sP.y, sRay.x, sRay.y, 9, 'var(--success)');
+
+    // PA 与 PB
+    el('line', { x1: sP.x, y1: sP.y, x2: sA.x, y2: sA.y, stroke: 'var(--chart-1)', 'stroke-width': 2.4 }, cmpHSvg);
+    el('line', { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y, stroke: 'var(--chart-2)', 'stroke-width': 2.4 }, cmpHSvg);
+
+    drawPoint(cmpHSvg, sA.x, sA.y, 'var(--chart-1)', 'A', -15, -6, 4.5);
+    drawPoint(cmpHSvg, sB.x, sB.y, 'var(--chart-2)', 'B', 10, 17, 4.5);
+    drawPoint(cmpHSvg, sD.x, sD.y, 'var(--success)', 'D', -8, 17, 4.2);
+    drawDraggablePoint(cmpHSvg, sP.x, sP.y, 'var(--chart-3)', 'P', 0, -16, cmpHStartDrag);
+
+    const val = dist(P, A) + 0.5 * dist(P, B);
+    const min = 3 + 2 * Math.sqrt(3);
+    document.getElementById('cmp-h-val').textContent = `PA+½PB = ${val.toFixed(3)}（最小 ${min.toFixed(3)}）`;
+  }
+
+  document.getElementById('cmp-snap-both').addEventListener('click', () => {
+    const opt = segmentCircleIntersections({ x: 0, y: 4.5 }, { x: 1.5, y: 0 }, { x: 0, y: 0 }, 3)[0];
+    if (opt) cmpState.aAngle = Math.atan2(opt.y, opt.x);
+    cmpState.hX = 4 / Math.sqrt(3);
+    renderCmpApoll();
+    renderCmpHbg();
+  });
+
+  /* ==================== 亮色 / 暗色主题切换 ==================== */
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  function getEffectiveTheme() {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function updateThemeBtnLabel() {
+    if (!themeBtn) return;
+    themeBtn.textContent = getEffectiveTheme() === 'dark' ? '☀️ 亮色' : '🌙 暗色';
+  }
+  if (themeBtn) {
+    updateThemeBtnLabel();
+    themeBtn.addEventListener('click', () => {
+      const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      updateThemeBtnLabel();
+    });
+  }
+
+  /* ==================== 首次渲染 ==================== */
+  renderTheorem();
+})();
+</script>
+</body>
+</html>

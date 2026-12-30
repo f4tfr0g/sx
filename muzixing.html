@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>母子型相似三角形 · 中考压轴动态几何教研工作台</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-soft: #eff6ff;
+      --son: #e11d48;       /* 珊瑚红：子三角形 */
+      --son-soft: #ffe4e6;
+      --mother: #059669;    /* 翠绿：母三角形 */
+      --mother-soft: #d1fae5;
+      --common: #d97706;    /* 琥珀黄：公共角与公共边 */
+      --common-soft: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header */
+    .workbench-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #fff;
+      padding: 24px 20px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 {
+      font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* Main Module Tabs */
+    .main-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .main-nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.28);
+    }
+
+    /* Container & Panels */
+    .container {
+      max-width: 1180px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+    .module-panel { display: none; animation: fadeIn 0.25s ease; }
+    .module-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--surface-alt);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .sub-tab {
+      flex: 1;
+      min-width: 150px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .sub-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    /* Layouts */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 900px) {
+      .lab-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* SVG Stage */
+    .svg-stage {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .draggable { cursor: grab; }
+    .draggable:active { cursor: grabbing; }
+
+    /* Controls & Buttons */
+    .control-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover:not(:disabled) { background: #1e40af; }
+    .btn-son.active, .btn-son-solid { background: var(--son); color: #fff; border-color: var(--son); }
+    .btn-mother.active, .btn-mother-solid { background: var(--mother); color: #fff; border-color: var(--mother); }
+    .btn-common.active, .btn-common-solid { background: var(--common); color: #fff; border-color: var(--common); }
+
+    .slider-row { margin-bottom: 12px; }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary-light); cursor: pointer; }
+
+    /* Metrics & Bars */
+    .metrics-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    .metrics-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .metric {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .metric .lbl { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .metric .val { font-size: 1.02rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    .bar-group { margin: 10px 0; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .bar-item { margin-bottom: 8px; }
+    .bar-item:last-child { margin-bottom: 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.15s ease; }
+
+    .status-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .status-ok { background: var(--mother-soft); color: #065f46; border: 1px solid #6ee7b7; }
+    .status-warn { background: var(--common-soft); color: #92400e; border: 1px solid #fcd34d; }
+    .status-info { background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe; }
+
+    /* Math Typography */
+    .math-formula {
+      background: #fff;
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+    .c-son { color: var(--son); }
+    .c-mother { color: var(--mother); }
+    .c-common { color: var(--common); }
+    .c-primary { color: var(--primary); }
+
+    /* Radar & SOP */
+    .radar-item {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .radar-item:hover { border-color: var(--primary-light); background: var(--primary-soft); }
+    .radar-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.12);
+    }
+    .radar-num {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem; flex-shrink: 0;
+    }
+
+    .sop-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 900px) { .sop-grid { grid-template-columns: 1fr; } }
+    .sop-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .sop-card h4 { font-size: 0.95rem; color: var(--primary); margin-bottom: 6px; }
+    .sop-card p { font-size: 0.84rem; color: var(--text-muted); }
+
+    /* Theater Stepper */
+    .step-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .step-chip {
+      flex: 1; min-width: 100px;
+      padding: 7px 10px; border-radius: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 700; text-align: center;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .step-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .step-chip.done { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
+    .step-explain {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; min-height: 128px;
+      margin-bottom: 12px; font-size: 0.92rem;
+    }
+    .step-explain h4 { color: var(--primary); margin-bottom: 6px; font-size: 1rem; }
+
+    /* Pitfall cards */
+    .pitfall-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--son);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .pitfall-card h4 { color: var(--son); font-size: 0.96rem; margin-bottom: 6px; }
+    .pitfall-card p { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Quiz */
+    .quiz-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .quiz-meta {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+    }
+    .q-badge {
+      font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+    }
+    .q-basic { background: var(--mother-soft); color: #065f46; }
+    .q-mid { background: var(--primary-soft); color: var(--primary); }
+    .q-trap { background: var(--common-soft); color: #92400e; }
+    .q-hard { background: var(--son-soft); color: #9f1239; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    @media (max-width: 600px) { .quiz-opts { grid-template-columns: 1fr; } }
+    .quiz-opt {
+      text-align: left; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--primary-light); background: var(--primary-soft); }
+    .quiz-opt.correct { background: var(--mother-soft); border-color: var(--mother); color: #065f46; }
+    .quiz-opt.wrong { background: var(--son-soft); border-color: var(--son); color: #9f1239; }
+    .quiz-fb {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      font-size: 0.86rem; display: none;
+    }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--mother-soft); color: #065f46; }
+    .quiz-fb.err { background: var(--son-soft); color: #9f1239; }
+
+    /* Checkbox styling */
+    .check-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      background: #fff; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .check-label input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    @keyframes pulseStroke {
+      0%, 100% { stroke-opacity: 1; stroke-width: 3.5; }
+      50% { stroke-opacity: 0.4; stroke-width: 5.5; }
+    }
+    .pulse-anim { animation: pulseStroke 1.3s infinite ease-in-out; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="workbench-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>母子型相似三角形 · 中考压轴动态几何教研工作台</h1>
+        <p>共角共边模型拆解 · 射影定理 · 圆中规范导角 · 二倍角辅助线 · SSA 反例辟谣</p>
+      </div>
+      <div class="legend-pills">
+        <span class="legend-pill"><span class="dot" style="background:#e11d48;"></span>子三角形</span>
+        <span class="legend-pill"><span class="dot" style="background:#059669;"></span>母三角形</span>
+        <span class="legend-pill"><span class="dot" style="background:#d97706;"></span>公共角 / 公共边</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky 5-Module Navigation -->
+  <div class="main-nav-wrap">
+    <nav class="main-nav" id="main-nav">
+      <button class="nav-tab active" data-mod="mod-1" type="button">🔬 模块1：四大模型实验室</button>
+      <button class="nav-tab" data-mod="mod-2" type="button">📡 模块2：识别雷达与SOP</button>
+      <button class="nav-tab" data-mod="mod-3" type="button">🎬 模块3：中考典例剧场</button>
+      <button class="nav-tab" data-mod="mod-4" type="button">⚠️ 模块4：易错坑与SSA反例</button>
+      <button class="nav-tab" data-mod="mod-5" type="button">📝 模块5：分层实战测试</button>
+    </nav>
+  </div>
+
+  <div class="container">
+
+    <!-- =====================================================
+         MODULE 1: 四大母子模型动态 SVG 实验室
+    ====================================================== -->
+    <section id="mod-1" class="module-panel active">
+      <div class="card">
+        <div class="sub-tabs" id="m1-subtabs">
+          <button class="sub-tab active" data-sub="lab-11" type="button">1.1 标准共角共边 + 拆解翻转</button>
+          <button class="sub-tab" data-sub="lab-12" type="button">1.2 直角双垂直（射影定理）</button>
+          <button class="sub-tab" data-sub="lab-13" type="button">1.3 圆中母子（切割线导角）</button>
+          <button class="sub-tab" data-sub="lab-14" type="button">1.4 隐蔽母子（二倍角构造）</button>
+        </div>
+
+        <!-- 1.1 标准共角共边型 + 拆解翻转动画 -->
+        <div id="lab-11" class="sub-panel active">
+          <div class="lab-grid">
+            <div class="svg-stage">
+              <svg id="svg-11" viewBox="0 0 640 340">
+                <defs>
+                  <pattern id="grid-pat" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#eef2f6" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="640" height="340" fill="url(#grid-pat)"/>
+                <!-- Normal interactive layer -->
+                <g id="l11-normal">
+                  <polygon id="l11-mother" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"/>
+                  <polygon id="l11-son" fill="rgba(225,29,72,0.14)" stroke="#e11d48" stroke-width="2.6" stroke-linejoin="round"/>
+                  <line id="l11-ab" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+                  <line id="l11-bd" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="6 4"/>
+                  <path id="l11-arc-a" fill="rgba(217,119,6,0.28)" stroke="#d97706" stroke-width="2"/>
+                  <path id="l11-arc-c" fill="rgba(5,150,105,0.24)" stroke="#059669" stroke-width="2"/>
+                  <path id="l11-arc-abd" fill="rgba(225,29,72,0.24)" stroke="#e11d48" stroke-width="2"/>
+                  <circle id="l11-pt-a" r="6" fill="#0f172a"/>
+                  <circle id="l11-pt-c" r="6" fill="#059669"/>
+                  <circle id="l11-pt-b" r="9" fill="#d97706" stroke="#fff" stroke-width="2.5" class="draggable"/>
+                  <circle id="l11-pt-d" r="9" fill="#e11d48" stroke="#fff" stroke-width="2.5" class="draggable"/>
+                  <text id="l11-lbl-a" font-size="16" font-weight="800" fill="#0f172a">A</text>
+                  <text id="l11-lbl-b" font-size="16" font-weight="800" fill="#b45309">B (可拖)</text>
+                  <text id="l11-lbl-c" font-size="16" font-weight="800" fill="#059669">C</text>
+                  <text id="l11-lbl-d" font-size="16" font-weight="800" fill="#e11d48">D (可拖)</text>
+                  <text id="l11-txt-ang-abd" font-size="12" font-weight="700" fill="#e11d48"></text>
+                  <text id="l11-txt-ang-c" font-size="12" font-weight="700" fill="#059669"></text>
+                </g>
+                <!-- Split & Flip animation layer -->
+                <g id="l11-split" style="display:none;"></g>
+              </svg>
+            </div>
+
+            <div class="control-box">
+              <div class="btn-row">
+                <button id="btn-11-snap" class="btn btn-primary" type="button">🎯 精准吸附到母子相似位置</button>
+                <button id="btn-11-split" class="btn btn-son-solid" type="button">✨ 一键拆解并翻转对齐</button>
+              </div>
+              <div class="metrics-3">
+                <div class="metric"><div class="lbl">短段 AD</div><div class="val c-son" id="v11-ad">0.00</div></div>
+                <div class="metric"><div class="lbl">公共边 AB</div><div class="val c-common" id="v11-ab">0.00</div></div>
+                <div class="metric"><div class="lbl">整边 AC</div><div class="val c-mother" id="v11-ac">0.00</div></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-item">
+                  <div class="bar-head"><span class="c-common">公共边平方 AB²</span><span id="v11-ab2">0.00</span></div>
+                  <div class="bar-track"><div id="bar11-ab2" class="bar-fill" style="background:#d97706; width:50%;"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-head"><span class="c-primary">乘积 AD · AC</span><span id="v11-adac">0.00</span></div>
+                  <div class="bar-track"><div id="bar11-adac" class="bar-fill" style="background:#2563eb; width:50%;"></div></div>
+                </div>
+              </div>
+              <div class="metrics-2">
+                <div class="metric"><div class="lbl">∠ABD (子)</div><div class="val c-son" id="v11-ang-abd">0°</div></div>
+                <div class="metric"><div class="lbl">∠C (母)</div><div class="val c-mother" id="v11-ang-c">0°</div></div>
+              </div>
+              <div id="status-11" class="status-box status-ok">✅ 已吸附：△ABD ∽ △ACB，AB² = AD · AC！</div>
+              <p style="font-size:0.82rem; color:var(--text-muted); margin-top:8px;">
+                💡 拖动<strong>红点 D</strong>或<strong>黄点 B</strong>观察数值变化；点击<strong>“一键拆解并翻转对齐”</strong>直观理解为何是 △ABD ∽ △ACB（而非 △ABC）。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 直角双垂直（射影定理）实验室 -->
+        <div id="lab-12" class="sub-panel">
+          <div class="lab-grid">
+            <div class="svg-stage">
+              <svg id="svg-12" viewBox="0 0 640 330">
+                <path id="l12-semi" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6 5"/>
+                <polygon id="l12-base" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+                <polygon id="l12-hl1" stroke-width="2.6" stroke-linejoin="round"/>
+                <polygon id="l12-hl2" stroke-width="2.6" stroke-linejoin="round"/>
+                <line id="l12-cd" stroke="#475569" stroke-width="2.2" stroke-dasharray="5 4"/>
+                <line id="l12-common" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                <polyline id="l12-rtc" fill="none" stroke="#334155" stroke-width="1.8"/>
+                <polyline id="l12-rtd" fill="none" stroke="#334155" stroke-width="1.8"/>
+                <circle id="l12-pa" r="6" fill="#0f172a"/>
+                <circle id="l12-pb" r="6" fill="#0f172a"/>
+                <circle id="l12-pd" r="5" fill="#475569"/>
+                <circle id="l12-pc" r="9" fill="#d97706" stroke="#fff" stroke-width="2.5" class="draggable"/>
+                <text id="l12-la" font-size="16" font-weight="800">A</text>
+                <text id="l12-lb" font-size="16" font-weight="800">B</text>
+                <text id="l12-lc" font-size="16" font-weight="800" fill="#b45309">C (沿半圆拖动)</text>
+                <text id="l12-ld" font-size="16" font-weight="800" fill="#334155">D</text>
+                <text id="l12-l-ab" font-size="13" font-weight="700" fill="#64748b" text-anchor="middle">直径 AB = 10.0</text>
+              </svg>
+            </div>
+            <div class="control-box">
+              <div class="btn-row">
+                <button class="btn btn-son active" data-p12="1" type="button">① 左子与母 (AC²=AD·AB)</button>
+                <button class="btn btn-mother" data-p12="2" type="button">② 右子与母 (BC²=BD·BA)</button>
+                <button class="btn btn-common" data-p12="3" type="button">③ 左子与右子 (CD²=AD·BD)</button>
+              </div>
+              <div id="l12-formula" class="math-formula">△ACD ∽ △ABC ⇒ AC² = AD · AB</div>
+              <div class="metrics-2">
+                <div class="metric"><div class="lbl" id="l12-m1-l">AC²</div><div class="val c-common" id="l12-m1-v">0</div></div>
+                <div class="metric"><div class="lbl" id="l12-m2-l">AD · AB</div><div class="val c-primary" id="l12-m2-v">0</div></div>
+              </div>
+              <div class="bar-group">
+                <div style="font-size:0.82rem; font-weight:800; color:var(--primary); margin-bottom:6px;">面积比实时验证（S△ACD : S△CBD : S△ABC）</div>
+                <div style="font-size:0.84rem; font-variant-numeric:tabular-nums;" id="l12-area-ratio">
+                  面积比 = 0 : 0 : 100%<br/>
+                  AD : BD : AB = 0 : 0 : 10.0<br/>
+                  AC² : BC² : AB² = 0 : 0 : 100
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.3 圆中母子型（切割线与规范导角） -->
+        <div id="lab-13" class="sub-panel">
+          <div class="lab-grid">
+            <div class="svg-stage">
+              <svg id="svg-13" viewBox="0 0 640 340">
+                <circle id="l13-circle" cx="380" cy="175" r="105" fill="#fff" stroke="#1e3a8a" stroke-width="2.4"/>
+                <!-- Mother & Son triangles -->
+                <polygon id="l13-mother" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="2.2"/>
+                <polygon id="l13-son" fill="rgba(225,29,72,0.15)" stroke="#e11d48" stroke-width="2.2"/>
+                <!-- Secant & Tangent -->
+                <line id="l13-pbc" stroke="#059669" stroke-width="2.4"/>
+                <line id="l13-pa" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+                <!-- Auxiliary lines for exam proof -->
+                <g id="l13-aux" style="display:none;">
+                  <line id="l13-ae" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>
+                  <line id="l13-be" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>
+                  <polyline id="l13-rta" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+                  <polyline id="l13-rtb" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+                  <path id="l13-arc-e" fill="rgba(37,99,235,0.28)" stroke="#2563eb" stroke-width="2" class="pulse-anim"/>
+                  <circle id="l13-pe" r="5" fill="#2563eb"/>
+                  <text id="l13-le" font-size="15" font-weight="800" fill="#2563eb">E</text>
+                </g>
+                <!-- Angle arcs -->
+                <path id="l13-arc-pab" fill="rgba(225,29,72,0.28)" stroke="#e11d48" stroke-width="2"/>
+                <path id="l13-arc-c" fill="rgba(5,150,105,0.28)" stroke="#059669" stroke-width="2"/>
+                <!-- Points -->
+                <circle cx="380" cy="175" r="4" fill="#1e3a8a"/>
+                <text x="386" y="180" font-size="14" font-weight="800" fill="#1e3a8a">O</text>
+                <circle id="l13-pa-pt" r="6" fill="#d97706"/>
+                <circle id="l13-pb-pt" r="6" fill="#e11d48"/>
+                <circle id="l13-pc-pt" r="6" fill="#059669"/>
+                <circle id="l13-pp-pt" r="9" fill="#1e3a8a" stroke="#fff" stroke-width="2.5" class="draggable"/>
+                <text id="l13-la" font-size="15" font-weight="800" fill="#b45309">A</text>
+                <text id="l13-lb" font-size="15" font-weight="800" fill="#e11d48">B</text>
+                <text id="l13-lc" font-size="15" font-weight="800" fill="#059669">C</text>
+                <text id="l13-lp" font-size="15" font-weight="800" fill="#1e3a8a">P (可拖)</text>
+              </svg>
+            </div>
+            <div class="control-box">
+              <label class="check-label">
+                <input type="checkbox" id="chk-13-aux" checked />
+                显示中考规范导角辅助线（直径 AE + 连 BE）
+              </label>
+              <div class="slider-row">
+                <div class="slider-label"><span>旋转割线 PBC 角度</span><span id="v13-ang">0°</span></div>
+                <input id="sld-13-ang" type="range" min="-22" max="22" step="1" value="8" />
+              </div>
+              <div class="metrics-2">
+                <div class="metric"><div class="lbl">切线平方 PA²</div><div class="val c-common" id="v13-pa2">0</div></div>
+                <div class="metric"><div class="lbl">割线乘积 PB·PC</div><div class="val c-primary" id="v13-pbpc">0</div></div>
+              </div>
+              <div class="status-box status-info" id="l13-proof">
+                <strong>中考规范导角（不跳步）：</strong><br/>
+                ① PA 切 ⊙O 于 A ⇒ OA⊥PA ⇒ ∠PAB + ∠BAE = 90°<br/>
+                ② AE 为直径 ⇒ ∠ABE = 90° ⇒ ∠E + ∠BAE = 90°<br/>
+                ③ 同角的余角相等 ⇒ <strong>∠PAB = ∠E</strong>；同弧 AB 所对圆周角 <strong>∠E = ∠C</strong> ⇒ <strong>∠PAB = ∠C</strong> ⇒ △PAB ∽ △PCA！
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.4 隐蔽母子：二倍角构造辅助线实验室 -->
+        <div id="lab-14" class="sub-panel">
+          <div class="lab-grid">
+            <div class="svg-stage">
+              <svg id="svg-14" viewBox="0 0 640 330"></svg>
+            </div>
+            <div class="control-box">
+              <p style="font-size:0.9rem; font-weight:700; margin-bottom:10px;">经典二倍角三角形：AB = 4，BC = 5，AC = 6（满足 <strong>∠B = 2∠C</strong>）</p>
+              <div class="btn-row">
+                <button id="btn-14-in" class="btn btn-primary" type="button">① 内分：作 ∠B 的角平分线 BD</button>
+                <button id="btn-14-out" class="btn" type="button">② 外延：延长 CB 至 D 使 BD=BA</button>
+              </div>
+              <div id="l14-explain" class="step-explain" style="min-height:150px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 2: 识别雷达与五步解题 SOP
+    ====================================================== -->
+    <section id="mod-2" class="module-panel">
+      <div class="card">
+        <h2 class="card-title">📡 考场条件反射雷达（点击题干信号查看破题模板）</h2>
+        <div class="lab-grid">
+          <div id="radar-list"></div>
+          <div class="control-box">
+            <div class="svg-stage" style="margin-bottom:12px;">
+              <svg id="radar-svg" viewBox="0 0 420 220"></svg>
+            </div>
+            <div id="radar-detail"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🧭 母子相似五步闭环解题 SOP</h2>
+        <div class="sop-grid">
+          <div class="sop-card">
+            <h4>1. 拆比例</h4>
+            <p>遇乘积式 AB²=AD·AC，立即写成比例式 AD/AB = AB/AC，分子分母锁定两组边。</p>
+          </div>
+          <div class="sop-card" style="border-top-color:var(--common);">
+            <h4 class="c-common">2. 找公共</h4>
+            <p>锁定重合的<strong>公共角 ∠A</strong> 与交叉出现的<strong>公共边 AB</strong>，明确谁是子、谁是母。</p>
+          </div>
+          <div class="sop-card" style="border-top-color:var(--son);">
+            <h4 class="c-son">3. 寻二角/夹边</h4>
+            <p>优先找第二组等角（AA）；若无等角，检查公共角两侧夹边是否成比例（SAS）。</p>
+          </div>
+          <div class="sop-card" style="border-top-color:var(--mother);">
+            <h4 class="c-mother">4. 排顶点</h4>
+            <p>按“公共角 → 等角 → 剩余角”严格对齐字母，如 △ABD ∽ △ACB，绝不凭感觉乱写。</p>
+          </div>
+          <div class="sop-card" style="border-top-color:#7c3aed;">
+            <h4 style="color:#7c3aed;">5. 联方程</h4>
+            <p>未知边设为 x，结合 AC = AD + DC 列出方程求解，最后务必检验正负与边长范围。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 3: 中考阶梯典例动态讲题剧场
+    ====================================================== -->
+    <section id="mod-3" class="module-panel">
+      <div class="card">
+        <div class="sub-tabs" id="ex-tabs">
+          <button class="sub-tab active" data-ex="0" type="button">例1 · 基础方程思想</button>
+          <button class="sub-tab" data-ex="1" type="button">例2 · 二倍角一题两解</button>
+          <button class="sub-tab" data-ex="2" type="button">例3 · 圆中规范导角</button>
+          <button class="sub-tab" data-ex="3" type="button">例4 · 母子 vs 反A分类</button>
+        </div>
+
+        <div id="ex-submethod-wrap" class="btn-row" style="display:none; margin-bottom:10px;"></div>
+        <div id="ex-problem" class="math-formula" style="font-family:inherit; font-size:0.96rem; font-weight:600;"></div>
+        <div id="ex-stepbar" class="step-bar"></div>
+
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg id="ex-svg" viewBox="0 0 560 310"></svg>
+          </div>
+          <div class="control-box">
+            <div id="ex-explain" class="step-explain"></div>
+            <div class="btn-row" style="justify-content:space-between; margin-bottom:0;">
+              <button id="ex-prev" class="btn" type="button">⬅ 上一步</button>
+              <button id="ex-auto" class="btn btn-common-solid" type="button">▶ 自动播放</button>
+              <button id="ex-next" class="btn btn-primary" type="button">下一步 ➡</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 4: 六大高频易错坑 + 交互式 SSA 反例实验
+    ====================================================== -->
+    <section id="mod-4" class="module-panel">
+      <div class="card">
+        <h2 class="card-title">🚫 致命误区 1：SSA 伪相似辟谣器（交互式圆规实验）</h2>
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg id="svg-ssa" viewBox="0 0 580 300"></svg>
+          </div>
+          <div class="control-box">
+            <p style="font-size:0.9rem; margin-bottom:12px;">
+              <strong>常见错觉：</strong>“有公共角 ∠A，且 AD/AB = BD/BC（注意不是夹边！），就能证相似？”<br/>
+              点击下方按钮，固定 <strong>∠A、AB、BD</strong> 长度，用圆规以 B 为圆心、BD 为半径画弧，看看射线 AC 上有几个交点！
+            </p>
+            <div class="btn-row">
+              <button id="btn-ssa-run" class="btn btn-son-solid" type="button">🔄 旋转圆弧寻找交点</button>
+              <button id="btn-ssa-reset" class="btn" type="button">重置画面</button>
+            </div>
+            <div id="ssa-status" class="status-box status-warn">
+              点击“旋转圆弧寻找交点”，见证同一组 SSA 条件截出两个完全不同的三角形 △ABD₁ 与 △ABD₂！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">⚠️ 其余五大考场高频易错坑</h2>
+        <div class="grid-3">
+          <div class="pitfall-card">
+            <h4>坑 2：对应顶点写反</h4>
+            <p>凭感觉把 △ABD ∽ △ACB 写成 △ABD ∽ △ABC，导致比例式全部错位。务必用“公共角→等角→第三角”对齐。</p>
+          </div>
+          <div class="pitfall-card">
+            <h4>坑 3：非直角乱用射影定理</h4>
+            <p>只有 ∠ACB=90° 且 CD⊥AB 时才有 CD²=AD·BD！普通母子相似中 BD² ≠ AD·CD，切忌张冠李戴。</p>
+          </div>
+          <div class="pitfall-card">
+            <h4>坑 4：圆中直接套弦切角定理</h4>
+            <p>弦切角定理已从多数地区教材正文移除，中考大题直接写“由弦切角定理得 ∠PAB=∠C”极易扣 2~3 分，必须连半径+作直径规范导角。</p>
+          </div>
+          <div class="pitfall-card">
+            <h4>坑 5：漏掉直线/射线上的动点多解</h4>
+            <p>题干若说“点 D 在<strong>直线</strong> AC 上”而非“线段 AC 上”，点 D 可能在延长线上，需分类讨论。</p>
+          </div>
+          <div class="pitfall-card">
+            <h4>坑 6：方程未舍负根或未验范围</h4>
+            <p>如 x(x+5)=36 解得 x₁=4, x₂=-9，必须明确写出“∵ AD > 0，∴ 舍去 x=-9”；若点在线段上还需检验 AD < AC。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 5: 分层随堂实战测试
+    ====================================================== -->
+    <section id="mod-5" class="module-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
+          <h2 class="card-title" style="margin-bottom:0;">📝 分层随堂实战测试（6题全覆盖）</h2>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="quiz-score" style="font-weight:800; color:var(--primary); font-size:1rem;">当前得分：0 / 6</span>
+            <button id="btn-quiz-reset" class="btn" type="button">🔄 一键重置</button>
+          </div>
+        </div>
+        <div id="quiz-list"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function() {
+      // Geometry Helpers
+      const dist = (p, q) => Math.hypot(q.x - p.x, q.y - p.y);
+      const rad2deg = r => r * 180 / Math.PI;
+      const deg2rad = d => d * Math.PI / 180;
+      const angBetween = (v1, v2) => {
+        const m = Math.hypot(v1.x, v1.y) * Math.hypot(v2.x, v2.y);
+        return m === 0 ? 0 : Math.acos(Math.max(-1, Math.min(1, (v1.x*v2.x + v1.y*v2.y) / m)));
+      };
+      function arcPath(v, p1, p2, r) {
+        let a1 = Math.atan2(p1.y - v.y, p1.x - v.x);
+        let a2 = Math.atan2(p2.y - v.y, p2.x - v.x);
+        let diff = a2 - a1;
+        while (diff <= -Math.PI) diff += 2 * Math.PI;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+        const sweep = diff >= 0 ? 1 : 0;
+        return `M ${v.x} ${v.y} L ${v.x + r*Math.cos(a1)} ${v.y + r*Math.sin(a1)} A ${r} ${r} 0 0 ${sweep} ${v.x + r*Math.cos(a2)} ${v.y + r*Math.sin(a2)} Z`;
+      }
+      function rightAnglePts(v, p1, p2, s = 12) {
+        const d1 = dist(v, p1), d2 = dist(v, p2);
+        const u1x = (p1.x - v.x)/d1, u1y = (p1.y - v.y)/d1;
+        const u2x = (p2.x - v.x)/d2, u2y = (p2.y - v.y)/d2;
+        return `${v.x + u1x*s},${v.y + u1y*s} ${v.x + (u1x+u2x)*s},${v.y + (u1y+u2y)*s} ${v.x + u2x*s},${v.y + u2y*s}`;
+      }
+      function getSvgPt(svg, evt, vw, vh) {
+        const rect = svg.getBoundingClientRect();
+        const cx = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const cy = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return { x: (cx - rect.left) * (vw / rect.width), y: (cy - rect.top) * (vh / rect.height) };
+      }
+
+      /* =====================================================
+         MAIN & SUB NAVIGATION
+      ====================================================== */
+      document.querySelectorAll('#main-nav .nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#main-nav .nav-tab').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.mod).classList.add('active');
+        });
+      });
+
+      document.querySelectorAll('#m1-subtabs .sub-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#m1-subtabs .sub-tab').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('#mod-1 .sub-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.sub).classList.add('active');
+        });
+      });
+
+      /* =====================================================
+         LAB 1.1: Standard Mother-Son + Split & Flip Animation
+      ====================================================== */
+      const l11 = {
+        svg: document.getElementById('svg-11'),
+        A: { x: 80, y: 275 },
+        C: { x: 560, y: 275 }, // AC = 480px = 12 units (40px = 1 unit)
+        B: { x: 185, y: 65 },
+        t: 0.25,
+        scale: 40,
+        isSplit: false,
+        dragTarget: null
+      };
+
+      function snap11() {
+        const ab = dist(l11.A, l11.B);
+        const ac = dist(l11.A, l11.C);
+        if (ab >= ac * 0.92) {
+          l11.B = { x: 185, y: 75 };
+        }
+        const ab2 = dist(l11.A, l11.B) ** 2;
+        l11.t = Math.max(0.1, Math.min(0.9, ab2 / (ac * ac)));
+        if (l11.isSplit) toggleSplit11();
+        render11();
+      }
+
+      function render11() {
+        const { A, B, C, scale } = l11;
+        const D = { x: A.x + (C.x - A.x) * l11.t, y: A.y };
+
+        document.getElementById('l11-mother').setAttribute('points', `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`);
+        document.getElementById('l11-son').setAttribute('points', `${A.x},${A.y} ${D.x},${D.y} ${B.x},${B.y}`);
+        document.getElementById('l11-ab').setAttribute('x1', A.x); document.getElementById('l11-ab').setAttribute('y1', A.y);
+        document.getElementById('l11-ab').setAttribute('x2', B.x); document.getElementById('l11-ab').setAttribute('y2', B.y);
+        document.getElementById('l11-bd').setAttribute('x1', B.x); document.getElementById('l11-bd').setAttribute('y1', B.y);
+        document.getElementById('l11-bd').setAttribute('x2', D.x); document.getElementById('l11-bd').setAttribute('y2', D.y);
+
+        document.getElementById('l11-arc-a').setAttribute('d', arcPath(A, B, C, 28));
+        document.getElementById('l11-arc-c').setAttribute('d', arcPath(C, B, A, 34));
+        document.getElementById('l11-arc-abd').setAttribute('d', arcPath(B, A, D, 30));
+
+        document.getElementById('l11-pt-a').setAttribute('cx', A.x); document.getElementById('l11-pt-a').setAttribute('cy', A.y);
+        document.getElementById('l11-pt-b').setAttribute('cx', B.x); document.getElementById('l11-pt-b').setAttribute('cy', B.y);
+        document.getElementById('l11-pt-c').setAttribute('cx', C.x); document.getElementById('l11-pt-c').setAttribute('cy', C.y);
+        document.getElementById('l11-pt-d').setAttribute('cx', D.x); document.getElementById('l11-pt-d').setAttribute('cy', D.y);
+
+        document.getElementById('l11-lbl-a').setAttribute('x', A.x - 20); document.getElementById('l11-lbl-a').setAttribute('y', A.y + 20);
+        document.getElementById('l11-lbl-b').setAttribute('x', B.x - 24); document.getElementById('l11-lbl-b').setAttribute('y', B.y - 16);
+        document.getElementById('l11-lbl-c').setAttribute('x', C.x + 10); document.getElementById('l11-lbl-c').setAttribute('y', C.y + 20);
+        document.getElementById('l11-lbl-d').setAttribute('x', D.x - 20); document.getElementById('l11-lbl-d').setAttribute('y', D.y + 26);
+
+        const ad = dist(A, D) / scale, ab = dist(A, B) / scale, ac = dist(A, C) / scale;
+        const ab2 = ab * ab, adac = ad * ac;
+        const angC = rad2deg(angBetween({ x: B.x - C.x, y: B.y - C.y }, { x: A.x - C.x, y: A.y - C.y }));
+        const angABD = rad2deg(angBetween({ x: A.x - B.x, y: A.y - B.y }, { x: D.x - B.x, y: D.y - B.y }));
+
+        document.getElementById('l11-txt-ang-abd').setAttribute('x', B.x - 10);
+        document.getElementById('l11-txt-ang-abd').setAttribute('y', B.y + 48);
+        document.getElementById('l11-txt-ang-abd').textContent = `${angABD.toFixed(1)}°`;
+        document.getElementById('l11-txt-ang-c').setAttribute('x', C.x - 68);
+        document.getElementById('l11-txt-ang-c').setAttribute('y', C.y - 10);
+        document.getElementById('l11-txt-ang-c').textContent = `${angC.toFixed(1)}°`;
+
+        document.getElementById('v11-ad').textContent = ad.toFixed(2);
+        document.getElementById('v11-ab').textContent = ab.toFixed(2);
+        document.getElementById('v11-ac').textContent = ac.toFixed(2);
+        document.getElementById('v11-ab2').textContent = ab2.toFixed(2);
+        document.getElementById('v11-adac').textContent = adac.toFixed(2);
+        document.getElementById('v11-ang-abd').textContent = `${angABD.toFixed(1)}°`;
+        document.getElementById('v11-ang-c').textContent = `${angC.toFixed(1)}°`;
+
+        const maxVal = Math.max(ab2, adac, 1);
+        document.getElementById('bar11-ab2').style.width = `${(ab2 / maxVal) * 100}%`;
+        document.getElementById('bar11-adac').style.width = `${(adac / maxVal) * 100}%`;
+
+        const st = document.getElementById('status-11');
+        if (Math.abs(angABD - angC) < 0.8) {
+          st.className = 'status-box status-ok';
+          st.textContent = `✅ 母子相似成立！∠ABD ≈ ∠C，AB² = AD · AC = ${ab2.toFixed(2)}`;
+        } else {
+          st.className = 'status-box status-warn';
+          st.textContent = `🔍 当前未相似（∠ABD 与 ∠C 差 ${Math.abs(angABD - angC).toFixed(1)}°），点“精准吸附”对齐`;
+        }
+      }
+
+      // Split & Flip SVG Animation
+      function toggleSplit11() {
+        const normalG = document.getElementById('l11-normal');
+        const splitG = document.getElementById('l11-split');
+        const btn = document.getElementById('btn-11-split');
+        l11.isSplit = !l11.isSplit;
+
+        if (!l11.isSplit) {
+          normalG.style.display = 'block';
+          splitG.style.display = 'none';
+          btn.textContent = '✨ 一键拆解并翻转对齐';
+          return;
+        }
+
+        // First snap to exact similarity for clean demo
+        const ac = dist(l11.A, l11.C);
+        const ab = dist(l11.A, l11.B);
+        if (ab >= ac * 0.9) l11.B = { x: 185, y: 75 };
+        l11.t = (dist(l11.A, l11.B) ** 2) / (ac * ac);
+        render11();
+
+        normalG.style.display = 'none';
+        splitG.style.display = 'block';
+        btn.textContent = '↩ 还原合并图形';
+
+        // Construct Left (Son △ABD flipped so A is bottom-left, B is bottom-right, D is top)
+        // and Right (Mother △ACB with A bottom-left, C bottom-right, B top)
+        const angA = angBetween({ x: l11.B.x - l11.A.x, y: l11.B.y - l11.A.y }, { x: 1, y: 0 });
+        const lenAD = dist(l11.A, { x: l11.A.x + (l11.C.x - l11.A.x) * l11.t, y: l11.A.y });
+        const lenAB = dist(l11.A, l11.B);
+        const lenAC = ac;
+        const sc = 0.62; // scale down slightly to fit side by side
+
+        // Left: △ABD flipped vertically across angle bisector of A -> AD goes along upper ray, AB goes along base!
+        const L_A = { x: 50, y: 260 };
+        const L_B = { x: L_A.x + lenAB * sc, y: 260 };
+        const L_D = { x: L_A.x + lenAD * sc * Math.cos(angA), y: L_A.y - lenAD * sc * Math.sin(angA) };
+
+        // Right: △ACB normal -> AB along upper ray, AC along base
+        const R_A = { x: 310, y: 260 };
+        const R_C = { x: R_A.x + lenAC * sc, y: 260 };
+        const R_B = { x: R_A.x + lenAB * sc * Math.cos(angA), y: R_A.y - lenAB * sc * Math.sin(angA) };
+
+        splitG.innerHTML = `
+          <text x="320" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">拆解 + 翻转对齐公共角 ∠A：一目了然看出 △ABD ∽ △ACB！</text>
+          <!-- Left Son -->
+          <g id="anim-son" style="transition: transform 0.6s ease; transform: translateX(40px); opacity:0.2;">
+            <polygon points="${L_A.x},${L_A.y} ${L_D.x},${L_D.y} ${L_B.x},${L_B.y}" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2.6"/>
+            <line x1="${L_A.x}" y1="${L_A.y}" x2="${L_B.x}" y2="${L_B.y}" stroke="#d97706" stroke-width="4.5"/>
+            <path d="${arcPath(L_A, L_D, L_B, 22)}" fill="rgba(217,119,6,0.3)" stroke="#d97706" stroke-width="2"/>
+            <path d="${arcPath(L_B, L_D, L_A, 24)}" fill="rgba(225,29,72,0.3)" stroke="#e11d48" stroke-width="2"/>
+            <text x="${L_A.x-16}" y="${L_A.y+18}" font-size="15" font-weight="800">A</text>
+            <text x="${L_B.x+6}" y="${L_B.y+18}" font-size="15" font-weight="800" fill="#e11d48">B</text>
+            <text x="${L_D.x-6}" y="${L_D.y-10}" font-size="15" font-weight="800" fill="#e11d48">D</text>
+            <text x="${(L_A.x+L_B.x)/2}" y="${L_A.y+24}" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">公共边 AB (子的大边)</text>
+            <text x="${L_A.x+20}" y="65" font-size="14" font-weight="800" fill="#e11d48">子三角形 △ABD (已翻转)</text>
+          </g>
+          <!-- Similarity symbol -->
+          <text x="275" y="195" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">∽</text>
+          <!-- Right Mother -->
+          <g id="anim-mother" style="transition: transform 0.6s ease; transform: translateX(-40px); opacity:0.2;">
+            <polygon points="${R_A.x},${R_A.y} ${R_B.x},${R_B.y} ${R_C.x},${R_C.y}" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2.6"/>
+            <line x1="${R_A.x}" y1="${R_A.y}" x2="${R_B.x}" y2="${R_B.y}" stroke="#d97706" stroke-width="4.5"/>
+            <path d="${arcPath(R_A, R_B, R_C, 22)}" fill="rgba(217,119,6,0.3)" stroke="#d97706" stroke-width="2"/>
+            <path d="${arcPath(R_C, R_B, R_A, 24)}" fill="rgba(5,150,105,0.3)" stroke="#059669" stroke-width="2"/>
+            <text x="${R_A.x-16}" y="${R_A.y+18}" font-size="15" font-weight="800">A</text>
+            <text x="${R_C.x+6}" y="${R_C.y+18}" font-size="15" font-weight="800" fill="#059669">C</text>
+            <text x="${R_B.x-6}" y="${R_B.y-10}" font-size="15" font-weight="800" fill="#059669">B</text>
+            <text x="${(R_A.x+R_B.x)/2 - 48}" y="${(R_A.y+R_B.y)/2}" font-size="12" font-weight="800" fill="#b45309">公共边 AB</text>
+            <text x="${(R_A.x+R_C.x)/2}" y="${R_A.y+24}" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">母的大边 AC</text>
+            <text x="${R_A.x+40}" y="65" font-size="14" font-weight="800" fill="#059669">母三角形 △ACB</text>
+          </g>
+          <text x="320" y="322" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">对应关系：A↔A，B↔C，D↔B ⇒ AD / AB = AB / AC ⇒ AB² = AD · AC</text>
+        `;
+        requestAnimationFrame(() => {
+          const s = document.getElementById('anim-son');
+          const m = document.getElementById('anim-mother');
+          if (s && m) {
+            s.style.transform = 'translateX(0)'; s.style.opacity = '1';
+            m.style.transform = 'translateX(0)'; m.style.opacity = '1';
+          }
+        });
+      }
+
+      document.getElementById('btn-11-snap').addEventListener('click', snap11);
+      document.getElementById('btn-11-split').addEventListener('click', toggleSplit11);
+
+      const startDrag11 = (target) => (e) => { if (!l11.isSplit) { l11.dragTarget = target; e.preventDefault(); } };
+      document.getElementById('l11-pt-d').addEventListener('mousedown', startDrag11('D'));
+      document.getElementById('l11-pt-d').addEventListener('touchstart', startDrag11('D'), { passive: false });
+      document.getElementById('l11-pt-b').addEventListener('mousedown', startDrag11('B'));
+      document.getElementById('l11-pt-b').addEventListener('touchstart', startDrag11('B'), { passive: false });
+
+      window.addEventListener('mousemove', e => {
+        if (!l11.dragTarget) return;
+        const pt = getSvgPt(l11.svg, e, 640, 340);
+        if (l11.dragTarget === 'D') {
+          l11.t = Math.max(0.1, Math.min(0.9, (pt.x - l11.A.x) / (l11.C.x - l11.A.x)));
+        } else if (l11.dragTarget === 'B') {
+          l11.B.x = Math.max(110, Math.min(480, pt.x));
+          l11.B.y = Math.max(40, Math.min(220, pt.y));
+        }
+        render11();
+      });
+      window.addEventListener('touchmove', e => {
+        if (!l11.dragTarget) return;
+        const pt = getSvgPt(l11.svg, e, 640, 340);
+        if (l11.dragTarget === 'D') {
+          l11.t = Math.max(0.1, Math.min(0.9, (pt.x - l11.A.x) / (l11.C.x - l11.A.x)));
+        } else if (l11.dragTarget === 'B') {
+          l11.B.x = Math.max(110, Math.min(480, pt.x));
+          l11.B.y = Math.max(40, Math.min(220, pt.y));
+        }
+        render11();
+      }, { passive: true });
+      window.addEventListener('mouseup', () => l11.dragTarget = null);
+      window.addEventListener('touchend', () => l11.dragTarget = null);
+      snap11();
+
+      /* =====================================================
+         LAB 1.2: Right Triangle Projection Theorem
+      ====================================================== */
+      const l12 = {
+        svg: document.getElementById('svg-12'),
+        A: { x: 100, y: 265 },
+        B: { x: 540, y: 265 },
+        R: 220, // AB = 440px = 10 units (44px = 1 unit)
+        scale: 44,
+        angle: 115, // central angle from +x
+        mode: 1,
+        dragging: false
+      };
+      document.getElementById('l12-semi').setAttribute('d', `M ${l12.A.x} ${l12.A.y} A ${l12.R} ${l12.R} 0 0 1 ${l12.B.x} ${l12.B.y}`);
+
+      function render12() {
+        const cx = (l12.A.x + l12.B.x) / 2, cy = l12.A.y;
+        const rad = deg2rad(l12.angle);
+        const C = { x: cx + l12.R * Math.cos(rad), y: cy - l12.R * Math.sin(rad) };
+        const D = { x: C.x, y: cy };
+
+        document.getElementById('l12-base').setAttribute('points', `${l12.A.x},${l12.A.y} ${C.x},${C.y} ${l12.B.x},${l12.B.y}`);
+        document.getElementById('l12-cd').setAttribute('x1', C.x); document.getElementById('l12-cd').setAttribute('y1', C.y);
+        document.getElementById('l12-cd').setAttribute('x2', D.x); document.getElementById('l12-cd').setAttribute('y2', D.y);
+        document.getElementById('l12-rtc').setAttribute('points', rightAnglePts(C, l12.A, l12.B, 14));
+        document.getElementById('l12-rtd').setAttribute('points', rightAnglePts(D, C, l12.A, 12));
+
+        const ad = (D.x - l12.A.x) / l12.scale;
+        const bd = (l12.B.x - D.x) / l12.scale;
+        const ab = 10.0;
+        const ac = dist(l12.A, C) / l12.scale;
+        const bc = dist(l12.B, C) / l12.scale;
+        const cd = dist(C, D) / l12.scale;
+
+        const hl1 = document.getElementById('l12-hl1');
+        const hl2 = document.getElementById('l12-hl2');
+        const com = document.getElementById('l12-common');
+        const fBox = document.getElementById('l12-formula');
+
+        if (l12.mode === 1) {
+          hl1.setAttribute('points', `${l12.A.x},${l12.A.y} ${C.x},${C.y} ${l12.B.x},${l12.B.y}`);
+          hl1.setAttribute('fill', 'rgba(5,150,105,0.08)'); hl1.setAttribute('stroke', '#059669');
+          hl2.setAttribute('points', `${l12.A.x},${l12.A.y} ${C.x},${C.y} ${D.x},${D.y}`);
+          hl2.setAttribute('fill', 'rgba(225,29,72,0.16)'); hl2.setAttribute('stroke', '#e11d48');
+          com.setAttribute('x1', l12.A.x); com.setAttribute('y1', l12.A.y); com.setAttribute('x2', C.x); com.setAttribute('y2', C.y);
+          fBox.innerHTML = '△ACD ∽ △ABC（共角 ∠A） ⇒ <span class="c-common">AC² = AD · AB</span>';
+          document.getElementById('l12-m1-l').textContent = 'AC²';
+          document.getElementById('l12-m1-v').textContent = (ac*ac).toFixed(2);
+          document.getElementById('l12-m2-l').textContent = 'AD · AB';
+          document.getElementById('l12-m2-v').textContent = (ad*ab).toFixed(2);
+        } else if (l12.mode === 2) {
+          hl1.setAttribute('points', `${l12.A.x},${l12.A.y} ${C.x},${C.y} ${l12.B.x},${l12.B.y}`);
+          hl1.setAttribute('fill', 'rgba(5,150,105,0.08)'); hl1.setAttribute('stroke', '#059669');
+          hl2.setAttribute('points', `${D.x},${D.y} ${C.x},${C.y} ${l12.B.x},${l12.B.y}`);
+          hl2.setAttribute('fill', 'rgba(5,150,105,0.22)'); hl2.setAttribute('stroke', '#059669');
+          com.setAttribute('x1', l12.B.x); com.setAttribute('y1', l12.B.y); com.setAttribute('x2', C.x); com.setAttribute('y2', C.y);
+          fBox.innerHTML = '△CBD ∽ △ABC（共角 ∠B） ⇒ <span class="c-common">BC² = BD · BA</span>';
+          document.getElementById('l12-m1-l').textContent = 'BC²';
+          document.getElementById('l12-m1-v').textContent = (bc*bc).toFixed(2);
+          document.getElementById('l12-m2-l').textContent = 'BD · BA';
+          document.getElementById('l12-m2-v').textContent = (bd*ab).toFixed(2);
+        } else {
+          hl1.setAttribute('points', `${l12.A.x},${l12.A.y} ${C.x},${C.y} ${D.x},${D.y}`);
+          hl1.setAttribute('fill', 'rgba(225,29,72,0.16)'); hl1.setAttribute('stroke', '#e11d48');
+          hl2.setAttribute('points', `${D.x},${D.y} ${C.x},${C.y} ${l12.B.x},${l12.B.y}`);
+          hl2.setAttribute('fill', 'rgba(217,119,6,0.16)'); hl2.setAttribute('stroke', '#d97706');
+          com.setAttribute('x1', C.x); com.setAttribute('y1', C.y); com.setAttribute('x2', D.x); com.setAttribute('y2', D.y);
+          fBox.innerHTML = '△ACD ∽ △CBD（同角的余角相等） ⇒ <span class="c-common">CD² = AD · BD</span>';
+          document.getElementById('l12-m1-l').textContent = 'CD²';
+          document.getElementById('l12-m1-v').textContent = (cd*cd).toFixed(2);
+          document.getElementById('l12-m2-l').textContent = 'AD · BD';
+          document.getElementById('l12-m2-v').textContent = (ad*bd).toFixed(2);
+        }
+
+        document.getElementById('l12-pa').setAttribute('cx', l12.A.x); document.getElementById('l12-pa').setAttribute('cy', l12.A.y);
+        document.getElementById('l12-pb').setAttribute('cx', l12.B.x); document.getElementById('l12-pb').setAttribute('cy', l12.B.y);
+        document.getElementById('l12-pc').setAttribute('cx', C.x); document.getElementById('l12-pc').setAttribute('cy', C.y);
+        document.getElementById('l12-pd').setAttribute('cx', D.x); document.getElementById('l12-pd').setAttribute('cy', D.y);
+
+        document.getElementById('l12-la').setAttribute('x', l12.A.x - 20); document.getElementById('l12-la').setAttribute('y', l12.A.y + 18);
+        document.getElementById('l12-lb').setAttribute('x', l12.B.x + 10); document.getElementById('l12-lb').setAttribute('y', l12.B.y + 18);
+        document.getElementById('l12-lc').setAttribute('x', C.x - 45); document.getElementById('l12-lc').setAttribute('y', C.y - 16);
+        document.getElementById('l12-ld').setAttribute('x', D.x - 6); document.getElementById('l12-ld').setAttribute('y', D.y + 22);
+        document.getElementById('l12-l-ab').setAttribute('x', cx); document.getElementById('l12-l-ab').setAttribute('y', cy + 44);
+
+        const s1 = (ad / ab * 100).toFixed(1), s2 = (bd / ab * 100).toFixed(1);
+        document.getElementById('l12-area-ratio').innerHTML =
+          `S△ACD : S△CBD : S△ABC = <strong>${s1}% : ${s2}% : 100%</strong><br/>` +
+          `AD : BD : AB = <strong>${ad.toFixed(2)} : ${bd.toFixed(2)} : 10.00</strong><br/>` +
+          `AC² : BC² : AB² = <strong>${(ac*ac).toFixed(1)} : ${(bc*bc).toFixed(1)} : 100.0</strong>`;
+      }
+
+      document.querySelectorAll('[data-p12]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-p12]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          l12.mode = parseInt(btn.dataset.p12, 10);
+          render12();
+        });
+      });
+      const drag12Start = (e) => { l12.dragging = true; e.preventDefault(); };
+      document.getElementById('l12-pc').addEventListener('mousedown', drag12Start);
+      document.getElementById('l12-pc').addEventListener('touchstart', drag12Start, { passive: false });
+      const drag12Move = (e) => {
+        if (!l12.dragging) return;
+        const pt = getSvgPt(l12.svg, e, 640, 330);
+        const cx = (l12.A.x + l12.B.x) / 2, cy = l12.A.y;
+        let a = rad2deg(Math.atan2(cy - pt.y, pt.x - cx));
+        l12.angle = Math.max(25, Math.min(155, a));
+        render12();
+      };
+      window.addEventListener('mousemove', drag12Move);
+      window.addEventListener('touchmove', drag12Move, { passive: true });
+      window.addEventListener('mouseup', () => l12.dragging = false);
+      window.addEventListener('touchend', () => l12.dragging = false);
+      render12();
+
+      /* =====================================================
+         LAB 1.3: Circle Mother-Son (Secant-Tangent)
+      ====================================================== */
+      const l13 = {
+        svg: document.getElementById('svg-13'),
+        O: { x: 380, y: 175 },
+        R: 105,
+        P: { x: 85, y: 215 },
+        secDeg: 8,
+        dragging: false
+      };
+
+      function render13() {
+        const { O, R, P } = l13;
+        const dPO = dist(P, O);
+        const angPO = Math.atan2(O.y - P.y, O.x - P.x);
+        const alpha = Math.asin(Math.min(0.95, R / dPO));
+        // Upper tangent point A
+        const paLen = Math.sqrt(Math.max(1, dPO * dPO - R * R));
+        const angPA = angPO - alpha;
+        const A = { x: P.x + paLen * Math.cos(angPA), y: P.y + paLen * Math.sin(angPA) };
+        // Opposite diameter point E
+        const E = { x: 2 * O.x - A.x, y: 2 * O.y - A.y };
+
+        // Secant PBC at angle angPO + deg2rad(secDeg)
+        const maxSec = rad2deg(alpha) * 0.78;
+        const clampedSec = Math.max(-maxSec, Math.min(maxSec, l13.secDeg));
+        const secRad = angPO + deg2rad(clampedSec);
+        const ux = Math.cos(secRad), uy = Math.sin(secRad);
+        // Line P + t*u intersects circle (x-Ox)^2+(y-Oy)^2=R^2
+        const dx = P.x - O.x, dy = P.y - O.y;
+        const b = 2 * (dx * ux + dy * uy);
+        const c = dx * dx + dy * dy - R * R;
+        const disc = Math.sqrt(Math.max(0, b * b - 4 * c));
+        const t1 = (-b - disc) / 2, t2 = (-b + disc) / 2;
+        const B = { x: P.x + t1 * ux, y: P.y + t1 * uy };
+        const C = { x: P.x + t2 * ux, y: P.y + t2 * uy };
+
+        document.getElementById('l13-mother').setAttribute('points', `${P.x},${P.y} ${A.x},${A.y} ${C.x},${C.y}`);
+        document.getElementById('l13-son').setAttribute('points', `${P.x},${P.y} ${A.x},${A.y} ${B.x},${B.y}`);
+        document.getElementById('l13-pbc').setAttribute('x1', P.x); document.getElementById('l13-pbc').setAttribute('y1', P.y);
+        document.getElementById('l13-pbc').setAttribute('x2', C.x); document.getElementById('l13-pbc').setAttribute('y2', C.y);
+        document.getElementById('l13-pa').setAttribute('x1', P.x); document.getElementById('l13-pa').setAttribute('y1', P.y);
+        document.getElementById('l13-pa').setAttribute('x2', A.x); document.getElementById('l13-pa').setAttribute('y2', A.y);
+
+        // Aux lines
+        const showAux = document.getElementById('chk-13-aux').checked;
+        document.getElementById('l13-aux').style.display = showAux ? 'block' : 'none';
+        document.getElementById('l13-ae').setAttribute('x1', A.x); document.getElementById('l13-ae').setAttribute('y1', A.y);
+        document.getElementById('l13-ae').setAttribute('x2', E.x); document.getElementById('l13-ae').setAttribute('y2', E.y);
+        document.getElementById('l13-be').setAttribute('x1', B.x); document.getElementById('l13-be').setAttribute('y1', B.y);
+        document.getElementById('l13-be').setAttribute('x2', E.x); document.getElementById('l13-be').setAttribute('y2', E.y);
+        document.getElementById('l13-rta').setAttribute('points', rightAnglePts(A, P, E, 12));
+        document.getElementById('l13-rtb').setAttribute('points', rightAnglePts(B, A, E, 12));
+        document.getElementById('l13-arc-e').setAttribute('d', arcPath(E, A, B, 26));
+        document.getElementById('l13-pe').setAttribute('cx', E.x); document.getElementById('l13-pe').setAttribute('cy', E.y);
+        document.getElementById('l13-le').setAttribute('x', E.x + 8); document.getElementById('l13-le').setAttribute('y', E.y + 14);
+
+        document.getElementById('l13-arc-pab').setAttribute('d', arcPath(A, P, B, 26));
+        document.getElementById('l13-arc-c').setAttribute('d', arcPath(C, A, P, 28));
+
+        document.getElementById('l13-pa-pt').setAttribute('cx', A.x); document.getElementById('l13-pa-pt').setAttribute('cy', A.y);
+        document.getElementById('l13-pb-pt').setAttribute('cx', B.x); document.getElementById('l13-pb-pt').setAttribute('cy', B.y);
+        document.getElementById('l13-pc-pt').setAttribute('cx', C.x); document.getElementById('l13-pc-pt').setAttribute('cy', C.y);
+        document.getElementById('l13-pp-pt').setAttribute('cx', P.x); document.getElementById('l13-pp-pt').setAttribute('cy', P.y);
+
+        document.getElementById('l13-la').setAttribute('x', A.x - 10); document.getElementById('l13-la').setAttribute('y', A.y - 12);
+        document.getElementById('l13-lb').setAttribute('x', B.x - 18); document.getElementById('l13-lb').setAttribute('y', B.y + 18);
+        document.getElementById('l13-lc').setAttribute('x', C.x + 8); document.getElementById('l13-lc').setAttribute('y', C.y + 6);
+        document.getElementById('l13-lp').setAttribute('x', P.x - 24); document.getElementById('l13-lp').setAttribute('y', P.y + 24);
+
+        const sc = 30;
+        const pa = paLen / sc, pb = t1 / sc, pc = t2 / sc;
+        document.getElementById('v13-ang').textContent = `${l13.secDeg}°`;
+        document.getElementById('v13-pa2').textContent = (pa * pa).toFixed(2);
+        document.getElementById('v13-pbpc').textContent = (pb * pc).toFixed(2);
+      }
+
+      document.getElementById('chk-13-aux').addEventListener('change', render13);
+      document.getElementById('sld-13-ang').addEventListener('input', e => { l13.secDeg = parseInt(e.target.value, 10); render13(); });
+      const drag13Start = e => { l13.dragging = true; e.preventDefault(); };
+      document.getElementById('l13-pp-pt').addEventListener('mousedown', drag13Start);
+      document.getElementById('l13-pp-pt').addEventListener('touchstart', drag13Start, { passive: false });
+      const drag13Move = e => {
+        if (!l13.dragging) return;
+        const pt = getSvgPt(l13.svg, e, 640, 340);
+        if (dist(pt, l13.O) > l13.R + 40 && pt.x < l13.O.x - 60) {
+          l13.P.x = Math.max(40, Math.min(220, pt.x));
+          l13.P.y = Math.max(60, Math.min(290, pt.y));
+          render13();
+        }
+      };
+      window.addEventListener('mousemove', drag13Move);
+      window.addEventListener('touchmove', drag13Move, { passive: true });
+      window.addEventListener('mouseup', () => l13.dragging = false);
+      window.addEventListener('touchend', () => l13.dragging = false);
+      render13();
+
+      /* =====================================================
+         LAB 1.4: Hidden Mother-Son (Double Angle 4-5-6)
+      ====================================================== */
+      function render14(mode) {
+        const svg = document.getElementById('svg-14');
+        const exp = document.getElementById('l14-explain');
+        // Exact 4-5-6 triangle: B at (260, 260), C at (510, 260) => BC = 250px (50px = 1 unit)
+        // cosB = 1/8 => xA = 260 + 200*(1/8) = 285, yA = 260 - 200*sqrt(63)/8 = 260 - 198.43 = 61.57
+        const B = { x: 260, y: 265 }, C = { x: 510, y: 265 }, A = { x: 285, y: 66.6 };
+
+        if (mode === 'in') {
+          // Angle bisector BD divides AC in ratio AB:BC = 4:5 => AD = 6*(4/9)=8/3, CD = 10/3
+          const ratio = 4 / 9;
+          const D = { x: A.x + (C.x - A.x) * ratio, y: A.y + (C.y - A.y) * ratio };
+          svg.innerHTML = `
+            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="2.4"/>
+            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${D.x},${D.y}" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2.4"/>
+            <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#d97706" stroke-width="4.5"/>
+            <line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="6 4"/>
+            <path d="${arcPath(A,B,C,24)}" fill="rgba(217,119,6,0.28)" stroke="#d97706" stroke-width="2"/>
+            <path d="${arcPath(B,A,D,28)}" fill="rgba(225,29,72,0.26)" stroke="#e11d48" stroke-width="2"/>
+            <path d="${arcPath(B,D,C,24)}" fill="rgba(37,99,235,0.2)" stroke="#2563eb" stroke-width="2"/>
+            <path d="${arcPath(C,A,B,30)}" fill="rgba(5,150,105,0.26)" stroke="#059669" stroke-width="2"/>
+            <circle cx="${A.x}" cy="${A.y}" r="5" fill="#0f172a"/><circle cx="${B.x}" cy="${B.y}" r="5" fill="#d97706"/>
+            <circle cx="${C.x}" cy="${C.y}" r="5" fill="#059669"/><circle cx="${D.x}" cy="${D.y}" r="6" fill="#e11d48"/>
+            <text x="${A.x-8}" y="${A.y-12}" font-size="16" font-weight="800">A</text>
+            <text x="${B.x-22}" y="${B.y+18}" font-size="16" font-weight="800">B</text>
+            <text x="${C.x+10}" y="${C.y+18}" font-size="16" font-weight="800">C</text>
+            <text x="${D.x+10}" y="${D.y-6}" font-size="16" font-weight="800" fill="#e11d48">D</text>
+            <text x="${(A.x+B.x)/2-24}" y="${(A.y+B.y)/2}" font-size="13" font-weight="800" fill="#b45309">4</text>
+            <text x="${(B.x+C.x)/2}" y="${B.y+22}" font-size="13" font-weight="800" fill="#059669">5</text>
+            <text x="${(D.x+C.x)/2+16}" y="${(D.y+C.y)/2}" font-size="13" font-weight="800" fill="#2563eb">CD=BD</text>
+          `;
+          exp.innerHTML = `
+            <h4>解法一：内分二倍角（作 ∠B 的角平分线 BD）</h4>
+            <p>① 作 BD 平分 ∠ABC，则 ∠ABD = ∠CBD = ½∠ABC = <strong>∠C</strong>；<br/>
+               ② 得等腰 <strong>BD = CD</strong>，且出现标准母子相似：<strong class="c-son">△ABD ∽ △ACB</strong>；<br/>
+               ③ 公共边 AB 平方：<strong>AB² = AD · AC</strong> ⇒ 4² = AD × 6 ⇒ AD = 8/3，CD = BD = 10/3。</p>
+          `;
+        } else {
+          // Extend CB to D such that BD = BA = 4 (200px left of B)
+          const D = { x: B.x - 200, y: B.y };
+          svg.innerHTML = `
+            <polygon points="${D.x},${D.y} ${A.x},${A.y} ${C.x},${C.y}" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="2.4"/>
+            <polygon points="${D.x},${D.y} ${A.x},${A.y} ${B.x},${B.y}" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2.4"/>
+            <line x1="${D.x}" y1="${D.y}" x2="${A.x}" y2="${A.y}" stroke="#d97706" stroke-width="4.5"/>
+            <line x1="${D.x}" y1="${D.y}" x2="${B.x}" y2="${B.y}" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="6 4"/>
+            <path d="${arcPath(D,A,C,28)}" fill="rgba(217,119,6,0.28)" stroke="#d97706" stroke-width="2"/>
+            <path d="${arcPath(A,D,B,26)}" fill="rgba(225,29,72,0.26)" stroke="#e11d48" stroke-width="2"/>
+            <path d="${arcPath(C,A,D,30)}" fill="rgba(5,150,105,0.26)" stroke="#059669" stroke-width="2"/>
+            <circle cx="${A.x}" cy="${A.y}" r="5" fill="#0f172a"/><circle cx="${B.x}" cy="${B.y}" r="5" fill="#475569"/>
+            <circle cx="${C.x}" cy="${C.y}" r="5" fill="#059669"/><circle cx="${D.x}" cy="${D.y}" r="6" fill="#e11d48"/>
+            <text x="${A.x-6}" y="${A.y-12}" font-size="16" font-weight="800">A</text>
+            <text x="${B.x-6}" y="${B.y+22}" font-size="16" font-weight="800">B</text>
+            <text x="${C.x+10}" y="${C.y+18}" font-size="16" font-weight="800">C</text>
+            <text x="${D.x-20}" y="${D.y+18}" font-size="16" font-weight="800" fill="#e11d48">D</text>
+            <text x="${(D.x+B.x)/2}" y="${B.y+22}" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">BD=BA=4</text>
+            <text x="${(B.x+C.x)/2}" y="${B.y+22}" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">BC=5</text>
+          `;
+          exp.innerHTML = `
+            <h4>解法二：外延造等腰（延长 CB 至 D 使 BD = BA）</h4>
+            <p>① 由外角定理 ∠ABC = ∠D + ∠BAD = 2∠D，又 ∠ABC = 2∠C ⇒ <strong>∠D = ∠BAD = ∠C</strong>；<br/>
+               ② 得等腰 <strong>AD = AC = 6</strong>，且出现母子相似：<strong class="c-son">△DAB ∽ △DCA</strong>；<br/>
+               ③ 公共边 AD 平方：<strong>AD² = DB · DC</strong> ⇒ 6² = 4 × (4 + BC) ⇒ <strong>BC = 5</strong>（一步出答案！）。</p>
+          `;
+        }
+      }
+      document.getElementById('btn-14-in').addEventListener('click', function() {
+        this.classList.add('btn-primary'); document.getElementById('btn-14-out').classList.remove('btn-primary');
+        render14('in');
+      });
+      document.getElementById('btn-14-out').addEventListener('click', function() {
+        this.classList.add('btn-primary'); document.getElementById('btn-14-in').classList.remove('btn-primary');
+        render14('out');
+      });
+      render14('in');
+
+      /* =====================================================
+         MODULE 2: Radar
+      ====================================================== */
+      const radarData = [
+        {
+          title: '题干出现 AB² = AD·AC 或线段乘积',
+          mnemonic: '平方拆两边，交叉找共边！',
+          action: '把 AB² = AD·AC 拆成 AD/AB = AB/AC，直接锁定 △ADB 与 △ABC 证相似。',
+          svg: `<polygon points="50,180 130,45 360,180" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="2.5"/>
+                <line x1="130" y1="45" x2="145" y2="180" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <line x1="50" y1="180" x2="130" y2="45" stroke="#d97706" stroke-width="4.5"/>
+                <text x="36" y="195" font-size="14" font-weight="800">A</text><text x="124" y="36" font-size="14" font-weight="800">B</text>
+                <text x="366" y="195" font-size="14" font-weight="800">C</text><text x="140" y="198" font-size="14" font-weight="800" fill="#e11d48">D</text>
+                <text x="210" y="110" font-size="14" font-weight="800" fill="#1e3a8a">AB² = AD · AC</text>`
+        },
+        {
+          title: '三角形内一条不平行的斜截线',
+          mnemonic: '斜截不平行，翻转看反A！',
+          action: '检查公共角是否相同，寻找内角与远端底角相等（∠ABD=∠C），锁定母子/反A相似。',
+          svg: `<polygon points="60,185 160,35 360,185" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="2.5"/>
+                <line x1="120" y1="95" x2="230" y2="185" stroke="#e11d48" stroke-width="3"/>
+                <text x="155" y="28" font-size="14" font-weight="800">A</text>
+                <text x="240" y="110" font-size="13" font-weight="800" fill="#e11d48">不平行 ⇒ 反A/母子</text>`
+        },
+        {
+          title: '出现二倍角（∠B=2∠C）或角平分线',
+          mnemonic: '见二倍角，内分角平分、外延造等腰！',
+          action: '作 ∠B 平分线或延长 CB 至 D 使 BD=BA，瞬间把隐蔽二倍角转化为标准母子相似。',
+          svg: `<polygon points="150,180 180,45 360,180" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="2.5"/>
+                <line x1="150" y1="180" x2="60" y2="180" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <line x1="60" y1="180" x2="180" y2="45" stroke="#d97706" stroke-width="3"/>
+                <text x="142" y="198" font-size="13" font-weight="800">2α</text><text x="320" y="175" font-size="13" font-weight="800">α</text>
+                <text x="80" y="174" font-size="13" font-weight="800" fill="#e11d48">α</text>`
+        },
+        {
+          title: '圆中出现切线 + 割线 / 圆周角',
+          mnemonic: '见切线连半径，作直径导余角！',
+          action: '连 OA⊥PA，作直径 AE 与 BE，规范证 ∠PAB=∠E=∠C，进而得 △PAB ∽ △PCA。',
+          svg: `<circle cx="270" cy="110" r="65" fill="#fff" stroke="#1e3a8a" stroke-width="2.2"/>
+                <line x1="60" y1="145" x2="235" y2="55" stroke="#d97706" stroke-width="3.5"/>
+                <line x1="60" y1="145" x2="332" y2="128" stroke="#059669" stroke-width="2.4"/>
+                <text x="44" y="152" font-size="14" font-weight="800">P</text><text x="232" y="46" font-size="14" font-weight="800" fill="#b45309">A</text>`
+        },
+        {
+          title: '反A型动点与阿氏圆比例转化（PA + k·PB）',
+          mnemonic: '系数提不走，构造母子造 k 倍！',
+          action: '在半径上取点 C 使 OC/r = r/OA = k，构造母子相似 △OPC ∽ △OAP，将 k·PA 转化为 PC。',
+          svg: `<circle cx="150" cy="110" r="60" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="2"/>
+                <line x1="150" y1="110" x2="350" y2="110" stroke="#059669" stroke-width="2.2"/>
+                <line x1="150" y1="110" x2="185" y2="61" stroke="#d97706" stroke-width="3"/>
+                <line x1="185" y1="61" x2="172" y2="110" stroke="#e11d48" stroke-width="2.4"/>
+                <line x1="185" y1="61" x2="350" y2="110" stroke="#059669" stroke-width="2"/>
+                <text x="140" y="128" font-size="13" font-weight="800">O</text><text x="172" y="128" font-size="13" font-weight="800" fill="#e11d48">C</text>
+                <text x="354" y="115" font-size="13" font-weight="800">A</text><text x="184" y="52" font-size="13" font-weight="800">P</text>`
+        }
+      ];
+
+      const radarList = document.getElementById('radar-list');
+      function selectRadar(idx) {
+        document.querySelectorAll('.radar-item').forEach((el, i) => el.classList.toggle('active', i === idx));
+        const d = radarData[idx];
+        document.getElementById('radar-svg').innerHTML = d.svg;
+        document.getElementById('radar-detail').innerHTML = `
+          <div style="font-size:0.95rem; font-weight:800; color:var(--primary); margin-bottom:6px;">⚡ 破题口诀：${d.mnemonic}</div>
+          <p style="font-size:0.88rem; color:var(--text-muted);"><strong>第一步动作：</strong>${d.action}</p>
+        `;
+      }
+      radarData.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'radar-item' + (i === 0 ? ' active' : '');
+        div.innerHTML = `<div class="radar-num">${i + 1}</div><div style="font-weight:700; font-size:0.92rem;">${item.title}</div>`;
+        div.addEventListener('click', () => selectRadar(i));
+        radarList.appendChild(div);
+      });
+      selectRadar(0);
+
+      /* =====================================================
+         MODULE 3: 中考典例动态讲题剧场
+      ====================================================== */
+      const theaterData = [
+        {
+          problem: '<strong>例题 1（基础·方程思想）：</strong>已知点 D 在 △ABC 的边 AC 上，∠ABD = ∠C，AB = 6，DC = 5，求 AD 的长。',
+          methods: null,
+          steps: [
+            { t: '1. 标已知与共角', d: '观察 △ABD 与 △ACB，共享公共角 <strong>∠A = ∠A</strong>，且题干给出 <strong>∠ABD = ∠C</strong>。' },
+            { t: '2. 锁共边写相似', d: '由 AA 判定得 <strong class="c-son">△ABD ∽ △ACB</strong>（注意对应顺序），公共边 AB 必成平方项：<strong>AB² = AD · AC</strong>。' },
+            { t: '3. 设元列方程', d: '设 <strong>AD = x</strong> (x > 0)，则整条长边 <strong>AC = x + 5</strong>。代入公式得：<strong>x(x + 5) = 6² = 36</strong>。' },
+            { t: '4. 求解并舍负根', d: '整理得 x² + 5x - 36 = 0 ⇒ (x + 9)(x - 4) = 0，解得 x₁ = 4，x₂ = -9。∵ AD > 0，舍去负根，故 <strong>AD = 4</strong>。' }
+          ],
+          draw(svg, step) {
+            const A = { x: 70, y: 245 }, C = { x: 490, y: 245 }, B = { x: 170, y: 60 }, D = { x: 256, y: 245 };
+            svg.innerHTML = `
+              <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="${step>=1?'rgba(5,150,105,0.1)':'#f8fafc'}" stroke="#059669" stroke-width="2.4"/>
+              <polygon points="${A.x},${A.y} ${B.x},${B.y} ${D.x},${D.y}" fill="${step>=1?'rgba(225,29,72,0.16)':'none'}" stroke="#e11d48" stroke-width="2.4"/>
+              <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#d97706" stroke-width="${step>=1?4.5:2.5}"/>
+              <path d="${arcPath(A,B,C,26)}" fill="rgba(217,119,6,0.3)" stroke="#d97706" stroke-width="2"/>
+              <path d="${arcPath(B,A,D,28)}" fill="rgba(225,29,72,0.28)" stroke="#e11d48" stroke-width="2"/>
+              <path d="${arcPath(C,B,A,32)}" fill="rgba(5,150,105,0.28)" stroke="#059669" stroke-width="2"/>
+              <text x="${A.x-18}" y="${A.y+18}" font-size="16" font-weight="800">A</text>
+              <text x="${B.x-6}" y="${B.y-12}" font-size="16" font-weight="800">B</text>
+              <text x="${C.x+10}" y="${C.y+18}" font-size="16" font-weight="800">C</text>
+              <text x="${D.x-6}" y="${D.y+22}" font-size="16" font-weight="800" fill="#e11d48">D</text>
+              <text x="${(A.x+B.x)/2-26}" y="${(A.y+B.y)/2}" font-size="15" font-weight="800" fill="#b45309">6</text>
+              <text x="${(D.x+C.x)/2}" y="${A.y+22}" font-size="15" font-weight="800" fill="#475569">5</text>
+              <text x="${(A.x+D.x)/2}" y="${A.y+22}" font-size="15" font-weight="800" fill="#e11d48">${step>=3?'AD=4':'x'}</text>
+              ${step>=2?`<text x="280" y="288" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">x(x + 5) = 36 ⇒ AD = 4</text>`:''}
+            `;
+          }
+        },
+        {
+          problem: '<strong>例题 2（中档·二倍角一题两解）：</strong>在 △ABC 中，∠B = 2∠C，AB = 4，AC = 6，求 BC 的长。',
+          methods: ['解法一：内作角平分线', '解法二：外延造等腰'],
+          stepsByMethod: [
+            [
+              { t: '1. 内作角平分线', d: '作 ∠ABC 的角平分线 BD 交 AC 于 D，则 ∠ABD = ∠CBD = <strong>∠C</strong>。' },
+              { t: '2. 证母子相似', d: '在 △ABD 与 △ACB 中，∠A=∠A，∠ABD=∠C ⇒ <strong class="c-son">△ABD ∽ △ACB</strong>。' },
+              { t: '3. 求 AD 与 CD', d: '由 AB² = AD·AC 得 4² = AD × 6 ⇒ <strong>AD = 8/3</strong>，故 CD = 6 - 8/3 = <strong>10/3</strong>；又 ∠CBD=∠C ⇒ <strong>BD = CD = 10/3</strong>。' },
+              { t: '4. 相似比求 BC', d: '由 △ABD ∽ △ACB 得 BD/CB = AB/AC ⇒ (10/3)/BC = 4/6 ⇒ <strong>BC = 5</strong>。' }
+            ],
+            [
+              { t: '1. 外延造等腰', d: '延长 CB 至 D，使 <strong>BD = BA = 4</strong>，连结 AD。' },
+              { t: '2. 外角导等角', d: '∵ BD=BA ∴ ∠D=∠BAD。由外角定理 ∠ABC = 2∠D，又 ∠ABC = 2∠C ⇒ <strong>∠D = ∠C</strong> ⇒ <strong>AD = AC = 6</strong>。' },
+              { t: '3. 证母子相似', d: '在 △DAB 与 △DCA 中，∠D=∠D，∠BAD=∠C ⇒ <strong class="c-son">△DAB ∽ △DCA</strong>。' },
+              { t: '4. 一步算出 BC', d: '由公共边 AD 平方：<strong>AD² = DB · DC</strong> ⇒ 6² = 4(4 + BC) ⇒ 4 + BC = 9 ⇒ <strong>BC = 5</strong>！' }
+            ]
+          ],
+          draw(svg, step, mIdx) {
+            const B = { x: 230, y: 245 }, C = { x: 470, y: 245 }, A = { x: 254, y: 55 };
+            if (mIdx === 0) {
+              const D = { x: A.x + (C.x - A.x)*(4/9), y: A.y + (C.y - A.y)*(4/9) };
+              svg.innerHTML = `
+                <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="2.4"/>
+                ${step>=1?`<polygon points="${A.x},${A.y} ${B.x},${B.y} ${D.x},${D.y}" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2.4"/>`:''}
+                ${step>=0?`<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="6 4"/>`:''}
+                <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#d97706" stroke-width="4"/>
+                <text x="${A.x-8}" y="${A.y-10}" font-size="15" font-weight="800">A</text><text x="${B.x-20}" y="${B.y+18}" font-size="15" font-weight="800">B</text>
+                <text x="${C.x+10}" y="${C.y+18}" font-size="15" font-weight="800">C</text><text x="${D.x+10}" y="${D.y-4}" font-size="15" font-weight="800" fill="#e11d48">D</text>
+                <text x="${(A.x+B.x)/2-22}" y="${(A.y+B.y)/2}" font-size="14" font-weight="800" fill="#b45309">4</text>
+                ${step>=2?`<text x="${(A.x+D.x)/2+10}" y="${(A.y+D.y)/2}" font-size="13" font-weight="800" fill="#e11d48">8/3</text>`:''}
+                ${step>=3?`<text x="${(B.x+C.x)/2}" y="${B.y+24}" font-size="15" font-weight="800" fill="#059669">BC = 5</text>`:''}
+              `;
+            } else {
+              const D = { x: B.x - 192, y: B.y };
+              svg.innerHTML = `
+                <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="2.4"/>
+                ${step>=0?`<line x1="${D.x}" y1="${D.y}" x2="${B.x}" y2="${B.y}" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="6 4"/>
+                <line x1="${D.x}" y1="${D.y}" x2="${A.x}" y2="${A.y}" stroke="#d97706" stroke-width="4"/>`:''}
+                ${step>=2?`<polygon points="${D.x},${D.y} ${A.x},${A.y} ${B.x},${B.y}" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2.2"/>`:''}
+                <text x="${A.x-8}" y="${A.y-10}" font-size="15" font-weight="800">A</text><text x="${B.x-6}" y="${B.y+22}" font-size="15" font-weight="800">B</text>
+                <text x="${C.x+10}" y="${C.y+18}" font-size="15" font-weight="800">C</text><text x="${D.x-18}" y="${D.y+18}" font-size="15" font-weight="800" fill="#e11d48">D</text>
+                <text x="${(D.x+B.x)/2}" y="${B.y+22}" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">BD=4</text>
+                ${step>=1?`<text x="${(D.x+A.x)/2-36}" y="${(D.y+A.y)/2}" font-size="14" font-weight="800" fill="#b45309">AD=6</text>`:''}
+                ${step>=3?`<text x="${(B.x+C.x)/2}" y="${B.y+24}" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">BC = 5</text>`:''}
+              `;
+            }
+          }
+        },
+        {
+          problem: '<strong>例题 3（高频·圆中规范导角）：</strong>PA 切 ⊙O 于 A，割线 PBC 过圆心 O，PB = 4，BC = 5，求 PA 及 S△PAB : S△PCA。',
+          methods: null,
+          steps: [
+            { t: '1. 连半径作直径', d: '连结 OA（切线性质 ⇒ <strong>OA⊥PA</strong>）；因割线过圆心 O，BC 即为直径，故连结 AB、AC 得 <strong>∠BAC = 90°</strong>。' },
+            { t: '2. 规范导角证等', d: '∵ ∠OAP = 90° ⇒ ∠PAB + ∠OAB = 90°；又 OA=OC ⇒ ∠OAC=∠C，且 ∠OAB+∠OAC=90° ⇒ 同角的余角相等得 <strong>∠PAB = ∠C</strong>！' },
+            { t: '3. 证相似求 PA', d: '∠P=∠P，∠PAB=∠C ⇒ <strong class="c-son">△PAB ∽ △PCA</strong> ⇒ PA² = PB·PC = 4 × (4+5) = 36 ⇒ <strong>PA = 6</strong>。' },
+            { t: '4. 相似比平方求面积比', d: '相似比 k = PB / PA = 4 / 6 = 2/3，故面积比 <strong>S△PAB : S△PCA = k² = 4 : 9</strong>。' }
+          ],
+          draw(svg, step) {
+            // O=(360,165), R=95 (BC=190 => 38px=1 unit), PB=4*38=152 => P=(360-95-152, 165)=(113,165)
+            const O = { x: 360, y: 165 }, R = 95, P = { x: 113, y: 165 };
+            const B = { x: 265, y: 165 }, C = { x: 455, y: 165 };
+            const ang = Math.asin(R / (O.x - P.x));
+            const pa = Math.sqrt((O.x - P.x)**2 - R*R);
+            const A = { x: P.x + pa*Math.cos(ang), y: P.y - pa*Math.sin(ang) };
+            svg.innerHTML = `
+              <circle cx="${O.x}" cy="${O.y}" r="${R}" fill="#fff" stroke="#1e3a8a" stroke-width="2.2"/>
+              ${step>=2?`<polygon points="${P.x},${P.y} ${A.x},${A.y} ${C.x},${C.y}" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="2"/>
+              <polygon points="${P.x},${P.y} ${A.x},${A.y} ${B.x},${B.y}" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2"/>`:''}
+              <line x1="${P.x}" y1="${P.y}" x2="${C.x}" y2="${C.y}" stroke="#059669" stroke-width="2.4"/>
+              <line x1="${P.x}" y1="${P.y}" x2="${A.x}" y2="${A.y}" stroke="#d97706" stroke-width="4"/>
+              ${step>=0?`<line x1="${O.x}" y1="${O.y}" x2="${A.x}" y2="${A.y}" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+              <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#e11d48" stroke-width="2"/>
+              <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#059669" stroke-width="2"/>
+              <polyline points="${rightAnglePts(A,P,O,11)}" fill="none" stroke="#2563eb" stroke-width="1.8"/>`:''}
+              ${step>=1?`<path d="${arcPath(A,P,B,24)}" fill="rgba(225,29,72,0.3)" stroke="#e11d48" stroke-width="2"/>
+              <path d="${arcPath(C,A,P,26)}" fill="rgba(5,150,105,0.3)" stroke="#059669" stroke-width="2"/>`:''}
+              <circle cx="${O.x}" cy="${O.y}" r="4" fill="#1e3a8a"/>
+              <text x="${P.x-18}" y="${P.y+6}" font-size="15" font-weight="800">P</text>
+              <text x="${A.x-8}" y="${A.y-12}" font-size="15" font-weight="800" fill="#b45309">A</text>
+              <text x="${B.x-6}" y="${B.y+22}" font-size="15" font-weight="800" fill="#e11d48">B</text>
+              <text x="${C.x+10}" y="${C.y+6}" font-size="15" font-weight="800" fill="#059669">C</text>
+              <text x="${O.x-4}" y="${O.y+20}" font-size="14" font-weight="800" fill="#1e3a8a">O</text>
+              <text x="${(P.x+B.x)/2}" y="${P.y+20}" text-anchor="middle" font-size="13" font-weight="800">4</text>
+              <text x="${(B.x+C.x)/2}" y="${P.y+20}" text-anchor="middle" font-size="13" font-weight="800">5</text>
+              ${step>=2?`<text x="${(P.x+A.x)/2-24}" y="${(P.y+A.y)/2-6}" font-size="14" font-weight="800" fill="#b45309">PA=6</text>`:''}
+              ${step>=3?`<text x="280" y="290" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">S△PAB : S△PCA = 4 : 9</text>`:''}
+            `;
+          }
+        },
+        {
+          problem: '<strong>例题 4（压轴·母子型 vs 反A型分类讨论）：</strong>△ABC 中 AB = 6，AC = 9，D 在 AB 上且 AD = 4，E 在 AC 上，若 △ADE 与 △ABC 相似，求 AE。',
+          methods: ['情况一：平行 A 字型', '情况二：反 A 斜截型'],
+          stepsByMethod: [
+            [
+              { t: '1. 明确公共角 ∠A', d: '因为 △ADE 与 △ABC 共享 ∠A，未用“∽”符号固定对应顺序，必须分两种对应情况讨论！' },
+              { t: '2. 情况一：△ADE ∽ △ABC', d: '当 <strong>DE ∥ BC</strong> 时，∠ADE = ∠B，此时对应边成比例：<strong>AD / AB = AE / AC</strong>。' },
+              { t: '3. 计算 AE', d: '代入得 4 / 6 = AE / 9 ⇒ <strong>AE = 6</strong>。' }
+            ],
+            [
+              { t: '1. 情况二：△ADE ∽ △ACB', d: '当 <strong>∠ADE = ∠C</strong>（斜截反A型）时，对应顶点翻转，比例式变为：<strong>AD / AC = AE / AB</strong>。' },
+              { t: '2. 计算 AE', d: '代入得 4 / 9 = AE / 6 ⇒ <strong>AE = 8/3</strong>。综上，AE = 6 或 8/3。' },
+              { t: '3. 对比母子型本质', d: '💡 <strong>压轴洞察</strong>：母子型（E与B重合，有公共边）若平行就重合了，故只有斜截一种非平凡相似；而一般反A型必考<strong>双解分类讨论</strong>！' }
+            ]
+          ],
+          draw(svg, step, mIdx) {
+            const A = { x: 100, y: 55 }, B = { x: 100, y: 245 }, C = { x: 460, y: 245 };
+            // AB=6, AC=9, AD=4 (2/3 of AB)
+            const D = { x: 100, y: 55 + (245-55)*(4/6) };
+            const eRatio = mIdx === 0 ? (6/9) : (8/27);
+            const E = { x: A.x + (C.x - A.x)*eRatio, y: A.y + (C.y - A.y)*eRatio };
+            svg.innerHTML = `
+              <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="2.4"/>
+              <polygon points="${A.x},${A.y} ${D.x},${D.y} ${E.x},${E.y}" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2.4"/>
+              <text x="${A.x-14}" y="${A.y-6}" font-size="15" font-weight="800">A</text>
+              <text x="${B.x-20}" y="${B.y+18}" font-size="15" font-weight="800">B</text>
+              <text x="${C.x+10}" y="${C.y+18}" font-size="15" font-weight="800">C</text>
+              <text x="${D.x-22}" y="${D.y+5}" font-size="15" font-weight="800" fill="#e11d48">D</text>
+              <text x="${E.x+10}" y="${E.y-6}" font-size="15" font-weight="800" fill="#e11d48">E</text>
+              <text x="${A.x-42}" y="${(A.y+D.y)/2}" font-size="13" font-weight="800" fill="#e11d48">AD=4</text>
+              <text x="${(A.x+E.x)/2+12}" y="${(A.y+E.y)/2-8}" font-size="14" font-weight="800" fill="#1e3a8a">${mIdx===0?'AE = 6 (平行)':'AE = 8/3 (反A)'}</text>
+            `;
+          }
+        }
+      ];
+
+      let exIdx = 0, exMethod = 0, exStep = 0, autoTimer = null;
+      function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById('ex-auto').textContent = '▶ 自动播放'; } }
+
+      function renderTheater() {
+        const ex = theaterData[exIdx];
+        document.getElementById('ex-problem').innerHTML = ex.problem;
+
+        const mWrap = document.getElementById('ex-submethod-wrap');
+        if (ex.methods) {
+          mWrap.style.display = 'flex';
+          mWrap.innerHTML = '';
+          ex.methods.forEach((m, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn' + (i === exMethod ? ' btn-primary' : '');
+            b.textContent = m;
+            b.addEventListener('click', () => { stopAuto(); exMethod = i; exStep = 0; renderTheater(); });
+            mWrap.appendChild(b);
+          });
+        } else {
+          mWrap.style.display = 'none';
+        }
+
+        const steps = ex.methods ? ex.stepsByMethod[exMethod] : ex.steps;
+        const bar = document.getElementById('ex-stepbar');
+        bar.innerHTML = '';
+        steps.forEach((s, i) => {
+          const c = document.createElement('div');
+          c.className = 'step-chip' + (i === exStep ? ' active' : (i < exStep ? ' done' : ''));
+          c.textContent = s.t;
+          c.addEventListener('click', () => { stopAuto(); exStep = i; renderTheater(); });
+          bar.appendChild(c);
+        });
+
+        document.getElementById('ex-explain').innerHTML = `<h4>${steps[exStep].t}</h4><p>${steps[exStep].d}</p>`;
+        ex.draw(document.getElementById('ex-svg'), exStep, exMethod);
+        document.getElementById('ex-prev').disabled = exStep === 0;
+        document.getElementById('ex-next').disabled = exStep === steps.length - 1;
+      }
+
+      document.querySelectorAll('#ex-tabs .sub-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopAuto();
+          document.querySelectorAll('#ex-tabs .sub-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          exIdx = parseInt(btn.dataset.ex, 10); exMethod = 0; exStep = 0;
+          renderTheater();
+        });
+      });
+      document.getElementById('ex-prev').addEventListener('click', () => { stopAuto(); if (exStep > 0) { exStep--; renderTheater(); } });
+      document.getElementById('ex-next').addEventListener('click', () => {
+        stopAuto();
+        const ex = theaterData[exIdx];
+        const steps = ex.methods ? ex.stepsByMethod[exMethod] : ex.steps;
+        if (exStep < steps.length - 1) { exStep++; renderTheater(); }
+      });
+      document.getElementById('ex-auto').addEventListener('click', () => {
+        if (autoTimer) { stopAuto(); return; }
+        document.getElementById('ex-auto').textContent = '⏸ 暂停播放';
+        autoTimer = setInterval(() => {
+          const ex = theaterData[exIdx];
+          const steps = ex.methods ? ex.stepsByMethod[exMethod] : ex.steps;
+          if (exStep < steps.length - 1) { exStep++; renderTheater(); }
+          else { stopAuto(); }
+        }, 1800);
+      });
+      renderTheater();
+
+      /* =====================================================
+         MODULE 4: SSA Counterexample Lab
+      ====================================================== */
+      function renderSSA(showArc) {
+        const svg = document.getElementById('svg-ssa');
+        const A = { x: 60, y: 240 }, B = { x: 250, y: 90 };
+        const R = 172; // BD length > perpendicular height 150, < AB (242)
+        const dx = Math.sqrt(R*R - 150*150); // ~84.2
+        const D1 = { x: B.x - dx, y: 240 }, D2 = { x: B.x + dx, y: 240 };
+
+        svg.innerHTML = `
+          <line x1="${A.x}" y1="${A.y}" x2="520" y2="${A.y}" stroke="#64748b" stroke-width="2"/>
+          <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#d97706" stroke-width="4"/>
+          <path d="${arcPath(A, B, {x:500,y:240}, 30)}" fill="rgba(217,119,6,0.28)" stroke="#d97706" stroke-width="2"/>
+          ${showArc ? `
+            <circle cx="${B.x}" cy="${B.y}" r="${R}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 5"/>
+            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${D1.x},${D1.y}" fill="rgba(225,29,72,0.18)" stroke="#e11d48" stroke-width="2.5"/>
+            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${D2.x},${D2.y}" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="2.5"/>
+            <circle cx="${D1.x}" cy="${D1.y}" r="6" fill="#e11d48"/>
+            <circle cx="${D2.x}" cy="${D2.y}" r="6" fill="#059669"/>
+            <text x="${D1.x-10}" y="${D1.y+22}" font-size="15" font-weight="800" fill="#e11d48">D₁ (钝角)</text>
+            <text x="${D2.x-10}" y="${D2.y+22}" font-size="15" font-weight="800" fill="#059669">D₂ (锐角)</text>
+          ` : `
+            <line x1="${B.x}" y1="${B.y}" x2="${D2.x}" y2="${D2.y}" stroke="#059669" stroke-width="2.5"/>
+            <circle cx="${D2.x}" cy="${D2.y}" r="6" fill="#059669"/>
+            <text x="${D2.x-6}" y="${D2.y+22}" font-size="15" font-weight="800" fill="#059669">D</text>
+          `}
+          <circle cx="${A.x}" cy="${A.y}" r="5" fill="#0f172a"/><circle cx="${B.x}" cy="${B.y}" r="6" fill="#d97706"/>
+          <text x="${A.x-18}" y="${A.y+18}" font-size="16" font-weight="800">A</text>
+          <text x="${B.x-6}" y="${B.y-12}" font-size="16" font-weight="800" fill="#b45309">B</text>
+          <text x="505" y="262" font-size="14" font-weight="700" fill="#64748b">射线 AC</text>
+        `;
+      }
+      document.getElementById('btn-ssa-run').addEventListener('click', () => {
+        renderSSA(true);
+        document.getElementById('ssa-status').className = 'status-box status-ok';
+        document.getElementById('ssa-status').textContent = '💥 辟谣成功！以 B 为圆心画弧，射线 AC 上出现 D₁ 和 D₂ 两个交点，△ABD₁ 与 △ABD₂ 形状完全不同，SSA 绝不能证相似！';
+      });
+      document.getElementById('btn-ssa-reset').addEventListener('click', () => {
+        renderSSA(false);
+        document.getElementById('ssa-status').className = 'status-box status-warn';
+        document.getElementById('ssa-status').textContent = '点击“旋转圆弧寻找交点”，见证同一组 SSA 条件截出两个完全不同的三角形！';
+      });
+      renderSSA(false);
+
+      /* =====================================================
+         MODULE 5: 6-Question Tiered Quiz
+      ====================================================== */
+      const quizData = [
+        {
+          lvl: '基础', cls: 'q-basic',
+          q: '1. 在 △ABC 中，点 D 在 AC 上，∠ABD = ∠C，若 AD = 4，AC = 9，则 AB = （　）',
+          opts: ['A. 5', 'B. 6', 'C. 6.5', 'D. 36'], ans: 1,
+          exp: '由母子相似 △ABD ∽ △ACB 得 AB² = AD · AC = 4 × 9 = 36，故 AB = 6。'
+        },
+        {
+          lvl: '基础', cls: 'q-basic',
+          q: '2. Rt△ABC 中，∠ACB = 90°，CD ⊥ AB 于 D，若 AD = 3，BD = 12，则 CD = （　）',
+          opts: ['A. 4', 'B. 5', 'C. 6', 'D. 9'], ans: 2,
+          exp: '由射影定理 CD² = AD · BD = 3 × 12 = 36，故 CD = 6。'
+        },
+        {
+          lvl: '变式', cls: 'q-mid',
+          q: '3. 已知点 D 在 △ABC 的边 AC 上，∠ABD = ∠C，AB = 6，DC = 5，则 AD 的长为（　）',
+          opts: ['A. 3', 'B. 4', 'C. 4 或 -9', 'D. 5'], ans: 1,
+          exp: '设 AD = x，则 x(x+5) = 36 ⇒ x = 4（舍去负根 x = -9）。'
+        },
+        {
+          lvl: '易错', cls: 'q-trap',
+          q: '4. 在 △ABC 中，点 D 在 AC 上，下列条件中【不能】判定 △ABD 与 △ACB 相似的是（　）',
+          opts: ['A. ∠ABD = ∠C', 'B. ∠ADB = ∠ABC', 'C. AB² = AD · AC', 'D. AD / AB = BD / BC'], ans: 3,
+          exp: 'D 选项是公共角 ∠A 加上非夹边成比例（SSA），无法判定相似！'
+        },
+        {
+          lvl: '变式', cls: 'q-mid',
+          q: '5. PA 切 ⊙O 于 A，割线 PBC 交 ⊙O 于 B、C，若 PB = 4，PA = 6，则弦 BC 的长为（　）',
+          opts: ['A. 5', 'B. 6', 'C. 9', 'D. 10'], ans: 0,
+          exp: '由 △PAB ∽ △PCA 得 PA² = PB · PC ⇒ 36 = 4 × PC ⇒ PC = 9，故 BC = PC - PB = 9 - 4 = 5。'
+        },
+        {
+          lvl: '压轴', cls: 'q-hard',
+          q: '6. △ABC 中 AB = 6，AC = 9，D 在 AB 上且 AD = 4，E 在 AC 上，若 △ADE 与 △ABC 相似，则 AE = （　）',
+          opts: ['A. 6', 'B. 8/3', 'C. 6 或 8/3', 'D. 4 或 6'], ans: 2,
+          exp: '未固定对应顶点，需分类讨论：平行 A 字型得 AE = 6；反 A 斜截型得 AE = 8/3。'
+        }
+      ];
+
+      let answered = new Array(quizData.length).fill(null);
+      function renderQuiz() {
+        const wrap = document.getElementById('quiz-list');
+        wrap.innerHTML = '';
+        let score = 0;
+        quizData.forEach((item, qi) => {
+          if (answered[qi] === item.ans) score++;
+          const card = document.createElement('div');
+          card.className = 'quiz-card';
+          card.innerHTML = `
+            <div class="quiz-meta"><span class="q-badge ${item.cls}">${item.lvl}</span></div>
+            <div style="font-weight:700; font-size:0.95rem;">${item.q}</div>
+            <div class="quiz-opts"></div>
+            <div class="quiz-fb ${answered[qi] !== null ? 'show ' + (answered[qi] === item.ans ? 'ok' : 'err') : ''}">
+              ${answered[qi] !== null ? (answered[qi] === item.ans ? '✅ 回答正确！' : '❌ 错因诊断：') + item.exp : ''}
+            </div>
+          `;
+          const optBox = card.querySelector('.quiz-opts');
+          item.opts.forEach((opt, oi) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'quiz-opt';
+            if (answered[qi] !== null) {
+              if (oi === item.ans) b.classList.add('correct');
+              else if (oi === answered[qi]) b.classList.add('wrong');
+            }
+            b.textContent = opt;
+            b.addEventListener('click', () => { answered[qi] = oi; renderQuiz(); });
+            optBox.appendChild(b);
+          });
+          wrap.appendChild(card);
+        });
+        document.getElementById('quiz-score').textContent = `当前得分：${score} / ${quizData.length}`;
+      }
+      document.getElementById('btn-quiz-reset').addEventListener('click', () => {
+        answered = new Array(quizData.length).fill(null);
+        renderQuiz();
+      });
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

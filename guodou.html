@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初中几何压轴专题：瓜豆原理全方面精讲与动态可视化</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-body: #1e293b;
+      --text-muted: #64748b;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --indigo-bg: #eef2ff;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* 规范数学公式排版（纯原生离线渲染） */
+    .math {
+      font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .math-rm {
+      font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+      font-style: normal;
+      font-weight: 500;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.16em;
+      font-size: 0.86em;
+      line-height: 1.08;
+    }
+    .frac .num { border-bottom: 1.25px solid currentColor; padding: 0 0.2em 0.06em; }
+    .frac .den { padding: 0.08em 0.2em 0; }
+    .sqrt { display: inline-flex; align-items: baseline; }
+    .sqrt-rad { border-top: 1.25px solid currentColor; padding: 0 0.14em; margin-left: -0.04em; }
+
+    /* 顶部吸顶导航栏 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo-dark), var(--indigo));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 18px; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 17px; color: var(--text-main); line-height: 1.25; }
+    .brand p { font-size: 12px; color: var(--text-muted); }
+    nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    nav a {
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      color: var(--text-muted); padding: 6px 11px; border-radius: 8px;
+      white-space: nowrap; transition: all 0.15s;
+    }
+    nav a:hover { color: var(--indigo); background: var(--indigo-bg); }
+
+    /* 主体容器 */
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* 导语 Banner */
+    .hero {
+      background: linear-gradient(125deg, #312e81 0%, #4f46e5 55%, #059669 100%);
+      color: #fff; border-radius: var(--radius-lg); padding: 28px 32px;
+      box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18); font-size: 12px; font-weight: 600; margin-bottom: 10px;
+    }
+    .hero h2 { font-size: 26px; margin-bottom: 10px; line-height: 1.3; }
+    .hero p { max-width: 780px; font-size: 14.5px; color: #e0e7ff; }
+
+    /* 章节标题 */
+    section { scroll-margin-top: 84px; }
+    .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .sec-num {
+      width: 32px; height: 32px; border-radius: 10px; color: #fff;
+      font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sec-head h2 { font-size: 21px; color: var(--text-main); }
+
+    /* 通用卡片与网格 */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .card-pad { padding: 20px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .col-4 { grid-column: span 4 / span 4; }
+    .col-5 { grid-column: span 5 / span 5; }
+    .col-7 { grid-column: span 7 / span 7; }
+    .col-8 { grid-column: span 8 / span 8; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    @media (max-width: 960px) {
+      .col-4, .col-5, .col-7, .col-8 { grid-column: span 12 / span 12; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .hero { padding: 22px 20px; }
+      .hero h2 { font-size: 21px; }
+    }
+
+    /* 信息提示块 */
+    .info-box { padding: 13px 15px; border-radius: var(--radius-md); font-size: 13.5px; margin-top: 10px; }
+    .info-indigo { background: var(--indigo-bg); border: 1px solid #c7d2fe; color: var(--indigo-dark); }
+    .info-emerald { background: var(--emerald-bg); border: 1px solid #a7f3d0; color: #065f46; }
+    .info-amber { background: var(--amber-bg); border: 1px solid #fde68a; color: #92400e; }
+    .info-rose { background: var(--rose-bg); border: 1px solid #fecdd3; color: #9f1239; }
+
+    /* SVG 画板通用 */
+    .board-head {
+      padding: 14px 18px; background: var(--bg-page); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .board-tag { font-size: 11px; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.05em; }
+    .board-title { font-size: 14.5px; font-weight: 700; color: var(--text-main); }
+    .geo-svg {
+      display: block; width: 100%; height: auto;
+      background-color: #ffffff;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: var(--radius-md); border: 1px solid #e2e8f0;
+      user-select: none; -webkit-user-select: none; touch-action: none;
+    }
+    .draggable { cursor: grab; }
+    .draggable:active { cursor: grabbing; }
+    .svg-math { font-family: "Times New Roman", Georgia, serif; font-style: italic; font-weight: 700; pointer-events: none; }
+    .svg-cn { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; pointer-events: none; }
+
+    /* 按钮与控件 */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 13px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-indigo:hover { background: var(--indigo-dark); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-rose:hover { background: #be123c; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-dark:hover { background: #0f172a; }
+    .btn-soft { background: var(--bg-soft); color: var(--text-body); border-color: var(--border); }
+    .btn-soft:hover { background: #e2e8f0; }
+    .btn-soft.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 7px; }
+
+    input[type="range"] { accent-color: var(--indigo); cursor: pointer; }
+
+    /* 实时数据卡 */
+    .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .metric-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; text-align: center;
+    }
+    .metric-label { font-size: 11px; color: var(--text-muted); }
+    .metric-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+
+    /* 表格 */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    thead th { background: var(--bg-soft); color: var(--text-main); font-weight: 700; }
+
+    /* 折叠面板 */
+    details { border-radius: var(--radius-md); padding: 11px 14px; margin-top: 10px; }
+    details summary {
+      cursor: pointer; font-weight: 700; font-size: 13px; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary .arrow { transform: rotate(180deg); }
+    .arrow { transition: transform 0.2s; font-size: 11px; }
+
+    /* 测验样式 */
+    .quiz-item {
+      background: var(--bg-page); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px;
+    }
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    @media (max-width: 600px) { .quiz-opts { grid-template-columns: 1fr; } }
+    .quiz-opt {
+      text-align: left; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: #fff; font-size: 13.5px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--indigo); }
+    .quiz-opt.correct { background: var(--emerald-bg); border-color: var(--emerald); color: #065f46; font-weight: 600; }
+    .quiz-opt.wrong { background: var(--rose-bg); border-color: var(--rose); color: #9f1239; font-weight: 600; }
+    .quiz-fb { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13px; display: none; }
+
+    .hidden { display: none !important; }
+    footer {
+      text-align: center; padding: 24px 16px; font-size: 12.5px;
+      color: var(--text-muted); border-top: 1px solid var(--border); background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部吸顶导航栏 -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">⟳</div>
+        <div>
+          <h1>初中几何压轴专题：瓜豆原理全方面精讲与动态可视化</h1>
+          <p>主从联动 · 旋转相似轨迹模型 · 手拉手证明 · 中考最值实战</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#sec-1">1. 原理与三要素</a>
+        <a href="#sec-2">2. 手拉手证明</a>
+        <a href="#sec-3">3. 最值实验室</a>
+        <a href="#sec-4">4. 模型对照与避坑</a>
+        <a href="#sec-5">5. 真题与自测</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 导语 Banner -->
+    <div class="hero">
+      <span class="hero-badge">中考高频压轴模型 · 主从联动轨迹</span>
+      <h2>种瓜得瓜，种豆得豆——彻底掌握“瓜豆原理”</h2>
+      <p>
+        当主动点 <span class="math">P</span> 沿定直线、定圆或任意图形运动，从动点 <span class="math">Q</span> 与 <span class="math">P</span> 绕定点 <span class="math">O</span> 满足<strong>定角 <span class="math">α</span></strong> 与<strong>定比 <span class="math">k</span></strong> 时，<span class="math">Q</span> 的轨迹必与 <span class="math">P</span> 的轨迹完全相似！本专题通过 <strong>3 组高精度可拖拽动态 SVG 实验室</strong>，带你从旋转缩放本质到“手拉手”相似证明，再到中考最值与逆向捆绑旋转，一站式打通压轴题。
+      </p>
+    </div>
+
+    <!-- ==================== 模块一：原理本质与三要素 ==================== -->
+    <section id="sec-1">
+      <div class="sec-head">
+        <div class="sec-num" style="background: var(--indigo);">1</div>
+        <h2>原理本质与三要素（旋转缩放实验室）</h2>
+      </div>
+
+      <div class="card card-pad" style="margin-bottom:20px;">
+        <div class="grid-12" style="align-items:center;">
+          <div class="col-7">
+            <h3 style="font-size:16px; color:var(--indigo-dark); margin-bottom:8px;">“种瓜得瓜，种豆得豆”的几何本质</h3>
+            <p style="font-size:14px;">
+              若主动点 <span class="math">P</span> 与从动点 <span class="math">Q</span> 满足<strong>瓜豆三要素</strong>：
+              ① <strong>一定点 <span class="math">O</span></strong>（旋转中心）；
+              ② <strong>一定角 <span class="math">α</span></strong>（∠<span class="math">POQ</span> = <span class="math">α</span>，方向固定）；
+              ③ <strong>一定比 <span class="math">k</span></strong>（<span class="frac"><span class="num math">OQ</span><span class="den math">OP</span></span> = <span class="math">k</span>），
+              则点 <span class="math">Q</span> 相当于点 <span class="math">P</span> 绕 <span class="math">O</span> 旋转 <span class="math">α</span> 并缩放 <span class="math">k</span> 倍的像。
+            </p>
+          </div>
+          <div class="col-5">
+            <div class="info-box info-emerald" style="margin-top:0;">
+              <strong>核心结论：</strong>从动点 <span class="math">Q</span> 的轨迹与主动点 <span class="math">P</span> 的轨迹<strong>完全相似</strong>（<span class="math">k</span> = 1 时全等），且：
+              <div style="margin-top:4px; font-size:13px;">• 线动成线：两直线夹角恒为 <span class="math">α</span>，轨迹长缩放 <span class="math">k</span> 倍</div>
+              <div style="font-size:13px;">• 圆动成圆：圆心绕 <span class="math">O</span> 同构变换，新半径 <span class="math">r'</span> = <span class="math">k·r</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 动态交互 SVG 画板 1 -->
+      <div class="card">
+        <div class="board-head">
+          <div>
+            <div class="board-tag">动态交互画板 #1 · 瓜豆轨迹生成器</div>
+            <div class="board-title">拖动蓝色主动点 <span class="math">P</span>，观察翠绿从动点 <span class="math">Q</span> 的实时联动轨迹</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="btn btn-soft active s1-shape" data-s="line">定直线 / 线段</button>
+            <button class="btn btn-soft s1-shape" data-s="circle">定圆</button>
+            <button class="btn btn-soft s1-shape" data-s="tri">等边三角形路径</button>
+            <button id="s1-play" class="btn btn-indigo">▶ 自动演示</button>
+          </div>
+        </div>
+
+        <div class="grid-12" style="gap:0;">
+          <!-- 左侧 SVG 画布 -->
+          <div class="col-8" style="padding:16px; border-right:1px solid var(--border);">
+            <svg id="svg1" viewBox="0 0 620 420" class="geo-svg">
+              <!-- 坐标辅助线 -->
+              <line x1="20" y1="220" x2="600" y2="220" stroke="#e2e8f0" stroke-width="1.2" />
+              <line x1="240" y1="20" x2="240" y2="400" stroke="#e2e8f0" stroke-width="1.2" />
+
+              <!-- 轨迹对比图层 -->
+              <g id="s1-g-tracks">
+                <!-- 主动点轨迹（蓝） -->
+                <path id="s1-track-p" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- 从动点完整虚线预览（翠绿） -->
+                <path id="s1-track-q-full" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.65" />
+                <!-- 从动点实时留痕（翠绿实线） -->
+                <path id="s1-track-q-trace" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- 旋转相似扇形与连线图层 -->
+              <g id="s1-g-links">
+                <path id="s1-sector" fill="#d97706" fill-opacity="0.16" stroke="#d97706" stroke-width="1.6" />
+                <line id="s1-op" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 3" />
+                <line id="s1-oq" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" />
+                <line id="s1-pq" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4 3" />
+                <text id="s1-alpha-txt" class="svg-cn" fill="#d97706" font-size="12" font-weight="700"></text>
+              </g>
+
+              <!-- 旋转中心 O -->
+              <circle cx="240" cy="220" r="6" fill="#0f172a" stroke="#fff" stroke-width="2" />
+              <text x="224" y="238" class="svg-math" fill="#0f172a" font-size="16">O</text>
+
+              <!-- 主动点 P（可拖拽） -->
+              <circle id="s1-p-halo" r="15" fill="#4f46e5" fill-opacity="0.2" pointer-events="none" />
+              <circle id="s1-pt-p" r="8" fill="#4f46e5" stroke="#fff" stroke-width="2.2" class="draggable" />
+              <text id="s1-txt-p" class="svg-math" fill="#4f46e5" font-size="17" text-anchor="middle">P</text>
+
+              <!-- 从动点 Q -->
+              <circle id="s1-q-halo" r="13" fill="#059669" fill-opacity="0.2" pointer-events="none" />
+              <circle id="s1-pt-q" r="7.5" fill="#059669" stroke="#fff" stroke-width="2.2" />
+              <text id="s1-txt-q" class="svg-math" fill="#059669" font-size="17" text-anchor="middle">Q</text>
+            </svg>
+
+            <!-- 底部开关栏 -->
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px;">
+              <div style="display:flex; flex-wrap:wrap; gap:14px;">
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
+                  <input id="s1-chk-links" type="checkbox" checked /> 显示旋转相似扇形/连线
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
+                  <input id="s1-chk-tracks" type="checkbox" checked /> 显示轨迹对比
+                </label>
+              </div>
+              <button id="s1-clear-trace" class="btn btn-soft btn-xs">清除留痕</button>
+            </div>
+          </div>
+
+          <!-- 右侧控制与实时验算面板 -->
+          <div class="col-4" style="padding:18px; background:var(--bg-page); display:flex; flex-direction:column; gap:14px;">
+            <!-- 旋转角控制 -->
+            <div class="card card-pad" style="padding:14px;">
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px;">
+                <span>旋转角 <span class="math">α</span>（逆时针为正）</span>
+                <span id="s1-a-val" style="color:var(--amber);">60°</span>
+              </div>
+              <input id="s1-a-slider" type="range" min="-180" max="180" step="1" value="60" style="width:100%;" />
+              <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
+                <button class="btn btn-soft btn-xs s1-apre" data-a="45">45°</button>
+                <button class="btn btn-soft btn-xs s1-apre" data-a="60">60°</button>
+                <button class="btn btn-soft btn-xs s1-apre" data-a="90">90°</button>
+                <button class="btn btn-soft btn-xs s1-apre" data-a="-90">-90°</button>
+                <button class="btn btn-soft btn-xs s1-apre" data-a="120">120°</button>
+              </div>
+            </div>
+
+            <!-- 缩放比控制 -->
+            <div class="card card-pad" style="padding:14px;">
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px;">
+                <span>缩放比 <span class="math">k</span> = <span class="math">OQ / OP</span></span>
+                <span id="s1-k-val" style="color:var(--emerald);">1.00</span>
+              </div>
+              <input id="s1-k-slider" type="range" min="0.40" max="1.80" step="0.01" value="1.00" style="width:100%;" />
+              <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
+                <button class="btn btn-soft btn-xs s1-kpre" data-k="0.5">0.5</button>
+                <button class="btn btn-soft btn-xs s1-kpre" data-k="1">1</button>
+                <button class="btn btn-soft btn-xs s1-kpre" data-k="0.71">√2/2</button>
+                <button class="btn btn-soft btn-xs s1-kpre" data-k="1.41">√2</button>
+                <button class="btn btn-soft btn-xs s1-kpre" data-k="1.73">√3</button>
+              </div>
+            </div>
+
+            <!-- 实时数据验算卡片 -->
+            <div class="metric-grid">
+              <div class="metric-card">
+                <div class="metric-label"><span class="math">OP</span> 长度</div>
+                <div id="s1-m-op" class="metric-val" style="color:var(--indigo);">0.00</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label"><span class="math">OQ</span> 长度</div>
+                <div id="s1-m-oq" class="metric-val" style="color:var(--emerald);">0.00</div>
+              </div>
+              <div class="metric-card" style="background:var(--emerald-bg); border-color:#a7f3d0;">
+                <div class="metric-label" style="color:#065f46;">比值 <span class="math">OQ / OP</span></div>
+                <div id="s1-m-ratio" class="metric-val" style="color:var(--emerald);">1.000</div>
+              </div>
+              <div class="metric-card" style="background:var(--amber-bg); border-color:#fde68a;">
+                <div class="metric-label" style="color:#92400e;">夹角 ∠<span class="math">POQ</span></div>
+                <div id="s1-m-ang" class="metric-val" style="color:var(--amber);">60.0°</div>
+              </div>
+            </div>
+
+            <div id="s1-conclusion" class="info-box info-indigo" style="margin-top:0; font-size:12.5px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块二：核心证明——手拉手相似模型 ==================== -->
+    <section id="sec-2">
+      <div class="sec-head">
+        <div class="sec-num" style="background: var(--emerald);">2</div>
+        <h2>核心证明——手拉手相似模型（4步分步推演）</h2>
+      </div>
+
+      <div class="card">
+        <div class="board-head">
+          <div>
+            <div class="board-tag" style="color:var(--emerald);">动态交互画板 #2 · 手拉手相似证明演示台</div>
+            <div class="board-title">找特征点做同构变换 &rarr; 构手拉手相似 &rarr; 锁定从动点轨迹</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="btn btn-soft active s2-mode" data-m="line">模式一：线动成线（垂足变换法）</button>
+            <button class="btn btn-soft s2-mode" data-m="circle">模式二：圆动成圆（圆心变换法）</button>
+          </div>
+        </div>
+
+        <div class="grid-12" style="gap:0;">
+          <div class="col-7" style="padding:16px; border-right:1px solid var(--border);">
+            <!-- 4 步推演导航 -->
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                <button class="btn btn-soft btn-xs active s2-step" data-s="1">步骤 1</button>
+                <button class="btn btn-soft btn-xs s2-step" data-s="2">步骤 2</button>
+                <button class="btn btn-soft btn-xs s2-step" data-s="3">步骤 3</button>
+                <button class="btn btn-soft btn-xs s2-step" data-s="4">步骤 4</button>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button id="s2-prev" class="btn btn-soft btn-xs">← 上一步</button>
+                <button id="s2-next" class="btn btn-emerald btn-xs">下一步 →</button>
+              </div>
+            </div>
+
+            <svg id="svg2" viewBox="0 0 580 380" class="geo-svg">
+              <!-- 主动点轨迹（蓝） -->
+              <path id="s2-track-p" fill="none" stroke="#4f46e5" stroke-width="2.5" />
+              <!-- 从动点轨迹（步骤4显示，翠绿） -->
+              <path id="s2-track-q" fill="none" stroke="#059669" stroke-width="2.8" stroke-dasharray="6 4" class="hidden" />
+
+              <!-- 手拉手相似三角形填充（步骤3显示） -->
+              <g id="s2-g-sim" class="hidden">
+                <polygon id="s2-tri-1" fill="#4f46e5" fill-opacity="0.18" stroke="#4f46e5" stroke-width="1.5" />
+                <polygon id="s2-tri-2" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1.5" />
+                <path id="s2-arc-1" fill="none" stroke="#e11d48" stroke-width="2.5" />
+                <path id="s2-arc-2" fill="none" stroke="#e11d48" stroke-width="2.5" />
+              </g>
+
+              <!-- 特征点连线 OC / OH 及变换后 OC' / OH' -->
+              <line id="s2-oc" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 3" />
+              <line id="s2-oc2" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" class="hidden" />
+              <line id="s2-cp" stroke="#4f46e5" stroke-width="2" />
+              <line id="s2-c2q" stroke="#059669" stroke-width="2.4" class="hidden" />
+
+              <!-- 直角符号（线动成线模式） -->
+              <path id="s2-ra-1" fill="none" stroke="#4f46e5" stroke-width="1.8" class="hidden" />
+              <path id="s2-ra-2" fill="none" stroke="#059669" stroke-width="2" class="hidden" />
+
+              <!-- 瓜豆连线 OP, OQ -->
+              <line id="s2-op" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" />
+              <line id="s2-oq" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" />
+
+              <!-- 旋转中心 O -->
+              <circle cx="195" cy="240" r="5.5" fill="#0f172a" stroke="#fff" stroke-width="1.8" />
+              <text x="178" y="258" class="svg-math" fill="#0f172a" font-size="16">O</text>
+
+              <!-- 特征点 C / H -->
+              <circle id="s2-pt-c" r="5" fill="#4f46e5" stroke="#fff" stroke-width="1.5" />
+              <text id="s2-txt-c" class="svg-math" fill="#4f46e5" font-size="15">H</text>
+
+              <!-- 对应特征点 C' / H'（步骤2显示） -->
+              <g id="s2-g-c2" class="hidden">
+                <circle id="s2-pt-c2" r="5.5" fill="#059669" stroke="#fff" stroke-width="1.5" />
+                <text id="s2-txt-c2" class="svg-math" fill="#059669" font-size="15">H'</text>
+              </g>
+
+              <!-- 主动点 P（可拖拽） -->
+              <circle id="s2-p-halo" r="14" fill="#4f46e5" fill-opacity="0.2" pointer-events="none" />
+              <circle id="s2-pt-p" r="7.5" fill="#4f46e5" stroke="#fff" stroke-width="2" class="draggable" />
+              <text id="s2-txt-p" class="svg-math" fill="#4f46e5" font-size="16" text-anchor="middle">P</text>
+
+              <!-- 从动点 Q -->
+              <circle id="s2-pt-q" r="7" fill="#059669" stroke="#fff" stroke-width="2" />
+              <text id="s2-txt-q" class="svg-math" fill="#059669" font-size="16" text-anchor="middle">Q</text>
+
+              <!-- 顶部步骤提示条 -->
+              <rect x="14" y="12" width="552" height="30" rx="8" fill="#0f172a" fill-opacity="0.88" />
+              <text id="s2-banner" x="26" y="31" class="svg-cn" fill="#fff" font-size="12" font-weight="600"></text>
+            </svg>
+
+            <!-- 任意步骤均可拖动位置滑块 -->
+            <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+              <span style="font-size:12.5px; font-weight:600; white-space:nowrap;">拖动点 <span class="math">P</span> 或调节参数：</span>
+              <input id="s2-p-slider" type="range" min="0" max="100" value="65" style="width:100%;" />
+            </div>
+          </div>
+
+          <!-- 右侧：推演文字与实时相似比验算 -->
+          <div class="col-5" style="padding:18px; background:var(--bg-page); display:flex; flex-direction:column; gap:14px;">
+            <div class="card card-pad" style="padding:15px;">
+              <h3 style="font-size:15px; color:var(--text-main); margin-bottom:8px;">当前步骤推演逻辑</h3>
+              <div id="s2-step-detail" style="font-size:13.5px; line-height:1.7;"></div>
+            </div>
+
+            <div class="card card-pad" style="padding:15px; background:var(--emerald-bg); border-color:#a7f3d0;">
+              <div style="font-size:12.5px; font-weight:700; color:#065f46; margin-bottom:10px;">
+                实时手拉手相似验算（α = 60°, k = 0.75）
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+                <div style="background:#fff; border-radius:8px; padding:7px;">
+                  <div style="font-size:11px; color:var(--text-muted);"><span class="math">OQ / OP</span></div>
+                  <div id="s2-r1" style="font-size:14px; font-weight:700; color:var(--emerald);">0.750</div>
+                </div>
+                <div style="background:#fff; border-radius:8px; padding:7px;">
+                  <div id="s2-r2-lbl" style="font-size:11px; color:var(--text-muted);"><span class="math">OH' / OH</span></div>
+                  <div id="s2-r2" style="font-size:14px; font-weight:700; color:var(--emerald);">0.750</div>
+                </div>
+                <div style="background:#fff; border-radius:8px; padding:7px;">
+                  <div id="s2-r3-lbl" style="font-size:11px; color:var(--text-muted);"><span class="math">H'Q / HP</span></div>
+                  <div id="s2-r3" style="font-size:14px; font-weight:700; color:var(--rose);">0.750</div>
+                </div>
+              </div>
+              <div style="margin-top:10px; font-size:12.5px; color:#065f46; display:flex; justify-content:space-between;">
+                <span>对应夹角：∠<span id="s2-ang-lbl1" class="math">POH</span> = <strong id="s2-a1">0°</strong></span>
+                <span>∠<span id="s2-ang-lbl2" class="math">QOH'</span> = <strong id="s2-a2">0°</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块三：中考最值实战实验室 ==================== -->
+    <section id="sec-3">
+      <div class="sec-head">
+        <div class="sec-num" style="background: var(--amber);">3</div>
+        <h2>中考最值实战实验室（瓜豆 + 最值模型综合）</h2>
+      </div>
+
+      <div class="card">
+        <div class="board-head">
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="btn btn-soft active s3-sc" data-sc="A">场景 A：直线瓜豆 + 垂线段最短</button>
+            <button class="btn btn-soft s3-sc" data-sc="B">场景 B：圆型瓜豆 + 一箭穿心</button>
+            <button class="btn btn-soft s3-sc" data-sc="C">场景 C：逆向瓜豆（捆绑旋转法）</button>
+          </div>
+          <!-- 场景专属快捷按钮区 -->
+          <div id="s3-sub-ctrl" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        </div>
+
+        <div class="grid-12" style="gap:0;">
+          <div class="col-8" style="padding:16px; border-right:1px solid var(--border);">
+            <div id="s3-desc" class="info-box info-indigo" style="margin-top:0; margin-bottom:12px;"></div>
+
+            <svg id="svg3" viewBox="0 0 600 400" class="geo-svg">
+              <!-- 动态渲染层（由 JS 精准更新） -->
+              <g id="s3-layer-bg"></g>
+              <g id="s3-layer-main"></g>
+              <g id="s3-layer-pts"></g>
+              <!-- 交互拖拽点 P -->
+              <circle id="s3-p-halo" r="15" fill="#4f46e5" fill-opacity="0.2" pointer-events="none" />
+              <circle id="s3-pt-p" r="8" fill="#4f46e5" stroke="#fff" stroke-width="2.2" class="draggable" />
+              <text id="s3-txt-p" class="svg-math" fill="#4f46e5" font-size="16" text-anchor="middle">P</text>
+              <!-- 提示气泡 -->
+              <g id="s3-badge" class="hidden">
+                <rect id="s3-badge-bg" x="140" y="12" width="320" height="28" rx="14" fill="#059669" />
+                <text id="s3-badge-txt" x="300" y="30" class="svg-cn" fill="#fff" font-size="12" font-weight="700" text-anchor="middle"></text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="col-4" style="padding:18px; background:var(--bg-page); display:flex; flex-direction:column; gap:14px;">
+            <h3 style="font-size:15px; color:var(--text-main); border-bottom:1px solid var(--border); padding-bottom:8px;">实时最值监控台</h3>
+            <div class="card card-pad" style="padding:14px;">
+              <div id="s3-lbl-cur" style="font-size:12px; color:var(--text-muted); font-weight:600;">当前目标距离 MQ</div>
+              <div id="s3-val-cur" style="font-size:28px; font-weight:800; color:var(--amber); margin:4px 0;">0.000</div>
+              <div id="s3-opt-box" style="border-top:1px solid var(--border); padding-top:8px; margin-top:6px; font-size:13px; display:flex; flex-direction:column; gap:5px;"></div>
+            </div>
+            <div id="s3-tip" class="info-box info-amber" style="margin-top:0; font-size:12.5px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块四：四大最值模型横向对照 + 四大避坑指南 ==================== -->
+    <section id="sec-4">
+      <div class="sec-head">
+        <div class="sec-num" style="background: var(--rose);">4</div>
+        <h2>四大最值模型横向对照 + 四大避坑指南</h2>
+      </div>
+
+      <div class="card card-pad" style="margin-bottom:20px; overflow-x:auto;">
+        <h3 style="font-size:16px; color:var(--text-main); margin-bottom:12px;">初中几何四大压轴最值模型终极对照表</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>模型名称</th>
+              <th>动点特征</th>
+              <th>目标形式</th>
+              <th>核心数学工具</th>
+              <th>典型突破口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--indigo);">瓜豆原理</strong></td>
+              <td>主从双动点联动（<span class="math">P</span> 带 <span class="math">Q</span>）</td>
+              <td>求从动点 <span class="math">Q</span> 轨迹或 <span class="math">MQ</span> 最值</td>
+              <td>旋转相似（手拉手相似）</td>
+              <td>抓“定点、定角、定比”，对特征点同构变换</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--emerald);">阿氏圆</strong></td>
+              <td>单动点在<strong>圆 / 圆弧</strong>上</td>
+              <td><span class="math">PA</span> + <span class="math">k·PB</span>（<span class="math">k</span> ≠ 1）</td>
+              <td>母子型相似（<span class="math">OM·OB = r</span><sup>2</sup>）</td>
+              <td>验证 <span class="math">k = r/OB</span>，在半径射线取定点 <span class="math">M</span></td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--amber);">胡不归</strong></td>
+              <td>单动点在<strong>直线 / 线段</strong>上</td>
+              <td><span class="math">PA</span> + <span class="math">k·PB</span>（0 &lt; <span class="math">k</span> &lt; 1）</td>
+              <td>锐角三角函数（<span class="math-rm">sin</span><span class="math">α</span> = <span class="math">k</span>）</td>
+              <td>异侧构角作垂线，化折为直用“垂线段最短”</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--rose);">将军饮马</strong></td>
+              <td>单动点在<strong>直线 / 线段</strong>上</td>
+              <td><span class="math">PA + PB</span>（<span class="math">k</span> = 1）</td>
+              <td>轴对称变换</td>
+              <td>作定点关于动点直线的对称点，两点连线最短</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 四大避坑指南（配 SVG 小示意图） -->
+      <div class="grid-4">
+        <div class="card card-pad" style="border-top:3px solid var(--rose);">
+          <div style="font-weight:700; color:var(--rose); font-size:14px; margin-bottom:8px;">避坑 1：方向陷阱（双解）</div>
+          <svg viewBox="0 0 220 100" class="geo-svg" style="margin-bottom:8px;">
+            <line x1="25" y1="75" x2="195" y2="75" stroke="#4f46e5" stroke-width="2" />
+            <line x1="110" y1="75" x2="165" y2="25" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" />
+            <line x1="110" y1="75" x2="55" y2="25" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3" />
+            <circle cx="110" cy="75" r="4" fill="#0f172a" /><text x="110" y="92" class="svg-math" fill="#0f172a" font-size="12" text-anchor="middle">O</text>
+            <text x="172" y="25" class="svg-cn" fill="#059669" font-size="10" font-weight="700">顺时针 Q₁</text>
+            <text x="48" y="25" class="svg-cn" fill="#e11d48" font-size="10" font-weight="700" text-anchor="end">逆时针 Q₂</text>
+          </svg>
+          <p style="font-size:12.5px;">题目未说明“顺时针”或“逆时针”构造图形时，往往存在<strong>两条对称轨迹</strong>，必须分类讨论！</p>
+        </div>
+
+        <div class="card card-pad" style="border-top:3px solid var(--amber);">
+          <div style="font-weight:700; color:var(--amber); font-size:14px; margin-bottom:8px;">避坑 2：范围陷阱（端点取最值）</div>
+          <svg viewBox="0 0 220 100" class="geo-svg" style="margin-bottom:8px;">
+            <line x1="20" y1="72" x2="200" y2="72" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3" />
+            <line x1="95" y1="72" x2="185" y2="72" stroke="#059669" stroke-width="3.5" />
+            <line x1="55" y1="22" x2="55" y2="72" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="3 3" />
+            <line x1="55" y1="22" x2="95" y2="72" stroke="#d97706" stroke-width="2.2" />
+            <circle cx="55" cy="22" r="4" fill="#0f172a" /><text x="44" y="22" class="svg-math" fill="#0f172a" font-size="12">M</text>
+            <circle cx="95" cy="72" r="4" fill="#059669" /><text x="95" y="88" class="svg-math" fill="#059669" font-size="11" text-anchor="middle">A'</text>
+            <circle cx="185" cy="72" r="4" fill="#059669" /><text x="185" y="88" class="svg-math" fill="#059669" font-size="11" text-anchor="middle">B'</text>
+            <text x="55" y="88" class="svg-cn" fill="#e11d48" font-size="10" text-anchor="middle">垂足在外</text>
+          </svg>
+          <p style="font-size:12.5px;">主动点在<strong>线段</strong>上时，从动点也在对应线段上。若垂足落在线段外，最值必在<strong>较近端点</strong>处取得。</p>
+        </div>
+
+        <div class="card card-pad" style="border-top:3px solid var(--indigo);">
+          <div style="font-weight:700; color:var(--indigo); font-size:14px; margin-bottom:8px;">避坑 3：隐形中心与隐形比值</div>
+          <svg viewBox="0 0 220 100" class="geo-svg" style="margin-bottom:8px;">
+            <polygon points="40,78 165,78 165,20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+            <circle cx="40" cy="78" r="4" fill="#0f172a" /><text x="28" y="82" class="svg-math" fill="#0f172a" font-size="12">O</text>
+            <circle cx="165" cy="78" r="4" fill="#4f46e5" /><text x="174" y="82" class="svg-math" fill="#4f46e5" font-size="12">P</text>
+            <circle cx="165" cy="20" r="4" fill="#059669" /><text x="174" y="24" class="svg-math" fill="#059669" font-size="12">Q</text>
+            <text x="82" y="72" class="svg-cn" fill="#4f46e5" font-size="10" font-weight="700">30°</text>
+            <text x="108" y="42" class="svg-cn" fill="#059669" font-size="10" font-weight="700">k = 2/√3</text>
+          </svg>
+          <p style="font-size:12.5px;">如含 30° 角的直角三角形、正方形中心或动线段中点，需主动计算 <span class="math">k = cosθ</span>、<span class="math">1/2</span> 或 <span class="math">√2/2</span>。</p>
+        </div>
+
+        <div class="card card-pad" style="border-top:3px solid var(--emerald);">
+          <div style="font-weight:700; color:var(--emerald); font-size:14px; margin-bottom:8px;">避坑 4：三要素缺一不可</div>
+          <svg viewBox="0 0 220 100" class="geo-svg" style="margin-bottom:8px;">
+            <rect x="20" y="20" width="52" height="58" rx="8" fill="#eef2ff" stroke="#4f46e5" />
+            <text x="46" y="45" class="svg-cn" fill="#4f46e5" font-size="11" font-weight="700" text-anchor="middle">定点 O</text>
+            <text x="46" y="64" class="svg-cn" fill="#059669" font-size="12" font-weight="700" text-anchor="middle">✓</text>
+            <rect x="84" y="20" width="52" height="58" rx="8" fill="#fffbeb" stroke="#d97706" />
+            <text x="110" y="45" class="svg-cn" fill="#d97706" font-size="11" font-weight="700" text-anchor="middle">定角 α</text>
+            <text x="110" y="64" class="svg-cn" fill="#059669" font-size="12" font-weight="700" text-anchor="middle">✓</text>
+            <rect x="148" y="20" width="52" height="58" rx="8" fill="#ecfdf5" stroke="#059669" />
+            <text x="174" y="45" class="svg-cn" fill="#059669" font-size="11" font-weight="700" text-anchor="middle">定比 k</text>
+            <text x="174" y="64" class="svg-cn" fill="#059669" font-size="12" font-weight="700" text-anchor="middle">✓</text>
+          </svg>
+          <p style="font-size:12.5px;">切忌盲目套用！若旋转中心在动，或 <span class="math">OQ/OP</span> 不是定值，则不满足瓜豆原理，需另寻模型。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块五：中考真题精讲 & 随堂互动测验 ==================== -->
+    <section id="sec-5">
+      <div class="sec-head">
+        <div class="sec-num" style="background: var(--indigo-dark);">5</div>
+        <h2>中考真题精讲 &amp; 随堂互动测验</h2>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <!-- 例题 1：直线型瓜豆 -->
+        <div class="card card-pad">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="background:var(--indigo-bg); color:var(--indigo-dark); font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">例题 1 · 直线型瓜豆（正方形背景）</span>
+            <span style="font-size:12px; color:var(--text-muted);">难度：★★★☆☆</span>
+          </div>
+          <p style="font-size:13.5px; margin-bottom:12px;">
+            如图，正方形 <span class="math">ABCD</span> 边长为 4，点 <span class="math">P</span> 是边 <span class="math">BC</span> 上一动点，以 <span class="math">AP</span> 为直角边在 <span class="math">AP</span> 右侧作等腰直角三角形 <span class="math">APQ</span>（∠<span class="math">APQ</span> = 90°，<span class="math">AP = PQ</span>），求 <span class="math">CQ</span> 的最小值。
+          </p>
+          <svg viewBox="0 0 360 190" class="geo-svg" style="margin-bottom:10px;">
+            <rect x="65" y="45" width="110" height="110" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+            <line x1="65" y1="45" x2="135" y2="155" stroke="#4f46e5" stroke-width="2" />
+            <line x1="135" y1="155" x2="245" y2="85" stroke="#059669" stroke-width="2.2" />
+            <line x1="65" y1="45" x2="245" y2="85" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3" />
+            <line x1="175" y1="155" x2="285" y2="45" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" />
+            <line x1="175" y1="155" x2="245" y2="85" stroke="#e11d48" stroke-width="2.2" />
+            <circle cx="65" cy="45" r="4" fill="#0f172a" /><text x="52" y="42" class="svg-math" fill="#0f172a" font-size="13">A</text>
+            <circle cx="65" cy="155" r="4" fill="#4f46e5" /><text x="52" y="166" class="svg-math" fill="#4f46e5" font-size="13">B</text>
+            <circle cx="175" cy="155" r="4" fill="#e11d48" /><text x="175" y="172" class="svg-math" fill="#e11d48" font-size="13" text-anchor="middle">C</text>
+            <circle cx="175" cy="45" r="4" fill="#4f46e5" /><text x="175" y="36" class="svg-math" fill="#4f46e5" font-size="13" text-anchor="middle">D</text>
+            <circle cx="135" cy="155" r="4.5" fill="#4f46e5" /><text x="135" y="172" class="svg-math" fill="#4f46e5" font-size="13" text-anchor="middle">P</text>
+            <circle cx="245" cy="85" r="4.5" fill="#059669" /><text x="255" y="88" class="svg-math" fill="#059669" font-size="13">Q</text>
+          </svg>
+          <details style="background:var(--amber-bg); border:1px solid #fde68a;">
+            <summary style="color:#92400e;">💡 思路提示 <span class="arrow">▼</span></summary>
+            <p style="font-size:13px; margin-top:8px; color:#92400e;">定点为 <span class="math">A</span>，∠<span class="math">PAQ</span> = 45°（逆时针），<span class="math">AQ / AP</span> = √2。将主动点线段 <span class="math">BC</span> 绕 <span class="math">A</span> 逆时针旋转 45° 并放大 √2 倍，即可得 <span class="math">Q</span> 的轨迹线段！</p>
+          </details>
+          <details style="background:var(--bg-page); border:1px solid var(--border);">
+            <summary style="color:var(--indigo-dark);">📝 完整分步解答 <span class="arrow">▼</span></summary>
+            <div style="font-size:13px; margin-top:8px; display:flex; flex-direction:column; gap:5px;">
+              <p><strong>解：</strong>连接 <span class="math">AC</span>。当 <span class="math">P</span> 与 <span class="math">B</span> 重合时，<span class="math">Q</span> 恰好与 <span class="math">C</span> 重合（因为 <span class="math">AB = BC</span>，∠<span class="math">ABC</span> = 90°）。</p>
+              <p>由瓜豆原理，点 <span class="math">Q</span> 轨迹为线段 <span class="math">BC</span> 绕 <span class="math">A</span> 逆时针旋转 45°、放大 √2 倍所得线段 <span class="math">CE</span>。</p>
+              <p>由手拉手相似 △<span class="math">ABP</span> ∽ △<span class="math">ACQ</span>（<span class="math">AC / AB = AQ / AP = √2</span>，∠<span class="math">BAP</span> = ∠<span class="math">CAQ</span>），得 <span class="math">CQ</span> = √2<span class="math">BP</span>。</p>
+              <p><strong>注意：</strong>当 <span class="math">P</span> 与 <span class="math">B</span> 重合时 <span class="math">BP</span> = 0，故 <span class="math">CQ</span> 最小值为 <strong style="color:var(--emerald);">0</strong>；若题目改为求 <span class="math">DQ</span> 最小值，则过 <span class="math">D</span> 作 <span class="math">DQ</span><sub>0</sub> ⊥ <span class="math">CE</span>，因 ∠<span class="math">DCE</span> = 45°，<span class="math">CD</span> = 4，故 <span class="math">DQ</span><sub>min</sub> = 4 × <span class="frac"><span class="num">√2</span><span class="den">2</span></span> = <strong style="color:var(--emerald);">2√2</strong>。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 例题 2：圆型瓜豆 -->
+        <div class="card card-pad">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="background:var(--emerald-bg); color:#065f46; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">例题 2 · 圆型瓜豆（旋转 + 中点缩放）</span>
+            <span style="font-size:12px; color:var(--text-muted);">难度：★★★★☆</span>
+          </div>
+          <p style="font-size:13.5px; margin-bottom:12px;">
+            在平面直角坐标系中，⊙<span class="math">C</span> 的圆心 <span class="math">C</span>(4, 0)，半径 <span class="math">r</span> = 2，点 <span class="math">P</span> 是 ⊙<span class="math">C</span> 上一动点。将 <span class="math">OP</span> 绕原点 <span class="math">O</span> 逆时针旋转 90° 得 <span class="math">OP'</span>，点 <span class="math">Q</span> 是 <span class="math">OP'</span> 的中点。已知定点 <span class="math">M</span>(3, 6)，求 <span class="math">MQ</span> 的最大值与最小值。
+          </p>
+          <svg viewBox="0 0 360 190" class="geo-svg" style="margin-bottom:10px;">
+            <line x1="20" y1="145" x2="340" y2="145" stroke="#cbd5e1" stroke-width="1.2" />
+            <line x1="120" y1="15" x2="120" y2="175" stroke="#cbd5e1" stroke-width="1.2" />
+            <circle cx="220" cy="145" r="36" fill="#eef2ff" fill-opacity="0.5" stroke="#4f46e5" stroke-width="2" />
+            <circle cx="120" cy="95" r="18" fill="#ecfdf5" fill-opacity="0.6" stroke="#059669" stroke-width="2" />
+            <line x1="120" y1="95" x2="195" y2="30" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 3" />
+            <circle cx="120" cy="145" r="4" fill="#0f172a" /><text x="108" y="160" class="svg-math" fill="#0f172a" font-size="12">O</text>
+            <circle cx="220" cy="145" r="4" fill="#4f46e5" /><text x="220" y="162" class="svg-math" fill="#4f46e5" font-size="12" text-anchor="middle">C(4,0)</text>
+            <circle cx="120" cy="95" r="4" fill="#059669" /><text x="96" y="98" class="svg-math" fill="#059669" font-size="12">C'(0,2)</text>
+            <circle cx="195" cy="30" r="4.5" fill="#e11d48" /><text x="206" y="34" class="svg-math" fill="#e11d48" font-size="12">M(3,6)</text>
+          </svg>
+          <details style="background:var(--amber-bg); border:1px solid #fde68a;">
+            <summary style="color:#92400e;">💡 思路提示 <span class="arrow">▼</span></summary>
+            <p style="font-size:13px; margin-top:8px; color:#92400e;">定点 <span class="math">O</span>，旋转角 <span class="math">α</span> = 90°，因 <span class="math">Q</span> 是中点故缩放比 <span class="math">k</span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>。把圆心 <span class="math">C</span>(4,0) 逆时针转 90° 再缩小一半得 <span class="math">C'</span>(0,2)，新半径 <span class="math">r'</span> = 1，再用“一箭穿心”！</p>
+          </details>
+          <details style="background:var(--bg-page); border:1px solid var(--border);">
+            <summary style="color:var(--indigo-dark);">📝 完整分步解答 <span class="arrow">▼</span></summary>
+            <div style="font-size:13px; margin-top:8px; display:flex; flex-direction:column; gap:5px;">
+              <p><strong>解：</strong>将圆心 <span class="math">C</span>(4, 0) 绕 <span class="math">O</span> 逆时针旋转 90° 并缩放 <span class="frac"><span class="num">1</span><span class="den">2</span></span> 倍，得定点 <span class="math">C'</span>(0, 2)。</p>
+              <p>由手拉手相似 △<span class="math">OCP</span> ∽ △<span class="math">OC'Q</span>，得 <span class="math">C'Q</span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="math">CP</span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> × 2 = 1。</p>
+              <p>故 <span class="math">Q</span> 的轨迹是以 <span class="math">C'</span>(0, 2) 为圆心、半径 <span class="math">r'</span> = 1 的定圆。</p>
+              <p>计算圆心距：<span class="math">MC'</span> = <span class="sqrt">√<span class="sqrt-rad">(3−0)<sup>2</sup> + (6−2)<sup>2</sup></span></span> = 5。</p>
+              <p>由“一箭穿心”得：<span class="math">MQ</span><sub>min</sub> = 5 − 1 = <strong style="color:var(--emerald);">4</strong>，<span class="math">MQ</span><sub>max</sub> = 5 + 1 = <strong style="color:var(--emerald);">6</strong>。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 随堂互动测验（3道单选题） -->
+      <div class="card card-pad">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px;">
+          <div>
+            <h3 style="font-size:17px; color:var(--text-main);">随堂互动小测验（即时判分）</h3>
+            <p style="font-size:12.5px; color:var(--text-muted);">点击选项立即查看对错与详细解析</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="q-stats" style="background:var(--indigo-bg); color:var(--indigo-dark); font-size:12.5px; font-weight:700; padding:5px 12px; border-radius:999px;">已完成：0 / 3 · 正确率：0%</span>
+            <button id="q-reset" class="btn btn-soft btn-xs">重新作答</button>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-ans="B">
+          <div style="font-size:14px; font-weight:600; color:var(--text-main);">
+            1. 主动点 <span class="math">P</span> 在半径为 6 的 ⊙<span class="math">C</span> 上运动，定点 <span class="math">O</span> 在圆外。从动点 <span class="math">Q</span> 满足 ∠<span class="math">POQ</span> = 60° 且 <span class="math">OQ</span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span><span class="math">OP</span>，则从动点 <span class="math">Q</span> 的轨迹是（ &nbsp;&nbsp; ）
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-o="A">A. 半径为 6 的圆</button>
+            <button class="quiz-opt" data-o="B">B. 半径为 2 的圆</button>
+            <button class="quiz-opt" data-o="C">C. 半径为 3 的圆</button>
+            <button class="quiz-opt" data-o="D">D. 一条定直线</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+
+        <div class="quiz-item" data-ans="C">
+          <div style="font-size:14px; font-weight:600; color:var(--text-main);">
+            2. 如图，定点 <span class="math">O</span>，主动点 <span class="math">P</span> 运动，以 <span class="math">OP</span> 为直角边作等腰直角三角形 <span class="math">OPM</span>（∠<span class="math">OPM</span> = 90°），点 <span class="math">Q</span> 是斜边 <span class="math">OM</span> 的中点。则点 <span class="math">Q</span> 相对于点 <span class="math">P</span> 绕 <span class="math">O</span> 旋转的缩放比 <span class="math">k = OQ / OP</span> 等于（ &nbsp;&nbsp; ）
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-o="A">A. 1/2</button>
+            <button class="quiz-opt" data-o="B">B. √2</button>
+            <button class="quiz-opt" data-o="C">C. √2 / 2</button>
+            <button class="quiz-opt" data-o="D">D. 1</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+
+        <div class="quiz-item" data-ans="D">
+          <div style="font-size:14px; font-weight:600; color:var(--text-main);">
+            3. 在直线型瓜豆最值题中，主动点 <span class="math">P</span> 在<strong>线段 <span class="math">AB</span></strong> 上运动，从动点 <span class="math">Q</span> 轨迹为线段 <span class="math">A'B'</span>。若定点 <span class="math">M</span> 到直线 <span class="math">A'B'</span> 的垂足 <span class="math">H</span> 落在线段 <span class="math">A'B'</span> 的延长线上，则 <span class="math">MQ</span> 的最小值（ &nbsp;&nbsp; ）
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-o="A">A. 仍然等于垂线段 MH 的长度</button>
+            <button class="quiz-opt" data-o="B">B. 在线段 A'B' 的中点处取得</button>
+            <button class="quiz-opt" data-o="C">C. 不存在最小值</button>
+            <button class="quiz-opt" data-o="D">D. 在距离垂足 H 较近的端点（A' 或 B'）处取得</button>
+          </div>
+          <div class="quiz-fb"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>初中几何压轴专题 · 瓜豆原理动态可视化交互教学网页 · 纯原生 HTML/CSS/SVG/JS 驱动</footer>
+
+  <!-- ==================== 核心交互与几何引擎脚本 ==================== -->
+  <script>
+    // 精准 SVG 坐标转换（使用 getScreenCTM().inverse() 完美适配任何缩放与触屏）
+    function getSvgPoint(svg, evt) {
+      const pt = svg.createSVGPoint();
+      const src = evt.touches ? evt.touches[0] : evt;
+      pt.x = src.clientX;
+      pt.y = src.clientY;
+      const ctm = svg.getScreenCTM();
+      return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 0, y: 0 };
+    }
+
+    const dist = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
+
+    // 绕点 O 旋转 alphaDeg（数学逆时针为正，SVG Y轴向下故取 -rad）并缩放 k 倍
+    function transformPt(P, O, alphaDeg, k) {
+      const rad = (-alphaDeg * Math.PI) / 180;
+      const dx = P.x - O.x, dy = P.y - O.y;
+      return {
+        x: O.x + k * (dx * Math.cos(rad) - dy * Math.sin(rad)),
+        y: O.y + k * (dx * Math.sin(rad) + dy * Math.cos(rad))
+      };
+    }
+
+    // 点 M 到线段 AB 的最近点及垂足信息
+    function closestOnSegment(M, A, B) {
+      const dx = B.x - A.x, dy = B.y - A.y;
+      const len2 = dx * dx + dy * dy;
+      const tRaw = len2 > 1e-9 ? ((M.x - A.x) * dx + (M.y - A.y) * dy) / len2 : 0;
+      const tClamp = Math.max(0, Math.min(1, tRaw));
+      return {
+        tRaw,
+        tClamp,
+        foot: { x: A.x + tRaw * dx, y: A.y + tRaw * dy },
+        closest: { x: A.x + tClamp * dx, y: A.y + tClamp * dy },
+        outside: tRaw < 0 || tRaw > 1
+      };
+    }
+
+    // 规范直角符号路径
+    function rightAnglePath(V, P1, P2, s = 10) {
+      const d1 = dist(V.x, V.y, P1.x, P1.y), d2 = dist(V.x, V.y, P2.x, P2.y);
+      if (d1 < 5 || d2 < 5) return '';
+      const u1x = ((P1.x - V.x) / d1) * s, u1y = ((P1.y - V.y) / d1) * s;
+      const u2x = ((P2.x - V.x) / d2) * s, u2y = ((P2.y - V.y) / d2) * s;
+      return `M ${V.x + u1x} ${V.y + u1y} L ${V.x + u1x + u2x} ${V.y + u1y + u2y} L ${V.x + u2x} ${V.y + u2y}`;
+    }
+
+    // 通用拖拽绑定（同时支持鼠标与触屏）
+    function bindDrag(svg, el, onMove) {
+      let active = false;
+      const down = (e) => { e.preventDefault(); active = true; };
+      const move = (e) => { if (!active) return; e.preventDefault(); onMove(getSvgPoint(svg, e)); };
+      const up = () => { active = false; };
+      el.addEventListener('pointerdown', down);
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      el.addEventListener('touchstart', down, { passive: false });
+      window.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', up);
+    }
+
+    /* ============================================================
+       模块一：动态交互 SVG 画板 1（瓜豆轨迹生成器）
+    ============================================================ */
+    (function initBoard1() {
+      const svg = document.getElementById('svg1');
+      const O = { x: 240, y: 220 };
+      const unit = 45;
+      let shape = 'line'; // 'line' | 'circle' | 'tri'
+      let alpha = 60, k = 1.00, t = 0.35;
+      let playing = false, raf = null;
+      let tracePts = [];
+
+      // 定义 3 种主动点路径
+      const lineA = { x: 350, y: 120 }, lineB = { x: 510, y: 290 };
+      const cirC = { x: 410, y: 220 }, cirR = 72;
+      const triPts = [{ x: 375, y: 135 }, { x: 495, y: 135 }, { x: 435, y: 240 }];
+
+      function getPAt(u) {
+        if (shape === 'line') {
+          return { x: lineA.x + u * (lineB.x - lineA.x), y: lineA.y + u * (lineB.y - lineA.y) };
+        } else if (shape === 'circle') {
+          const ang = u * Math.PI * 2;
+          return { x: cirC.x + cirR * Math.cos(ang), y: cirC.y + cirR * Math.sin(ang) };
+        } else {
+          const seg = u * 3;
+          const idx = Math.min(2, Math.floor(seg));
+          const f = seg - idx;
+          const p1 = triPts[idx], p2 = triPts[(idx + 1) % 3];
+          return { x: p1.x + f * (p2.x - p1.x), y: p1.y + f * (p2.y - p1.y) };
+        }
+      }
+
+      function buildFullPath(transformFn) {
+        const N = shape === 'circle' ? 96 : (shape === 'tri' ? 3 : 2);
+        let d = '';
+        if (shape === 'line') {
+          const a = transformFn(lineA), b = transformFn(lineB);
+          return `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+        } else if (shape === 'tri') {
+          const pts = triPts.map(transformFn);
+          return `M ${pts[0].x} ${pts[0].y} L ${pts[1].x} ${pts[1].y} L ${pts[2].x} ${pts[2].y} Z`;
+        } else {
+          for (let i = 0; i <= N; i++) {
+            const pt = transformFn(getPAt(i / N));
+            d += (i === 0 ? 'M ' : 'L ') + `${pt.x.toFixed(1)} ${pt.y.toFixed(1)} `;
+          }
+          return d + 'Z';
+        }
+      }
+
+      const el = {
+        trackP: document.getElementById('s1-track-p'),
+        trackQFull: document.getElementById('s1-track-q-full'),
+        trackQTrace: document.getElementById('s1-track-q-trace'),
+        sector: document.getElementById('s1-sector'),
+        op: document.getElementById('s1-op'), oq: document.getElementById('s1-oq'), pq: document.getElementById('s1-pq'),
+        alphaTxt: document.getElementById('s1-alpha-txt'),
+        ptP: document.getElementById('s1-pt-p'), pHalo: document.getElementById('s1-p-halo'), txtP: document.getElementById('s1-txt-p'),
+        ptQ: document.getElementById('s1-pt-q'), qHalo: document.getElementById('s1-q-halo'), txtQ: document.getElementById('s1-txt-q'),
+        mOP: document.getElementById('s1-m-op'), mOQ: document.getElementById('s1-m-oq'),
+        mRatio: document.getElementById('s1-m-ratio'), mAng: document.getElementById('s1-m-ang'),
+        conc: document.getElementById('s1-conclusion'),
+        aSlider: document.getElementById('s1-a-slider'), aVal: document.getElementById('s1-a-val'),
+        kSlider: document.getElementById('s1-k-slider'), kVal: document.getElementById('s1-k-val'),
+        playBtn: document.getElementById('s1-play')
+      };
+
+      function render(recordTrace = true) {
+        const P = getPAt(t);
+        const Q = transformPt(P, O, alpha, k);
+
+        el.trackP.setAttribute('d', buildFullPath(p => p));
+        el.trackQFull.setAttribute('d', buildFullPath(p => transformPt(p, O, alpha, k)));
+
+        if (recordTrace) {
+          tracePts.push(Q);
+          if (tracePts.length > 260) tracePts.shift();
+        }
+        el.trackQTrace.setAttribute('d', tracePts.length > 1
+          ? tracePts.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`).join(' ')
+          : '');
+
+        el.ptP.setAttribute('cx', P.x); el.ptP.setAttribute('cy', P.y);
+        el.pHalo.setAttribute('cx', P.x); el.pHalo.setAttribute('cy', P.y);
+        el.txtP.setAttribute('x', P.x); el.txtP.setAttribute('y', P.y - 14);
+
+        el.ptQ.setAttribute('cx', Q.x); el.ptQ.setAttribute('cy', Q.y);
+        el.qHalo.setAttribute('cx', Q.x); el.qHalo.setAttribute('cy', Q.y);
+        el.txtQ.setAttribute('x', Q.x); el.txtQ.setAttribute('y', Q.y - 14);
+
+        el.op.setAttribute('x1', O.x); el.op.setAttribute('y1', O.y); el.op.setAttribute('x2', P.x); el.op.setAttribute('y2', P.y);
+        el.oq.setAttribute('x1', O.x); el.oq.setAttribute('y1', O.y); el.oq.setAttribute('x2', Q.x); el.oq.setAttribute('y2', Q.y);
+        el.pq.setAttribute('x1', P.x); el.pq.setAttribute('y1', P.y); el.pq.setAttribute('x2', Q.x); el.pq.setAttribute('y2', Q.y);
+
+        // 旋转角扇形
+        const angP = Math.atan2(P.y - O.y, P.x - O.x);
+        const angQ = angP - (alpha * Math.PI) / 180;
+        const sr = Math.min(46, dist(O.x, O.y, P.x, P.y) * 0.4, dist(O.x, O.y, Q.x, Q.y) * 0.4);
+        const sx1 = O.x + sr * Math.cos(angP), sy1 = O.y + sr * Math.sin(angP);
+        const sx2 = O.x + sr * Math.cos(angQ), sy2 = O.y + sr * Math.sin(angQ);
+        const largeArc = Math.abs(alpha) > 180 ? 1 : 0;
+        const sweep = alpha >= 0 ? 0 : 1;
+        el.sector.setAttribute('d', `M ${O.x} ${O.y} L ${sx1} ${sy1} A ${sr} ${sr} 0 ${largeArc} ${sweep} ${sx2} ${sy2} Z`);
+        const midAng = (angP + angQ) / 2;
+        el.alphaTxt.setAttribute('x', O.x + (sr + 14) * Math.cos(midAng));
+        el.alphaTxt.setAttribute('y', O.y + (sr + 14) * Math.sin(midAng) + 4);
+        el.alphaTxt.textContent = `${alpha}°`;
+
+        // 实时验算数据
+        const dOP = dist(O.x, O.y, P.x, P.y) / unit;
+        const dOQ = dist(O.x, O.y, Q.x, Q.y) / unit;
+        el.mOP.textContent = dOP.toFixed(2);
+        el.mOQ.textContent = dOQ.toFixed(2);
+        el.mRatio.textContent = (dOQ / dOP).toFixed(3);
+        el.mAng.textContent = `${alpha.toFixed(1)}°`;
+
+        if (shape === 'line') {
+          el.conc.innerHTML = `<strong>线动成线结论：</strong>从动点轨迹为定线段，与原线段夹角恒为 <strong>|α| = ${Math.abs(alpha)}°</strong>，长度缩放为原来的 <strong>${k.toFixed(2)}</strong> 倍。`;
+        } else if (shape === 'circle') {
+          el.conc.innerHTML = `<strong>圆动成圆结论：</strong>圆心绕 <span class="math">O</span> 旋转 <strong>${alpha}°</strong> 并缩放 <strong>${k.toFixed(2)}</strong> 倍，新圆半径 <span class="math">r' = k·r</span> = <strong>${(k * cirR / unit).toFixed(2)}</strong>。`;
+        } else {
+          el.conc.innerHTML = `<strong>多边形相似结论：</strong>从动点轨迹为与原图形完全相似的等边三角形，相似比恒为 <strong>k = ${k.toFixed(2)}</strong>。`;
+        }
+      }
+
+      bindDrag(svg, el.ptP, (pt) => {
+        if (shape === 'line') {
+          t = closestOnSegment(pt, lineA, lineB).tClamp;
+        } else if (shape === 'circle') {
+          let a = Math.atan2(pt.y - cirC.y, pt.x - cirC.x);
+          if (a < 0) a += Math.PI * 2;
+          t = a / (Math.PI * 2);
+        } else {
+          let bestD = Infinity, bestT = t;
+          for (let i = 0; i < 3; i++) {
+            const res = closestOnSegment(pt, triPts[i], triPts[(i + 1) % 3]);
+            const d = dist(pt.x, pt.y, res.closest.x, res.closest.y);
+            if (d < bestD) { bestD = d; bestT = (i + res.tClamp) / 3; }
+          }
+          t = bestT;
+        }
+        render(true);
+      });
+
+      document.querySelectorAll('.s1-shape').forEach(b => b.addEventListener('click', () => {
+        shape = b.dataset.s;
+        tracePts = [];
+        document.querySelectorAll('.s1-shape').forEach(x => x.classList.toggle('active', x.dataset.s === shape));
+        render(false);
+      }));
+
+      el.aSlider.addEventListener('input', (e) => { alpha = parseFloat(e.target.value); el.aVal.textContent = alpha + '°'; tracePts = []; render(false); });
+      document.querySelectorAll('.s1-apre').forEach(b => b.addEventListener('click', () => {
+        alpha = parseFloat(b.dataset.a); el.aSlider.value = alpha; el.aVal.textContent = alpha + '°'; tracePts = []; render(false);
+      }));
+
+      el.kSlider.addEventListener('input', (e) => { k = parseFloat(e.target.value); el.kVal.textContent = k.toFixed(2); tracePts = []; render(false); });
+      document.querySelectorAll('.s1-kpre').forEach(b => b.addEventListener('click', () => {
+        k = parseFloat(b.dataset.k); el.kSlider.value = k; el.kVal.textContent = k.toFixed(2); tracePts = []; render(false);
+      }));
+
+      document.getElementById('s1-chk-links').addEventListener('change', (e) => {
+        document.getElementById('s1-g-links').classList.toggle('hidden', !e.target.checked);
+      });
+      document.getElementById('s1-chk-tracks').addEventListener('change', (e) => {
+        document.getElementById('s1-g-tracks').classList.toggle('hidden', !e.target.checked);
+      });
+      document.getElementById('s1-clear-trace').addEventListener('click', () => { tracePts = []; render(false); });
+
+      let dir = 1;
+      function tick() {
+        if (!playing) return;
+        if (shape === 'line') {
+          t += dir * 0.008;
+          if (t >= 1) { t = 1; dir = -1; }
+          if (t <= 0) { t = 0; dir = 1; }
+        } else {
+          t = (t + 0.005) % 1;
+        }
+        render(true);
+        raf = requestAnimationFrame(tick);
+      }
+      el.playBtn.addEventListener('click', () => {
+        playing = !playing;
+        el.playBtn.textContent = playing ? '⏸ 暂停演示' : '▶ 自动演示';
+        if (playing) tick(); else cancelAnimationFrame(raf);
+      });
+
+      render(false);
+    })();
+
+    /* ============================================================
+       模块二：动态交互 SVG 画板 2（手拉手相似证明演示台）
+    ============================================================ */
+    (function initBoard2() {
+      const svg = document.getElementById('svg2');
+      const O = { x: 195, y: 240 };
+      const alpha = 60, k = 0.75;
+      let mode = 'line'; // 'line' | 'circle'
+      let step = 1, pVal = 65;
+
+      // 线动成线参数：垂足 H(395, 240)，直线 x = 395
+      const H = { x: 395, y: 240 };
+      // 圆动成圆参数：圆心 C(395, 240)，半径 r = 76
+      const C = { x: 395, y: 240 }, r = 76;
+
+      const el = {
+        trackP: document.getElementById('s2-track-p'), trackQ: document.getElementById('s2-track-q'),
+        gSim: document.getElementById('s2-g-sim'), tri1: document.getElementById('s2-tri-1'), tri2: document.getElementById('s2-tri-2'),
+        arc1: document.getElementById('s2-arc-1'), arc2: document.getElementById('s2-arc-2'),
+        oc: document.getElementById('s2-oc'), oc2: document.getElementById('s2-oc2'),
+        cp: document.getElementById('s2-cp'), c2q: document.getElementById('s2-c2q'),
+        ra1: document.getElementById('s2-ra-1'), ra2: document.getElementById('s2-ra-2'),
+        op: document.getElementById('s2-op'), oq: document.getElementById('s2-oq'),
+        ptC: document.getElementById('s2-pt-c'), txtC: document.getElementById('s2-txt-c'),
+        gC2: document.getElementById('s2-g-c2'), ptC2: document.getElementById('s2-pt-c2'), txtC2: document.getElementById('s2-txt-c2'),
+        ptP: document.getElementById('s2-pt-p'), pHalo: document.getElementById('s2-p-halo'), txtP: document.getElementById('s2-txt-p'),
+        ptQ: document.getElementById('s2-pt-q'), txtQ: document.getElementById('s2-txt-q'),
+        banner: document.getElementById('s2-banner'), detail: document.getElementById('s2-step-detail'),
+        slider: document.getElementById('s2-p-slider'),
+        r1: document.getElementById('s2-r1'), r2: document.getElementById('s2-r2'), r3: document.getElementById('s2-r3'),
+        r2Lbl: document.getElementById('s2-r2-lbl'), r3Lbl: document.getElementById('s2-r3-lbl'),
+        angLbl1: document.getElementById('s2-ang-lbl1'), angLbl2: document.getElementById('s2-ang-lbl2'),
+        a1: document.getElementById('s2-a1'), a2: document.getElementById('s2-a2')
+      };
+
+      function getP() {
+        if (mode === 'line') {
+          return { x: H.x, y: 110 + (pVal / 100) * 230 };
+        } else {
+          const ang = (pVal / 100) * Math.PI * 2;
+          return { x: C.x + r * Math.cos(ang), y: C.y + r * Math.sin(ang) };
+        }
+      }
+
+      function render() {
+        const feat = mode === 'line' ? H : C;
+        const feat2 = transformPt(feat, O, alpha, k);
+        const P = getP();
+        const Q = transformPt(P, O, alpha, k);
+
+        // 绘制主从轨迹
+        if (mode === 'line') {
+          const l1 = { x: H.x, y: 90 }, l2 = { x: H.x, y: 350 };
+          const q1 = transformPt(l1, O, alpha, k), q2 = transformPt(l2, O, alpha, k);
+          el.trackP.setAttribute('d', `M ${l1.x} ${l1.y} L ${l2.x} ${l2.y}`);
+          el.trackQ.setAttribute('d', `M ${q1.x} ${q1.y} L ${q2.x} ${q2.y}`);
+        } else {
+          el.trackP.setAttribute('d', `M ${C.x + r} ${C.y} A ${r} ${r} 0 1 0 ${C.x + r - 0.1} ${C.y} Z`);
+          const r2 = k * r;
+          el.trackQ.setAttribute('d', `M ${feat2.x + r2} ${feat2.y} A ${r2} ${r2} 0 1 0 ${feat2.x + r2 - 0.1} ${feat2.y} Z`);
+        }
+
+        // 点位
+        el.ptC.setAttribute('cx', feat.x); el.ptC.setAttribute('cy', feat.y);
+        el.txtC.setAttribute('x', feat.x + 10); el.txtC.setAttribute('y', feat.y + 18);
+        el.txtC.textContent = mode === 'line' ? 'H' : 'C';
+
+        el.ptC2.setAttribute('cx', feat2.x); el.ptC2.setAttribute('cy', feat2.y);
+        el.txtC2.setAttribute('x', feat2.x - 16); el.txtC2.setAttribute('y', feat2.y - 10);
+        el.txtC2.textContent = mode === 'line' ? "H'" : "C'";
+
+        el.ptP.setAttribute('cx', P.x); el.ptP.setAttribute('cy', P.y);
+        el.pHalo.setAttribute('cx', P.x); el.pHalo.setAttribute('cy', P.y);
+        el.txtP.setAttribute('x', P.x + 14); el.txtP.setAttribute('y', P.y - 8);
+
+        el.ptQ.setAttribute('cx', Q.x); el.ptQ.setAttribute('cy', Q.y);
+        el.txtQ.setAttribute('x', Q.x - 12); el.txtQ.setAttribute('y', Q.y - 12);
+
+        // 连线
+        el.oc.setAttribute('x1', O.x); el.oc.setAttribute('y1', O.y); el.oc.setAttribute('x2', feat.x); el.oc.setAttribute('y2', feat.y);
+        el.oc2.setAttribute('x1', O.x); el.oc2.setAttribute('y1', O.y); el.oc2.setAttribute('x2', feat2.x); el.oc2.setAttribute('y2', feat2.y);
+        el.cp.setAttribute('x1', feat.x); el.cp.setAttribute('y1', feat.y); el.cp.setAttribute('x2', P.x); el.cp.setAttribute('y2', P.y);
+        el.c2q.setAttribute('x1', feat2.x); el.c2q.setAttribute('y1', feat2.y); el.c2q.setAttribute('x2', Q.x); el.c2q.setAttribute('y2', Q.y);
+        el.op.setAttribute('x1', O.x); el.op.setAttribute('y1', O.y); el.op.setAttribute('x2', P.x); el.op.setAttribute('y2', P.y);
+        el.oq.setAttribute('x1', O.x); el.oq.setAttribute('y1', O.y); el.oq.setAttribute('x2', Q.x); el.oq.setAttribute('y2', Q.y);
+
+        // 手拉手三角形
+        el.tri1.setAttribute('points', `${O.x},${O.y} ${P.x},${P.y} ${feat.x},${feat.y}`);
+        el.tri2.setAttribute('points', `${O.x},${O.y} ${Q.x},${Q.y} ${feat2.x},${feat2.y}`);
+
+        // 对应角弧线
+        const aC = Math.atan2(feat.y - O.y, feat.x - O.x);
+        const aP = Math.atan2(P.y - O.y, P.x - O.x);
+        const aC2 = Math.atan2(feat2.y - O.y, feat2.x - O.x);
+        const aQ = Math.atan2(Q.y - O.y, Q.x - O.x);
+        const mkArc = (rad1, rad2, radR) => {
+          let diff = rad2 - rad1;
+          while (diff > Math.PI) diff -= 2 * Math.PI;
+          while (diff < -Math.PI) diff += 2 * Math.PI;
+          const sw = diff >= 0 ? 1 : 0;
+          return `M ${O.x + radR * Math.cos(rad1)} ${O.y + radR * Math.sin(rad1)} A ${radR} ${radR} 0 0 ${sw} ${O.x + radR * Math.cos(rad2)} ${O.y + radR * Math.sin(rad2)}`;
+        };
+        el.arc1.setAttribute('d', mkArc(aC, aP, 34));
+        el.arc2.setAttribute('d', mkArc(aC2, aQ, 26));
+
+        // 直角符号
+        el.ra1.classList.toggle('hidden', mode !== 'line');
+        el.ra2.classList.toggle('hidden', !(mode === 'line' && step >= 4));
+        if (mode === 'line') {
+          el.ra1.setAttribute('d', rightAnglePath(H, O, P, 11));
+          el.ra2.setAttribute('d', rightAnglePath(feat2, O, Q, 10));
+        }
+
+        // 步骤显隐控制
+        el.gC2.classList.toggle('hidden', step < 2);
+        el.oc2.classList.toggle('hidden', step < 2);
+        el.c2q.classList.toggle('hidden', step < 3);
+        el.gSim.classList.toggle('hidden', step < 3);
+        el.trackQ.classList.toggle('hidden', step < 4);
+
+        const fn = mode === 'line' ? 'H' : 'C';
+        const fn2 = mode === 'line' ? "H'" : "C'";
+        const banners = {
+          1: `步骤 1：标出定点 O、定角 60°、定比 0.75，以及主动点轨迹的特征点 ${fn}`,
+          2: `步骤 2：将特征点 ${fn} 绕 O 同样逆时针旋转 60°、缩放 0.75 倍，得固定点 ${fn2}`,
+          3: `步骤 3：证手拉手相似 △OP${fn} ∽ △OQ${fn2}（两边成比例且夹角相等，SAS）`,
+          4: mode === 'line'
+            ? `步骤 4：由相似得 ∠OH'Q = ∠OHP = 90°，故 Q 在过 H' 且垂直 OH' 的定直线上！`
+            : `步骤 4：由相似得 C'Q = 0.75·CP = 0.75r（定长），故 Q 在以 C' 为圆心的定圆上！`
+        };
+        el.banner.textContent = banners[step];
+
+        const details = {
+          1: `观察主动点 <span class="math">P</span> 的轨迹：${mode === 'line' ? '过 <span class="math">O</span> 作直线垂线得垂足 <span class="math">H</span>（定特征点）' : '确定圆心 <span class="math">C</span> 与半径 <span class="math">r</span>（定特征点）'}。`,
+          2: `对特征点 <span class="math">${fn}</span> 做与 <span class="math">P → Q</span> 完全相同的“旋转 60° + 缩放 0.75”变换，得到<strong>固定对应点 <span class="math">${fn2}</span></strong>。`,
+          3: `∵ <span class="frac"><span class="num math">OQ</span><span class="den math">OP</span></span> = <span class="frac"><span class="num math">O${fn2}</span><span class="den math">O${fn}</span></span> = 0.75，且 ∠<span class="math">PO${fn}</span> = ∠<span class="math">QO${fn2}</span>（均等于 60° 减公共角），∴ <strong>△<span class="math">OP${fn}</span> ∽ △<span class="math">OQ${fn2}</span>（SAS）</strong>。`,
+          4: mode === 'line'
+            ? `由相似三角形对应角相等，恒有 <strong>∠<span class="math">OH'Q</span> = ∠<span class="math">OHP</span> = 90°</strong>，故从动点 <span class="math">Q</span> 必在过定点 <span class="math">H'</span> 且垂直于 <span class="math">OH'</span> 的定直线上！`
+            : `由相似三角形对应边成比例，恒有 <strong><span class="math">C'Q</span> = 0.75·<span class="math">CP</span> = 0.75<span class="math">r</span></strong>（定长），故从动点 <span class="math">Q</span> 必在以 <span class="math">C'</span> 为圆心的定圆上！`
+        };
+        el.detail.innerHTML = details[step];
+
+        // 实时比值验算
+        const dOP = dist(O.x, O.y, P.x, P.y), dOQ = dist(O.x, O.y, Q.x, Q.y);
+        const dOC = dist(O.x, O.y, feat.x, feat.y), dOC2 = dist(O.x, O.y, feat2.x, feat2.y);
+        const dCP = dist(feat.x, feat.y, P.x, P.y), dC2Q = dist(feat2.x, feat2.y, Q.x, Q.y);
+        el.r1.textContent = (dOQ / dOP).toFixed(3);
+        el.r2.textContent = (dOC2 / dOC).toFixed(3);
+        el.r3.textContent = dCP > 1 ? (dC2Q / dCP).toFixed(3) : '0.750';
+        el.r2Lbl.innerHTML = `<span class="math">O${fn2} / O${fn}</span>`;
+        el.r3Lbl.innerHTML = `<span class="math">${fn2}Q / ${fn}P</span>`;
+        el.angLbl1.textContent = `PO${fn}`;
+        el.angLbl2.textContent = `QO${fn2}`;
+
+        let angDeg = Math.abs((aP - aC) * 180 / Math.PI);
+        if (angDeg > 180) angDeg = 360 - angDeg;
+        el.a1.textContent = angDeg.toFixed(1) + '°';
+        el.a2.textContent = angDeg.toFixed(1) + '°';
+      }
+
+      function setStep(s) {
+        step = Math.max(1, Math.min(4, s));
+        document.querySelectorAll('.s2-step').forEach(b => b.classList.toggle('active', parseInt(b.dataset.s, 10) === step));
+        render();
+      }
+
+      document.querySelectorAll('.s2-mode').forEach(b => b.addEventListener('click', () => {
+        mode = b.dataset.m;
+        document.querySelectorAll('.s2-mode').forEach(x => x.classList.toggle('active', x.dataset.m === mode));
+        render();
+      }));
+      document.querySelectorAll('.s2-step').forEach(b => b.addEventListener('click', () => setStep(parseInt(b.dataset.s, 10))));
+      document.getElementById('s2-prev').addEventListener('click', () => setStep(step - 1));
+      document.getElementById('s2-next').addEventListener('click', () => setStep(step + 1));
+      el.slider.addEventListener('input', (e) => { pVal = parseFloat(e.target.value); render(); });
+
+      bindDrag(svg, el.ptP, (pt) => {
+        if (mode === 'line') {
+          pVal = Math.max(0, Math.min(100, ((pt.y - 110) / 230) * 100));
+        } else {
+          let a = Math.atan2(pt.y - C.y, pt.x - C.x);
+          if (a < 0) a += Math.PI * 2;
+          pVal = (a / (Math.PI * 2)) * 100;
+        }
+        el.slider.value = pVal;
+        render();
+      });
+
+      render();
+    })();
+
+    /* ============================================================
+       模块三：动态交互 SVG 画板 3（中考最值实战实验室）
+    ============================================================ */
+    (function initBoard3() {
+      const svg = document.getElementById('svg3');
+      const unit = 40;
+      let sc = 'A'; // 'A' | 'B' | 'C'
+      let t = 0.4;
+      let trapMode = false; // 场景A：false=垂足在线段内, true=垂足在线段外
+      let revMode = false;  // 场景C：false=正向瓜豆, true=逆向捆绑旋转
+      let autoAnim = null;
+
+      const el = {
+        subCtrl: document.getElementById('s3-sub-ctrl'),
+        desc: document.getElementById('s3-desc'),
+        bg: document.getElementById('s3-layer-bg'),
+        main: document.getElementById('s3-layer-main'),
+        pts: document.getElementById('s3-layer-pts'),
+        ptP: document.getElementById('s3-pt-p'), pHalo: document.getElementById('s3-p-halo'), txtP: document.getElementById('s3-txt-p'),
+        badge: document.getElementById('s3-badge'), badgeBg: document.getElementById('s3-badge-bg'), badgeTxt: document.getElementById('s3-badge-txt'),
+        lblCur: document.getElementById('s3-lbl-cur'), valCur: document.getElementById('s3-val-cur'),
+        optBox: document.getElementById('s3-opt-box'), tip: document.getElementById('s3-tip')
+      };
+
+      // 场景几何配置
+      const cfgA = { O: { x: 140, y: 290 }, A: { x: 250, y: 290 }, B: { x: 420, y: 290 }, alpha: 45, k: Math.SQRT2 };
+      const cfgB = { O: { x: 165, y: 250 }, C: { x: 325, y: 250 }, r: 58, M: { x: 465, y: 95 }, alpha: 60, k: 1 };
+
+      function stopAnim() { if (autoAnim) { cancelAnimationFrame(autoAnim); autoAnim = null; } }
+
+      function render() {
+        el.badge.classList.add('hidden');
+        if (sc === 'A') {
+          const { O, A, B, alpha, k } = cfgA;
+          const M = trapMode ? { x: 460, y: 230 } : { x: 330, y: 120 };
+          const A2 = transformPt(A, O, alpha, k), B2 = transformPt(B, O, alpha, k);
+          const P = { x: A.x + t * (B.x - A.x), y: A.y + t * (B.y - A.y) };
+          const Q = transformPt(P, O, alpha, k);
+          const res = closestOnSegment(M, A2, B2);
+
+          el.bg.innerHTML = `
+            <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" />
+            <line x1="${A2.x}" y1="${A2.y}" x2="${B2.x}" y2="${B2.y}" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+            <line x1="${M.x}" y1="${M.y}" x2="${res.foot.x}" y2="${res.foot.y}" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="5 3" />
+            <line x1="${M.x}" y1="${M.y}" x2="${res.closest.x}" y2="${res.closest.y}" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 3" />
+          `;
+          el.main.innerHTML = `
+            <polygon points="${O.x},${O.y} ${P.x},${P.y} ${Q.x},${Q.y}" fill="#4f46e5" fill-opacity="0.12" stroke="#4f46e5" stroke-width="1.6" />
+            <line x1="${M.x}" y1="${M.y}" x2="${Q.x}" y2="${Q.y}" stroke="#d97706" stroke-width="3" />
+          `;
+          el.pts.innerHTML = `
+            <circle cx="${O.x}" cy="${O.y}" r="5.5" fill="#0f172a" /><text x="${O.x-15}" y="${O.y+16}" class="svg-math" fill="#0f172a" font-size="15">O</text>
+            <circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#4f46e5" /><text x="${A.x}" y="${A.y+18}" class="svg-math" fill="#4f46e5" font-size="13" text-anchor="middle">A</text>
+            <circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#4f46e5" /><text x="${B.x}" y="${B.y+18}" class="svg-math" fill="#4f46e5" font-size="13" text-anchor="middle">B</text>
+            <circle cx="${A2.x}" cy="${A2.y}" r="4.5" fill="#059669" /><text x="${A2.x-14}" y="${A2.y+4}" class="svg-math" fill="#059669" font-size="13">A'</text>
+            <circle cx="${B2.x}" cy="${B2.y}" r="4.5" fill="#059669" /><text x="${B2.x+12}" y="${B2.y}" class="svg-math" fill="#059669" font-size="13">B'</text>
+            <circle cx="${M.x}" cy="${M.y}" r="6" fill="#e11d48" stroke="#fff" stroke-width="1.5" /><text x="${M.x+12}" y="${M.y-6}" class="svg-math" fill="#e11d48" font-size="15">M</text>
+            <circle cx="${Q.x}" cy="${Q.y}" r="7" fill="#059669" stroke="#fff" stroke-width="2" /><text x="${Q.x-14}" y="${Q.y-10}" class="svg-math" fill="#059669" font-size="16">Q</text>
+          `;
+          el.ptP.setAttribute('cx', P.x); el.ptP.setAttribute('cy', P.y);
+          el.pHalo.setAttribute('cx', P.x); el.pHalo.setAttribute('cy', P.y);
+          el.txtP.setAttribute('x', P.x); el.txtP.setAttribute('y', P.y + 22);
+
+          const cur = dist(M.x, M.y, Q.x, Q.y) / unit;
+          const opt = dist(M.x, M.y, res.closest.x, res.closest.y) / unit;
+          el.lblCur.textContent = '当前目标距离 MQ';
+          el.valCur.textContent = cur.toFixed(3);
+          el.optBox.innerHTML = `
+            <div style="display:flex; justify-content:space-between;"><span>理论最小值</span><strong style="color:var(--emerald);">${opt.toFixed(3)}</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>最值位置</span><strong style="color:${res.outside ? 'var(--rose)' : 'var(--emerald)'};">${res.outside ? '线段端点（陷阱！）' : '垂足处（线段内）'}</strong></div>
+          `;
+          if (res.outside) {
+            el.badge.classList.remove('hidden');
+            el.badgeBg.setAttribute('fill', '#e11d48');
+            el.badgeTxt.textContent = '⚠️ 垂足落在线段 A\'B\' 外，最值必须在端点取得！';
+          }
+        } else if (sc === 'B') {
+          const { O, C, r, M, alpha, k } = cfgB;
+          const C2 = transformPt(C, O, alpha, k);
+          const ang = t * Math.PI * 2;
+          const P = { x: C.x + r * Math.cos(ang), y: C.y + r * Math.sin(ang) };
+          const Q = transformPt(P, O, alpha, k);
+          const dMC2 = dist(M.x, M.y, C2.x, C2.y);
+          const ux = (M.x - C2.x) / dMC2, uy = (M.y - C2.y) / dMC2;
+          const Qmin = { x: C2.x + r * ux, y: C2.y + r * uy };
+          const Qmax = { x: C2.x - r * ux, y: C2.y - r * uy };
+
+          el.bg.innerHTML = `
+            <circle cx="${C.x}" cy="${C.y}" r="${r}" fill="#eef2ff" fill-opacity="0.45" stroke="#4f46e5" stroke-width="2.2" />
+            <circle cx="${C2.x}" cy="${C2.y}" r="${r}" fill="#ecfdf5" fill-opacity="0.45" stroke="#059669" stroke-width="2.2" stroke-dasharray="6 4" />
+            <line x1="${M.x}" y1="${M.y}" x2="${Qmax.x}" y2="${Qmax.y}" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="5 3" />
+          `;
+          el.main.innerHTML = `
+            <polygon points="${O.x},${O.y} ${P.x},${P.y} ${Q.x},${Q.y}" fill="#4f46e5" fill-opacity="0.12" stroke="#4f46e5" stroke-width="1.6" />
+            <line x1="${M.x}" y1="${M.y}" x2="${Q.x}" y2="${Q.y}" stroke="#d97706" stroke-width="3" />
+          `;
+          el.pts.innerHTML = `
+            <circle cx="${O.x}" cy="${O.y}" r="5.5" fill="#0f172a" /><text x="${O.x-16}" y="${O.y+16}" class="svg-math" fill="#0f172a" font-size="15">O</text>
+            <circle cx="${C.x}" cy="${C.y}" r="4" fill="#4f46e5" /><text x="${C.x}" y="${C.y+16}" class="svg-math" fill="#4f46e5" font-size="13" text-anchor="middle">C</text>
+            <circle cx="${C2.x}" cy="${C2.y}" r="4" fill="#059669" /><text x="${C2.x-16}" y="${C2.y+4}" class="svg-math" fill="#059669" font-size="13">C'</text>
+            <circle cx="${M.x}" cy="${M.y}" r="6" fill="#e11d48" stroke="#fff" stroke-width="1.5" /><text x="${M.x+12}" y="${M.y-4}" class="svg-math" fill="#e11d48" font-size="15">M</text>
+            <circle cx="${Qmin.x}" cy="${Qmin.y}" r="4.5" fill="#059669" /><text x="${Qmin.x+16}" y="${Qmin.y+14}" class="svg-cn" fill="#059669" font-size="11" font-weight="700">Q_min</text>
+            <circle cx="${Qmax.x}" cy="${Qmax.y}" r="4.5" fill="#e11d48" /><text x="${Qmax.x-18}" y="${Qmax.y+16}" class="svg-cn" fill="#e11d48" font-size="11" font-weight="700">Q_max</text>
+            <circle cx="${Q.x}" cy="${Q.y}" r="7" fill="#059669" stroke="#fff" stroke-width="2" /><text x="${Q.x-14}" y="${Q.y-10}" class="svg-math" fill="#059669" font-size="16">Q</text>
+          `;
+          el.ptP.setAttribute('cx', P.x); el.ptP.setAttribute('cy', P.y);
+          el.pHalo.setAttribute('cx', P.x); el.pHalo.setAttribute('cy', P.y);
+          el.txtP.setAttribute('x', P.x + 14); el.txtP.setAttribute('y', P.y - 8);
+
+          const cur = dist(M.x, M.y, Q.x, Q.y) / unit;
+          const minV = Math.abs(dMC2 - r) / unit, maxV = (dMC2 + r) / unit;
+          el.lblCur.textContent = '当前目标距离 MQ';
+          el.valCur.textContent = cur.toFixed(3);
+          el.optBox.innerHTML = `
+            <div style="display:flex; justify-content:space-between;"><span>理论最小值 |MC' − r'|</span><strong style="color:var(--emerald);">${minV.toFixed(3)}</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>理论最大值 MC' + r'</span><strong style="color:var(--rose);">${maxV.toFixed(3)}</strong></div>
+          `;
+        } else {
+          // 场景 C：逆向瓜豆（捆绑旋转法）
+          const { O, C, r, M, alpha, k } = cfgB;
+          const C2 = transformPt(C, O, alpha, k);
+          const M2 = transformPt(M, O, -alpha, 1 / k); // 反向旋转 M 得 M'
+          const ang = t * Math.PI * 2;
+          const P = { x: C.x + r * Math.cos(ang), y: C.y + r * Math.sin(ang) };
+          const Q = transformPt(P, O, alpha, k);
+
+          el.bg.innerHTML = `
+            <circle cx="${C.x}" cy="${C.y}" r="${r}" fill="#eef2ff" fill-opacity="0.45" stroke="#4f46e5" stroke-width="2.5" />
+            ${!revMode
+              ? `<circle cx="${C2.x}" cy="${C2.y}" r="${r}" fill="#ecfdf5" fill-opacity="0.45" stroke="#059669" stroke-width="2.2" stroke-dasharray="6 4" />
+                 <line x1="${M.x}" y1="${M.y}" x2="${C2.x}" y2="${C2.y}" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3" />`
+              : `<line x1="${M2.x}" y1="${M2.y}" x2="${C.x}" y2="${C.y}" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 3" />
+                 <line x1="${O.x}" y1="${O.y}" x2="${M.x}" y2="${M.y}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" />
+                 <line x1="${O.x}" y1="${O.y}" x2="${M2.x}" y2="${M2.y}" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="4 3" />`
+            }
+          `;
+          el.main.innerHTML = `
+            <polygon points="${O.x},${O.y} ${P.x},${P.y} ${Q.x},${Q.y}" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-width="1.4" />
+            <line x1="${M.x}" y1="${M.y}" x2="${Q.x}" y2="${Q.y}" stroke="#d97706" stroke-width="${revMode ? 2 : 3}" stroke-dasharray="${revMode ? '4 3' : ''}" />
+            ${revMode ? `<line x1="${M2.x}" y1="${M2.y}" x2="${P.x}" y2="${P.y}" stroke="#e11d48" stroke-width="3.2" />` : ''}
+          `;
+          el.pts.innerHTML = `
+            <circle cx="${O.x}" cy="${O.y}" r="5.5" fill="#0f172a" /><text x="${O.x-16}" y="${O.y+16}" class="svg-math" fill="#0f172a" font-size="15">O</text>
+            <circle cx="${C.x}" cy="${C.y}" r="4" fill="#4f46e5" /><text x="${C.x}" y="${C.y+16}" class="svg-math" fill="#4f46e5" font-size="13" text-anchor="middle">C</text>
+            <circle cx="${M.x}" cy="${M.y}" r="5.5" fill="#d97706" /><text x="${M.x+10}" y="${M.y-4}" class="svg-math" fill="#d97706" font-size="14">M</text>
+            <circle cx="${Q.x}" cy="${Q.y}" r="6.5" fill="#059669" stroke="#fff" stroke-width="1.8" /><text x="${Q.x-14}" y="${Q.y-10}" class="svg-math" fill="#059669" font-size="15">Q</text>
+            ${revMode ? `<circle cx="${M2.x}" cy="${M2.y}" r="6" fill="#e11d48" stroke="#fff" stroke-width="1.8" /><text x="${M2.x+10}" y="${M2.y+14}" class="svg-math" fill="#e11d48" font-size="15">M'</text>` : `<circle cx="${C2.x}" cy="${C2.y}" r="4" fill="#059669" /><text x="${C2.x-16}" y="${C2.y+4}" class="svg-math" fill="#059669" font-size="13">C'</text>`}
+          `;
+          el.ptP.setAttribute('cx', P.x); el.ptP.setAttribute('cy', P.y);
+          el.pHalo.setAttribute('cx', P.x); el.pHalo.setAttribute('cy', P.y);
+          el.txtP.setAttribute('x', P.x + 14); el.txtP.setAttribute('y', P.y - 8);
+
+          const dMQ = dist(M.x, M.y, Q.x, Q.y) / unit;
+          const dM2P = dist(M2.x, M2.y, P.x, P.y) / unit;
+          el.lblCur.textContent = revMode ? "逆向转化线段 M'P (= MQ)" : '正向目标线段 MQ';
+          el.valCur.textContent = (revMode ? dM2P : dMQ).toFixed(3);
+          el.optBox.innerHTML = `
+            <div style="display:flex; justify-content:space-between;"><span>正向 MQ</span><strong>${dMQ.toFixed(3)}</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>逆向 M'P</span><strong style="color:var(--rose);">${dM2P.toFixed(3)}</strong></div>
+          `;
+        }
+      }
+
+      function setScene(s) {
+        stopAnim();
+        sc = s;
+        document.querySelectorAll('.s3-sc').forEach(b => b.classList.toggle('active', b.dataset.sc === s));
+        if (s === 'A') {
+          el.desc.innerHTML = '<strong>场景 A（直线瓜豆 + 垂线段最短）：</strong>主动点 <span class="math">P</span> 在线段 <span class="math">AB</span> 上，构造等腰直角 △<span class="math">OPQ</span>（α=45°, k=√2），求 <span class="math">MQ</span> 最小值。';
+          el.subCtrl.innerHTML = `
+            <button id="s3-a-in" class="btn btn-soft btn-xs ${!trapMode ? 'active' : ''}">垂足在线段内</button>
+            <button id="s3-a-out" class="btn btn-soft btn-xs ${trapMode ? 'active' : ''}">垂足在线段外（陷阱）</button>
+          `;
+          el.tip.innerHTML = '<strong>考场提醒：</strong>先确定从动点线段 <span class="math">A\'B\'</span>，再判断垂足是否落在线段内！';
+          document.getElementById('s3-a-in').onclick = () => { trapMode = false; setScene('A'); };
+          document.getElementById('s3-a-out').onclick = () => { trapMode = true; setScene('A'); };
+        } else if (s === 'B') {
+          el.desc.innerHTML = '<strong>场景 B（圆型瓜豆 + 一箭穿心）：</strong>主动点 <span class="math">P</span> 在定圆 <span class="math">C</span> 上，△<span class="math">OPQ</span> 为等边三角形（α=60°, k=1），求 <span class="math">MQ</span> 的最大值与最小值。';
+          el.subCtrl.innerHTML = `
+            <button id="s3-b-min" class="btn btn-emerald btn-xs">定位最小值</button>
+            <button id="s3-b-max" class="btn btn-rose btn-xs">定位最大值</button>
+            <button id="s3-b-auto" class="btn btn-indigo btn-xs">▶ 自动寻优</button>
+          `;
+          el.tip.innerHTML = '<strong>一箭穿心：</strong>连结 <span class="math">M</span> 与新圆心 <span class="math">C\'</span>，交点即为近点 <span class="math">Q_min</span> 与远点 <span class="math">Q_max</span>。';
+          const { O, C, M, alpha, k } = cfgB;
+          const C2 = transformPt(C, O, alpha, k);
+          const angMC2 = Math.atan2(M.y - C2.y, M.x - C2.x);
+          const targetT = (ang) => {
+            let a = (ang + (alpha * Math.PI) / 180) % (Math.PI * 2);
+            if (a < 0) a += Math.PI * 2;
+            return a / (Math.PI * 2);
+          };
+          document.getElementById('s3-b-min').onclick = () => { stopAnim(); t = targetT(angMC2); render(); };
+          document.getElementById('s3-b-max').onclick = () => { stopAnim(); t = targetT(angMC2 + Math.PI); render(); };
+          document.getElementById('s3-b-auto').onclick = () => {
+            if (autoAnim) { stopAnim(); return; }
+            const loop = () => { t = (t + 0.006) % 1; render(); autoAnim = requestAnimationFrame(loop); };
+            loop();
+          };
+        } else {
+          el.desc.innerHTML = '<strong>场景 C（逆向瓜豆 / 捆绑旋转法）：</strong>不必求 <span class="math">Q</span> 的轨迹，直接把目标线段 <span class="math">MQ</span> 绕 <span class="math">O</span> 顺时针旋转 60° 转化为 <span class="math">M\'P</span>，直接在原圆 <span class="math">C</span> 上求最值！';
+          el.subCtrl.innerHTML = `
+            <button id="s3-c-fwd" class="btn btn-soft btn-xs ${!revMode ? 'active' : ''}">正向瓜豆：求 Q 轨迹</button>
+            <button id="s3-c-rev" class="btn btn-soft btn-xs ${revMode ? 'active' : ''}">逆向瓜豆：捆绑旋转 M→M'</button>
+          `;
+          el.tip.innerHTML = '<strong>双视角对比：</strong>△<span class="math">OMQ</span> ≌ △<span class="math">OM\'P</span>，恒有 <strong><span class="math">MQ = M\'P</span></strong>，逆向法免画新圆更快！';
+          document.getElementById('s3-c-fwd').onclick = () => { revMode = false; setScene('C'); };
+          document.getElementById('s3-c-rev').onclick = () => { revMode = true; setScene('C'); };
+        }
+        render();
+      }
+
+      document.querySelectorAll('.s3-sc').forEach(b => b.addEventListener('click', () => setScene(b.dataset.sc)));
+      bindDrag(svg, el.ptP, (pt) => {
+        stopAnim();
+        if (sc === 'A') {
+          t = closestOnSegment(pt, cfgA.A, cfgA.B).tClamp;
+        } else {
+          let a = Math.atan2(pt.y - cfgB.C.y, pt.x - cfgB.C.x);
+          if (a < 0) a += Math.PI * 2;
+          t = a / (Math.PI * 2);
+        }
+        render();
+      });
+      setScene('A');
+    })();
+
+    /* ============================================================
+       模块五：随堂互动测验逻辑
+    ============================================================ */
+    (function initQuiz() {
+      const exp = [
+        '解析：由瓜豆原理“圆动成圆”，新圆半径 r\' = k·r = (1/3) × 6 = 2。',
+        '解析：在等腰直角 △OPM 中，OM = √2·OP；Q 为 OM 中点，故 OQ = (1/2)OM = (√2/2)OP，即 k = √2/2。',
+        '解析：垂足落在线段延长线上时，点到线段上动点的距离在可行线段上单调变化，最值必在较近端点处取得。'
+      ];
+      const results = {};
+      const statsEl = document.getElementById('q-stats');
+
+      function updateStats() {
+        const keys = Object.keys(results);
+        const total = keys.length;
+        const right = keys.filter(k => results[k]).length;
+        const pct = total ? Math.round((right / total) * 100) : 0;
+        statsEl.textContent = `已完成：${total} / 3 · 正确率：${pct}%`;
+      }
+
+      document.querySelectorAll('.quiz-item').forEach((item, idx) => {
+        const ans = item.dataset.ans;
+        const fb = item.querySelector('.quiz-fb');
+        item.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            item.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+            const ok = btn.dataset.o === ans;
+            btn.classList.add(ok ? 'correct' : 'wrong');
+            fb.style.display = 'block';
+            fb.style.background = ok ? '#ecfdf5' : '#fff1f2';
+            fb.style.color = ok ? '#065f46' : '#9f1239';
+            fb.innerHTML = (ok ? '<strong>✅ 回答正确！</strong>' : `<strong>❌ 回答错误，正确答案是 ${ans}。</strong>`) + exp[idx];
+            results[idx] = ok;
+            updateStats();
+          });
+        });
+      });
+
+      document.getElementById('q-reset').addEventListener('click', () => {
+        for (const k in results) delete results[k];
+        document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+        document.querySelectorAll('.quiz-fb').forEach(f => { f.style.display = 'none'; f.innerHTML = ''; });
+        updateStats();
+      });
+    })();
+  </script>
+</body>
+</html>

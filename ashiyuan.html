@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初中几何压轴专题：阿氏圆全方面精讲与动态可视化</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #ea580c;
+      --success: #059669;
+      --bg-page: #f8fafc;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-page);
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    /* 数学公式优雅排版 */
+    .math {
+      font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .math-rm {
+      font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+      font-style: normal;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.18em;
+      font-size: 0.88em;
+      line-height: 1.1;
+    }
+    .frac .num {
+      border-bottom: 1.25px solid currentColor;
+      padding: 0 0.2em 0.05em;
+    }
+    .frac .den {
+      padding: 0.08em 0.2em 0;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .sqrt-rad {
+      border-top: 1.25px solid currentColor;
+      padding: 0 0.15em;
+      margin-left: -0.05em;
+    }
+    /* SVG 交互与画布样式 */
+    .geo-svg {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      background-color: #ffffff;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .draggable-pt {
+      cursor: grab;
+      transition: r 0.15s ease;
+    }
+    .draggable-pt:active {
+      cursor: grabbing;
+    }
+    .svg-label {
+      font-family: "Times New Roman", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      pointer-events: none;
+      user-select: none;
+    }
+    .svg-text-cn {
+      font-family: 'Inter', "PingFang SC", "Microsoft YaHei", sans-serif;
+      pointer-events: none;
+      user-select: none;
+    }
+    /* 自定义滑块 */
+    input[type="range"] {
+      accent-color: #2563eb;
+    }
+    /* 折叠面板过渡 */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-800 to-blue-600 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+            <span class="math-rm text-lg">⊙</span>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+              初中几何压轴专题：阿氏圆全方面精讲与动态可视化
+            </h1>
+            <p class="text-xs text-slate-500 hidden sm:block">中考高频最值模型 · 定理溯源 · 母子相似 · 实战演练</p>
+          </div>
+        </div>
+        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1 md:pb-0 text-xs sm:text-sm font-medium">
+          <a href="#sec-1" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-blue-700 hover:bg-blue-50 whitespace-nowrap transition">1. 定理与轨迹</a>
+          <a href="#sec-2" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-blue-700 hover:bg-blue-50 whitespace-nowrap transition">2. 母子相似</a>
+          <a href="#sec-3" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-blue-700 hover:bg-blue-50 whitespace-nowrap transition">3. 最值实验室</a>
+          <a href="#sec-4" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-blue-700 hover:bg-blue-50 whitespace-nowrap transition">4. 破题法与对比</a>
+          <a href="#sec-5" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-blue-700 hover:bg-blue-50 whitespace-nowrap transition">5. 例题与自测</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容容器 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- 导语 Banner -->
+    <section class="rounded-2xl bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+      <div class="relative z-10 max-w-3xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-semibold tracking-wide mb-3">
+          中考压轴核心模型 · 加权线段最值
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-3">彻底攻克“<span class="math">PA</span> + <span class="math">k·PB</span>”型圆上动点最值</h2>
+        <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+          在初中几何最值问题中，当动点 <span class="math">P</span> 在圆（或圆弧）上运动，求带系数的线段和 <span class="math">PA</span> + <span class="math">k·PB</span> 的最小值时，直接连线无法化简。本专题将通过 <strong>4 组可拖拽动态 SVG 几何画板</strong>，带你从阿波罗尼斯圆的几何本质出发，掌握核心桥梁“母子型相似”，并练就考场四步破题绝技。
+        </p>
+      </div>
+      <!-- 装饰圆环 -->
+      <svg class="absolute right-0 top-0 h-full w-64 text-white/10 pointer-events-none hidden md:block" viewBox="0 0 200 200" fill="none">
+        <circle cx="130" cy="100" r="80" stroke="currentColor" stroke-width="2" />
+        <circle cx="130" cy="100" r="50" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" />
+        <line x1="20" y1="100" x2="195" y2="100" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </section>
+
+    <!-- ==================== 模块一：定理与轨迹探索 ==================== -->
+    <section id="sec-1" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">1</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">阿氏圆的定义与核心定理</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- 左侧文字精讲 -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-bold text-blue-900 flex items-center gap-2 text-base">
+              <span class="w-1.5 h-5 bg-blue-600 rounded-full"></span>
+              一、阿波罗尼斯圆的定义
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              平面内到两定点 <span class="math">A</span>、<span class="math">B</span> 的距离之比为常数 <span class="math">k</span>（<span class="math">k</span> &gt; 0 且 <span class="math">k</span> ≠ 1），即满足
+              <span class="inline-block px-2 py-0.5 rounded bg-blue-50 text-blue-900 font-semibold mx-1">
+                <span class="frac"><span class="num math">PA</span><span class="den math">PB</span></span> = <span class="math">k</span>
+              </span>
+              的动点 <span class="math">P</span> 的轨迹是一个圆，称为<strong>阿波罗尼斯圆</strong>（简称<strong>阿氏圆</strong>）。
+            </p>
+            <div class="text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-3">
+              <strong>特例提醒：</strong>当 <span class="math">k</span> = 1 时，<span class="math">PA</span> = <span class="math">PB</span>，动点 <span class="math">P</span> 的轨迹退化为线段 <span class="math">AB</span> 的<strong>垂直平分线</strong>。
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-bold text-blue-900 flex items-center gap-2 text-base">
+              <span class="w-1.5 h-5 bg-orange-500 rounded-full"></span>
+              二、三大核心几何性质
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex gap-2">
+                <span class="text-orange-600 font-bold">①</span>
+                <span><strong>直径端点：</strong>在线段 <span class="math">AB</span> 上取内分点 <span class="math">C</span>（<span class="frac"><span class="num math">CA</span><span class="den math">CB</span></span>=<span class="math">k</span>），在直线 <span class="math">AB</span> 延长线上取外分点 <span class="math">D</span>（<span class="frac"><span class="num math">DA</span><span class="den math">DB</span></span>=<span class="math">k</span>），则 <strong><span class="math">CD</span> 是阿氏圆的直径</strong>。</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="text-orange-600 font-bold">②</span>
+                <span><strong>角平分线与直角：</strong><span class="math">PC</span> 平分 ∠<span class="math">APB</span>，<span class="math">PD</span> 平分 ∠<span class="math">APB</span> 的外角，因此恒有 <strong>∠<span class="math">CPD</span> = 90°</strong>（直径所对圆周角为直角）。</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="text-orange-600 font-bold">③</span>
+                <span><strong>黄金数量关系：</strong>圆心 <span class="math">O</span> 与 <span class="math">A</span>、<span class="math">B</span> 共线，且 <span class="math">A</span>、<span class="math">B</span> 位于圆心同侧（一内一外），恒满足：
+                  <div class="mt-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-center font-semibold">
+                    <span class="math">OA · OB</span> = <span class="math">r</span><sup>2</sup> &nbsp;，且&nbsp;
+                    <span class="frac"><span class="num math">r</span><span class="den math">OB</span></span> =
+                    <span class="frac"><span class="num math">OA</span><span class="den math">r</span></span> = <span class="math">k</span>
+                  </div>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 右侧动态交互 SVG #1 -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold text-blue-700 uppercase tracking-wider">动态交互画板 #1</span>
+              <h4 class="font-bold text-slate-800 text-sm sm:text-base">拖动动点 <span class="math">P</span> 或调节比值 <span class="math">k</span>，验证阿氏圆轨迹</h4>
+            </div>
+            <button id="svg1-play-btn" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+              <span>▶</span> 自动运动
+            </button>
+          </div>
+
+          <!-- SVG 画布 -->
+          <div class="relative p-3">
+            <svg id="svg1" viewBox="0 0 600 380" class="geo-svg w-full h-auto rounded-xl border border-slate-100">
+              <defs>
+                <filter id="glow-orange" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <!-- 坐标基线 -->
+              <line x1="20" y1="190" x2="580" y2="190" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5" />
+              <!-- 轨迹光晕层 -->
+              <circle id="s1-circle-glow" cx="205" cy="190" r="105" fill="none" stroke="#fed7aa" stroke-width="8" opacity="0" />
+              <!-- 阿氏圆 -->
+              <circle id="s1-circle" cx="205" cy="190" r="105" fill="#eff6ff" fill-opacity="0.35" stroke="#2563eb" stroke-width="2.5" />
+              <!-- 图层组：辅助线 -->
+              <g id="s1-layer-bisector" class="hidden">
+                <line id="s1-line-pc" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3" />
+                <line id="s1-line-pd" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3" />
+                <path id="s1-right-angle" fill="none" stroke="#059669" stroke-width="1.8" />
+              </g>
+              <g id="s1-layer-radius" class="hidden">
+                <line id="s1-line-op" stroke="#7c3aed" stroke-width="2" />
+                <text id="s1-txt-r" class="svg-label" fill="#7c3aed" font-size="14">r</text>
+              </g>
+              <!-- 主连线 PA, PB -->
+              <line id="s1-line-pa" stroke="#ea580c" stroke-width="2.5" />
+              <line id="s1-line-pb" stroke="#1e3a8a" stroke-width="2.5" />
+              <!-- 线段长度标注 -->
+              <rect id="s1-bg-pa" rx="4" fill="white" fill-opacity="0.85" />
+              <text id="s1-lbl-pa" class="svg-text-cn" fill="#ea580c" font-size="12" font-weight="600" text-anchor="middle"></text>
+              <rect id="s1-bg-pb" rx="4" fill="white" fill-opacity="0.85" />
+              <text id="s1-lbl-pb" class="svg-text-cn" fill="#1e3a8a" font-size="12" font-weight="600" text-anchor="middle"></text>
+
+              <!-- 直径端点 C, D -->
+              <g id="s1-layer-cd">
+                <circle id="s1-pt-c" cx="310" cy="190" r="4.5" fill="#059669" />
+                <text x="315" y="180" class="svg-label" fill="#059669" font-size="15">C</text>
+                <circle id="s1-pt-d" cx="100" cy="190" r="4.5" fill="#059669" />
+                <text x="84" y="180" class="svg-label" fill="#059669" font-size="15">D</text>
+              </g>
+              <!-- 圆心 O -->
+              <circle cx="205" cy="190" r="4.5" fill="#2563eb" />
+              <text x="195" y="210" class="svg-label" fill="#2563eb" font-size="15">O</text>
+              <!-- 定点 A, B -->
+              <circle id="s1-pt-a" cx="257.5" cy="190" r="5.5" fill="#ea580c" stroke="white" stroke-width="1.5" />
+              <text id="s1-txt-a" x="257.5" y="212" class="svg-label" fill="#ea580c" font-size="16" text-anchor="middle">A</text>
+              <circle id="s1-pt-b" cx="415" cy="190" r="5.5" fill="#1e3a8a" stroke="white" stroke-width="1.5" />
+              <text id="s1-txt-b" x="415" y="212" class="svg-label" fill="#1e3a8a" font-size="16" text-anchor="middle">B</text>
+              <!-- 动点 P -->
+              <circle id="s1-pt-p-halo" r="14" fill="#ea580c" fill-opacity="0.18" class="pointer-events-none" />
+              <circle id="s1-pt-p" r="7.5" fill="#ea580c" stroke="white" stroke-width="2" class="draggable-pt" filter="url(#glow-orange)" />
+              <text id="s1-txt-p" class="svg-label" fill="#ea580c" font-size="17" text-anchor="middle">P</text>
+            </svg>
+          </div>
+
+          <!-- 实时数据仪表盘 -->
+          <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 grid grid-cols-3 sm:grid-cols-4 gap-2 text-center">
+            <div class="bg-white rounded-xl p-2 border border-slate-200">
+              <div class="text-[11px] text-slate-500"><span class="math">PA</span> 长度</div>
+              <div id="s1-val-pa" class="text-sm sm:text-base font-bold text-orange-600">0.00</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200">
+              <div class="text-[11px] text-slate-500"><span class="math">PB</span> 长度</div>
+              <div id="s1-val-pb" class="text-sm sm:text-base font-bold text-blue-900">0.00</div>
+            </div>
+            <div class="bg-blue-50 rounded-xl p-2 border border-blue-200">
+              <div class="text-[11px] text-blue-700 font-medium">比值 <span class="math">PA/PB</span></div>
+              <div id="s1-val-ratio" class="text-sm sm:text-base font-bold text-blue-700">0.500</div>
+            </div>
+            <div class="bg-emerald-50 rounded-xl p-2 border border-emerald-200 col-span-3 sm:col-span-1">
+              <div class="text-[11px] text-emerald-700 font-medium"><span class="math">OA·OB</span> = <span class="math">r</span>²</div>
+              <div id="s1-val-oaob" class="text-xs sm:text-sm font-bold text-emerald-700 mt-0.5">16.00 = 16.00</div>
+            </div>
+          </div>
+
+          <!-- 控制区 -->
+          <div class="p-5 space-y-4 border-t border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 flex-1">
+                <label for="s1-k-slider" class="text-xs font-semibold text-slate-700 whitespace-nowrap">
+                  比值 <span class="math">k</span> = <span id="s1-k-display" class="text-blue-700 font-bold">0.50</span>
+                </label>
+                <input id="s1-k-slider" type="range" min="0.35" max="0.85" step="0.01" value="0.50" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer" />
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-xs text-slate-500">经典比值：</span>
+                <button data-k="0.5" class="s1-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-100 text-blue-800 hover:bg-blue-200 transition">1/2</button>
+                <button data-k="0.6667" class="s1-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2/3</button>
+                <button data-k="0.6" class="s1-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3/5</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 text-xs text-slate-700 pt-1">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="s1-chk-cd" type="checkbox" checked class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>① 显示直径端点 <span class="math">C</span>、<span class="math">D</span></span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="s1-chk-bisector" type="checkbox" class="rounded text-emerald-600 focus:ring-emerald-500" />
+                <span>② 显示内外角平分线及 90°</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="s1-chk-radius" type="checkbox" class="rounded text-purple-600 focus:ring-purple-500" />
+                <span>③ 显示半径 <span class="math">OP</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块二：母子型相似核心推导 ==================== -->
+    <section id="sec-2" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-xl bg-orange-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">2</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">初中几何的核心桥梁——“母子型相似”证明</h2>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- 左侧：动态交互 SVG #2 -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-orange-600 uppercase tracking-wider">动态交互画板 #2 · 分步推导</span>
+              <div class="flex items-center gap-1.5">
+                <button data-step="1" class="s2-step-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white transition">1. 连半径</button>
+                <button data-step="2" class="s2-step-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. 取定点M</button>
+                <button data-step="3" class="s2-step-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. 证相似</button>
+                <button data-step="4" class="s2-step-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. 得转化</button>
+              </div>
+            </div>
+
+            <svg id="svg2" viewBox="0 0 580 340" class="geo-svg w-full h-auto rounded-xl border border-slate-100">
+              <!-- 圆 O -->
+              <circle cx="170" cy="175" r="110" fill="#f8fafc" stroke="#2563eb" stroke-width="2.2" />
+              <!-- 相似三角形填充层 (步骤3显示) -->
+              <polygon id="s2-tri-opb" fill="#3b82f6" fill-opacity="0.16" stroke="none" class="hidden" />
+              <polygon id="s2-tri-omp" fill="#f97316" fill-opacity="0.28" stroke="none" class="hidden" />
+              <!-- 公共角弧线 -->
+              <path id="s2-angle-o" fill="none" stroke="#dc2626" stroke-width="2.5" class="hidden" />
+              <text id="s2-angle-txt" class="svg-text-cn hidden" fill="#dc2626" font-size="12" font-weight="700">公共角</text>
+
+              <!-- 射线 OB -->
+              <line x1="170" y1="175" x2="500" y2="175" stroke="#1e3a8a" stroke-width="2.2" />
+              <!-- 半径 OP -->
+              <line id="s2-line-op" x1="170" y1="175" x2="230" y2="80" stroke="#2563eb" stroke-width="2.2" />
+              <!-- 线段 PB -->
+              <line id="s2-line-pb" stroke="#1e3a8a" stroke-width="2.5" />
+              <!-- 线段 PM (步骤2后显示) -->
+              <line id="s2-line-pm" stroke="#ea580c" stroke-width="2.5" class="hidden" />
+              <!-- 高亮线段 OM (步骤2后显示) -->
+              <line id="s2-line-om" x1="170" y1="175" x2="206.7" y2="175" stroke="#ea580c" stroke-width="4" class="hidden" />
+
+              <!-- 点 O, B, M, P -->
+              <circle cx="170" cy="175" r="4.5" fill="#2563eb" />
+              <text x="152" y="192" class="svg-label" fill="#2563eb" font-size="16">O</text>
+
+              <circle cx="500" cy="175" r="5.5" fill="#1e3a8a" stroke="white" stroke-width="1.5" />
+              <text x="500" y="198" class="svg-label" fill="#1e3a8a" font-size="16" text-anchor="middle">B</text>
+
+              <g id="s2-group-m" class="hidden">
+                <circle cx="206.7" cy="175" r="5.5" fill="#ea580c" stroke="white" stroke-width="1.5" />
+                <text x="206.7" y="198" class="svg-label" fill="#ea580c" font-size="16" text-anchor="middle">M</text>
+              </g>
+
+              <circle id="s2-pt-p-halo" r="13" fill="#ea580c" fill-opacity="0.18" class="pointer-events-none" />
+              <circle id="s2-pt-p" r="7" fill="#ea580c" stroke="white" stroke-width="2" class="draggable-pt" />
+              <text id="s2-txt-p" class="svg-label" fill="#ea580c" font-size="17" text-anchor="middle">P</text>
+
+              <!-- 步骤说明浮动标签 -->
+              <rect x="16" y="14" width="350" height="32" rx="8" fill="#1e293b" fill-opacity="0.88" />
+              <text id="s2-step-banner" x="28" y="34" class="svg-text-cn" fill="#ffffff" font-size="12.5" font-weight="500">步骤 1：连接半径 OP 与线段 OB（已知 r=3, OB=9）</text>
+            </svg>
+
+            <!-- 旋转角度滑块 -->
+            <div class="flex items-center gap-3 px-2">
+              <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">拖动圆上点 <span class="math">P</span> 或调节角度 <span class="math">θ</span>：</span>
+              <input id="s2-angle-slider" type="range" min="15" max="345" value="62" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer" />
+              <span id="s2-angle-val" class="text-xs font-bold text-blue-700 w-10 text-right">62°</span>
+            </div>
+          </div>
+
+          <!-- 右侧：推导逻辑与实时比值面板 -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-sm text-slate-700">
+              <h3 class="font-bold text-slate-900 text-base">为什么初中不考圆方程，而考“母子相似”？</h3>
+              <p class="leading-relaxed">
+                中考题往往给定 ⊙<span class="math">O</span>（半径为 <span class="math">r</span>）和圆外定点 <span class="math">B</span>，要求转化 <span class="math">k·PB</span>（其中 <span class="math">k</span> = <span class="frac"><span class="num math">r</span><span class="den math">OB</span></span> &lt; 1）。只需四步即可完成“去系数”：
+              </p>
+              <ol class="space-y-1.5 text-xs sm:text-sm list-decimal list-inside">
+                <li><strong>取定点：</strong>在射线 <span class="math">OB</span> 上取点 <span class="math">M</span>，使 <span class="math">OM = k·r</span>（即 <span class="math">OM·OB = r</span><sup>2</sup>）。</li>
+                <li><strong>找两边：</strong><span class="frac"><span class="num math">OM</span><span class="den math">OP</span></span> = <span class="frac"><span class="num math">OP</span><span class="den math">OB</span></span> = <span class="math">k</span>（因为 <span class="math">OP = r</span>）。</li>
+                <li><strong>证相似：</strong>又因公共角 ∠<span class="math">MOP</span> = ∠<span class="math">POB</span>，故 <strong class="text-blue-800">△<span class="math">OMP</span> ∽ △<span class="math">OPB</span>（SAS）</strong>。</li>
+                <li><strong>得结论：</strong><span class="frac"><span class="num math">PM</span><span class="den math">PB</span></span> = <span class="math">k</span> &rArr; <strong class="text-orange-600"><span class="math">PM</span> = <span class="math">k·PB</span></strong>！</li>
+              </ol>
+            </div>
+
+            <!-- 实时相似比验算卡片 -->
+            <div class="rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 p-4">
+              <div class="text-xs font-bold text-blue-900 mb-2.5 flex items-center justify-between">
+                <span>实时相似比验算（设 <span class="math">r</span> = 3, <span class="math">OB</span> = 9, <span class="math">OM</span> = 1）</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">恒等成立</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-white rounded-lg p-2 shadow-sm">
+                  <div class="text-xs text-slate-500"><span class="math">OM / OP</span></div>
+                  <div class="text-sm font-bold text-blue-800 mt-0.5">1 / 3 = 0.333</div>
+                </div>
+                <div class="bg-white rounded-lg p-2 shadow-sm">
+                  <div class="text-xs text-slate-500"><span class="math">OP / OB</span></div>
+                  <div class="text-sm font-bold text-blue-800 mt-0.5">3 / 9 = 0.333</div>
+                </div>
+                <div class="bg-orange-50 rounded-lg p-2 border border-orange-200 shadow-sm">
+                  <div class="text-xs text-orange-700 font-medium"><span class="math">PM / PB</span></div>
+                  <div id="s2-ratio-pmpb" class="text-sm font-bold text-orange-600 mt-0.5">0.333</div>
+                </div>
+              </div>
+              <div class="mt-2.5 text-xs text-slate-600 flex justify-between px-1">
+                <span>当前 <span class="math">PM</span> = <strong id="s2-val-pm" class="text-orange-600">0.00</strong></span>
+                <span>当前 <span class="math">PB</span> = <strong id="s2-val-pb" class="text-blue-900">0.00</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块三：中考最值实战实验室 ==================== -->
+    <section id="sec-3" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">3</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">中考最值实战实验室——求 <span class="math">PA</span> + <span class="math">k·PB</span> 的最值</h2>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- 顶部模式切换栏 -->
+        <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-mode="1" class="s3-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition">
+              模式1：经典基础题（坐标系）
+            </button>
+            <button data-mode="2" class="s3-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+              模式2：提系数进阶（Rt△背景）
+            </button>
+            <button data-mode="3" class="s3-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+              模式3：自由探索（可拖 A/B/P）
+            </button>
+          </div>
+          <!-- 进阶切换：最小值 vs 差值最大值 -->
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+            <input id="s3-diff-toggle" type="checkbox" class="rounded text-orange-600 focus:ring-orange-500" />
+            <span>进阶切换：求 |<span class="math">PA</span> − <span class="math">k·PB</span>| 最大值</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- 左侧 SVG 实验台 -->
+          <div class="lg:col-span-8 p-4 border-b lg:border-b-0 lg:border-r border-slate-200">
+            <div id="s3-problem-desc" class="mb-3 px-3.5 py-2.5 rounded-xl bg-blue-50/80 border border-blue-100 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <!-- 动态注入题目描述 -->
+            </div>
+
+            <svg id="svg3" viewBox="0 0 600 420" class="geo-svg w-full h-auto rounded-xl border border-slate-100">
+              <!-- 坐标轴 -->
+              <line id="s3-axis-x" x1="20" y1="260" x2="580" y2="260" stroke="#cbd5e1" stroke-width="1.5" />
+              <line id="s3-axis-y" x1="200" y1="20" x2="200" y2="400" stroke="#cbd5e1" stroke-width="1.5" />
+              <!-- 目标圆 -->
+              <circle id="s3-circle" cx="200" cy="260" r="80" fill="#eff6ff" fill-opacity="0.35" stroke="#2563eb" stroke-width="2.2" />
+              <!-- 理论最值连线 AM (或 MB) -->
+              <line id="s3-line-opt" stroke="#059669" stroke-width="2.2" stroke-dasharray="6 4" />
+              <!-- 反向延长线（求差值最大值时显示） -->
+              <line id="s3-line-ext" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 4" class="hidden" />
+              <!-- 原折线 A-P-B -->
+              <line id="s3-line-pa" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+              <line id="s3-line-pb" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+              <!-- 转化后折线 A-P-M (或 B-P-M) -->
+              <line id="s3-line-t1" stroke="#ea580c" stroke-width="2.8" />
+              <line id="s3-line-t2" stroke="#ea580c" stroke-width="2.8" />
+              <!-- 辅助半径与母子连线 -->
+              <line id="s3-line-op" stroke="#cbd5e1" stroke-width="1.2" />
+
+              <!-- 最值点标记 P0 -->
+              <circle id="s3-pt-p0" r="5" fill="#059669" fill-opacity="0.3" stroke="#059669" stroke-width="1.5" />
+
+              <!-- 圆心 O/C -->
+              <circle id="s3-pt-o" cx="200" cy="260" r="4" fill="#2563eb" />
+              <text id="s3-txt-o" x="184" y="278" class="svg-label" fill="#2563eb" font-size="15">O</text>
+
+              <!-- 构造定点 M -->
+              <circle id="s3-pt-m" r="5.5" fill="#059669" stroke="white" stroke-width="1.5" />
+              <text id="s3-txt-m" class="svg-label" fill="#059669" font-size="15" text-anchor="middle">M</text>
+
+              <!-- 定点 A, B -->
+              <circle id="s3-pt-a" r="6.5" fill="#1e3a8a" stroke="white" stroke-width="1.5" class="draggable-pt" />
+              <text id="s3-txt-a" class="svg-label" fill="#1e3a8a" font-size="16" text-anchor="middle">A</text>
+
+              <circle id="s3-pt-b" r="6.5" fill="#1e3a8a" stroke="white" stroke-width="1.5" class="draggable-pt" />
+              <text id="s3-txt-b" class="svg-label" fill="#1e3a8a" font-size="16" text-anchor="middle">B</text>
+
+              <!-- 动点 P -->
+              <circle id="s3-pt-p-halo" r="14" fill="#ea580c" fill-opacity="0.2" class="pointer-events-none" />
+              <circle id="s3-pt-p" r="7.5" fill="#ea580c" stroke="white" stroke-width="2" class="draggable-pt" />
+              <text id="s3-txt-p" class="svg-label" fill="#ea580c" font-size="17" text-anchor="middle">P</text>
+
+              <!-- 三点共线动态标注气泡 -->
+              <g id="s3-callout" class="hidden">
+                <rect id="s3-callout-bg" rx="8" fill="#059669" />
+                <text id="s3-callout-txt" class="svg-text-cn" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">三点共线，两点之间线段最短！</text>
+              </g>
+            </svg>
+
+            <!-- 底部操作按钮 -->
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button id="s3-play-btn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
+                  ▶ 播放动画
+                </button>
+                <button id="s3-locate-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
+                  🎯 一键定位最值点 P₀
+                </button>
+              </div>
+              <div id="s3-radius-wrap" class="hidden flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-600">半径 <span class="math">r</span> = <span id="s3-r-val" class="text-blue-700">2.0</span></span>
+                <input id="s3-r-slider" type="range" min="1.2" max="3.0" step="0.1" value="2.0" class="w-28 h-2 bg-slate-200 rounded-lg cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧实时监控面板 -->
+          <div class="lg:col-span-4 p-5 bg-slate-50/60 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <h3 class="font-bold text-slate-900 text-base border-b border-slate-200 pb-2">实时动态监控面板</h3>
+
+              <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex justify-between items-baseline">
+                  <span id="s3-expr-label" class="text-xs font-semibold text-slate-500">当前目标值 PA + 0.5·PB</span>
+                  <span id="s3-cur-val" class="text-2xl font-bold text-orange-600">0.000</span>
+                </div>
+                <div class="flex justify-between items-baseline">
+                  <span id="s3-opt-label" class="text-xs font-semibold text-emerald-700">理论最小值 AM</span>
+                  <span id="s3-opt-val" class="text-lg font-bold text-emerald-600">4.123</span>
+                </div>
+                <!-- 动态对比进度条 -->
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] text-slate-500">
+                    <span>与理论最值的差距</span>
+                    <span id="s3-diff-val" class="font-semibold text-slate-700">+0.000</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="s3-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-orange-500 rounded-full transition-all duration-75" style="width: 50%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-2 text-xs text-slate-700">
+                <div class="font-bold text-blue-900 mb-1">转化构造参数</div>
+                <div class="flex justify-between py-1 border-b border-slate-100">
+                  <span>转化系数 <span class="math">k</span></span>
+                  <span id="s3-param-k" class="font-bold text-blue-700">1/2 (0.50)</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-100">
+                  <span>构造定点 <span class="math">M</span></span>
+                  <span id="s3-param-m" class="font-bold text-emerald-700">OM = 1.00</span>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span>解析结果</span>
+                  <span id="s3-param-exact" class="font-bold text-slate-900">√17 ≈ 4.123</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 leading-relaxed">
+              <strong>操作提示：</strong>你可以直接在画布上用鼠标或手指拖动橙色动点 <span class="math">P</span>，观察折线 <span class="math">A-P-M</span> 何时拉直为一条线段！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块四：四步破题法与胡不归对比 ==================== -->
+    <section id="sec-4" class="scroll-mt-24 space-y-8">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">4</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">解题四步法、避坑指南与“阿氏圆 vs 胡不归”对比</h2>
+      </div>
+
+      <!-- 四步破题法卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 font-bold flex items-center justify-center text-sm mb-3">01</div>
+          <h3 class="font-bold text-slate-900 mb-1.5">定圆心半径</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">识别动点 <span class="math">P</span> 的轨迹是圆（或圆弧），明确标出圆心 <span class="math">O</span> 与半径 <span class="math">r</span>。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-8 h-8 rounded-lg bg-orange-100 text-orange-800 font-bold flex items-center justify-center text-sm mb-3">02</div>
+          <h3 class="font-bold text-slate-900 mb-1.5">提系数配比</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">化为 <span class="math">PA</span> + <span class="math">k·PB</span>，关键验证 <span class="math">k</span> = <span class="frac"><span class="num math">r</span><span class="den math">OB</span></span>（若 <span class="math">k</span> &gt; 1，先提公因式将大系数变小）。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-sm mb-3">03</div>
+          <h3 class="font-bold text-slate-900 mb-1.5">构母子相似</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">在射线 <span class="math">OB</span> 上取点 <span class="math">M</span> 使 <span class="math">OM·OB = r</span><sup>2</sup>，证 △<span class="math">OMP</span> ∽ △<span class="math">OPB</span>，得 <span class="math">PM = k·PB</span>。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-800 font-bold flex items-center justify-center text-sm mb-3">04</div>
+          <h3 class="font-bold text-slate-900 mb-1.5">连线求最值</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">转化为 <span class="math">PA + PM ≥ AM</span>，用勾股定理求 <span class="math">AM</span>；<strong>务必检验交点 <span class="math">P</span><sub>0</sub> 是否在圆弧上</strong>！</p>
+        </div>
+      </div>
+
+      <!-- 并排双动态 SVG #4：胡不归 vs 阿氏圆 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">动态交互画板 #4 · 终极模型辨析</span>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">胡不归模型 vs 阿氏圆模型</h3>
+          <p class="mt-1.5 text-xs sm:text-sm font-semibold text-orange-600 bg-orange-50 inline-block px-4 py-1.5 rounded-xl border border-orange-200">
+            核心口诀：动点在直线上用胡不归（三角函数作垂线），动点在圆弧上用阿氏圆（母子相似构定点）
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 左：胡不归 -->
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/50 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-blue-900 text-sm">左：胡不归模型（动点在直线上）</h4>
+              <button id="s4-hbg-opt" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition">定位最值</button>
+            </div>
+            <svg id="svg4-hbg" viewBox="0 0 420 280" class="geo-svg w-full h-auto rounded-lg border border-slate-200">
+              <!-- 直线 l -->
+              <line x1="20" y1="130" x2="400" y2="130" stroke="#2563eb" stroke-width="2.5" />
+              <text x="385" y="122" class="svg-label" fill="#2563eb" font-size="14">l</text>
+              <!-- 构造射线 (sin 30° = 0.5) -->
+              <line x1="360" y1="130" x2="100" y2="280" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" />
+              <text x="295" y="150" class="svg-text-cn" fill="#059669" font-size="11" font-weight="700">α=30° (sinα=1/2)</text>
+              <!-- 垂线 PM -->
+              <line id="hbg-pm" stroke="#ea580c" stroke-width="2.5" />
+              <line id="hbg-pa" stroke="#ea580c" stroke-width="2.5" />
+              <line id="hbg-pb" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3" />
+              <!-- 垂足 M -->
+              <circle id="hbg-pt-m" r="4.5" fill="#059669" />
+              <text id="hbg-txt-m" class="svg-label" fill="#059669" font-size="14">M</text>
+              <!-- 定点 A, B -->
+              <circle cx="110" cy="45" r="5.5" fill="#1e3a8a" />
+              <text x="110" y="32" class="svg-label" fill="#1e3a8a" font-size="15" text-anchor="middle">A</text>
+              <circle cx="360" cy="130" r="5.5" fill="#1e3a8a" />
+              <text x="365" y="118" class="svg-label" fill="#1e3a8a" font-size="15">B</text>
+              <!-- 动点 P -->
+              <circle id="hbg-pt-p" cx="220" cy="130" r="7" fill="#ea580c" stroke="white" stroke-width="2" class="draggable-pt" />
+              <text id="hbg-txt-p" x="220" y="115" class="svg-label" fill="#ea580c" font-size="16" text-anchor="middle">P</text>
+            </svg>
+            <div class="text-xs text-slate-600 flex justify-between px-1">
+              <span>构造角 <span class="math">α</span> 使 sin<span class="math">α</span> = <span class="math">k</span>，作 <span class="math">PM</span> ⊥ 射线</span>
+              <span class="font-bold text-orange-600">值: <span id="hbg-val">0.00</span></span>
+            </div>
+          </div>
+
+          <!-- 右：阿氏圆 -->
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/50 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-emerald-900 text-sm">右：阿氏圆模型（动点在圆弧上）</h4>
+              <button id="s4-acy-opt" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition">定位最值</button>
+            </div>
+            <svg id="svg4-acy" viewBox="0 0 420 280" class="geo-svg w-full h-auto rounded-lg border border-slate-200">
+              <!-- 圆 O -->
+              <circle cx="150" cy="175" r="70" fill="#eff6ff" fill-opacity="0.35" stroke="#2563eb" stroke-width="2.2" />
+              <line x1="150" y1="175" x2="290" y2="175" stroke="#cbd5e1" stroke-width="1.5" />
+              <!-- 理论连线 AM -->
+              <line x1="150" y1="35" x2="185" y2="175" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3" />
+              <!-- 折线 -->
+              <line id="acy-pa" stroke="#ea580c" stroke-width="2.5" />
+              <line id="acy-pm" stroke="#ea580c" stroke-width="2.5" />
+              <line id="acy-pb" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3" />
+              <!-- 点 O, M, A, B -->
+              <circle cx="150" cy="175" r="4" fill="#2563eb" />
+              <text x="135" y="190" class="svg-label" fill="#2563eb" font-size="14">O</text>
+              <circle cx="185" cy="175" r="5" fill="#059669" />
+              <text x="185" y="195" class="svg-label" fill="#059669" font-size="14" text-anchor="middle">M</text>
+              <circle cx="150" cy="35" r="5.5" fill="#1e3a8a" />
+              <text x="150" y="24" class="svg-label" fill="#1e3a8a" font-size="15" text-anchor="middle">A</text>
+              <circle cx="290" cy="175" r="5.5" fill="#1e3a8a" />
+              <text x="295" y="195" class="svg-label" fill="#1e3a8a" font-size="15">B</text>
+              <!-- 动点 P -->
+              <circle id="acy-pt-p" r="7" fill="#ea580c" stroke="white" stroke-width="2" class="draggable-pt" />
+              <text id="acy-txt-p" class="svg-label" fill="#ea580c" font-size="16" text-anchor="middle">P</text>
+            </svg>
+            <div class="text-xs text-slate-600 flex justify-between px-1">
+              <span>取 <span class="math">M</span> 使 <span class="math">OM·OB=r</span>²，母子相似得 <span class="math">PM=k·PB</span></span>
+              <span class="font-bold text-orange-600">值: <span id="acy-val">0.00</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 对比表格 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-3 rounded-tl-xl font-bold">对比维度</th>
+                <th class="p-3 font-bold text-blue-900">胡不归模型</th>
+                <th class="p-3 rounded-tr-xl font-bold text-emerald-900">阿氏圆模型</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">动点轨迹</td>
+                <td class="p-3 text-slate-600">直线或线段</td>
+                <td class="p-3 text-slate-600">圆或圆弧</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">转化工具</td>
+                <td class="p-3 text-slate-600">锐角三角函数（作垂线，sin<span class="math">α</span> = <span class="math">k</span>）</td>
+                <td class="p-3 text-slate-600">母子型相似（构定点 <span class="math">M</span>，<span class="math">OM·OB = r</span><sup>2</sup>）</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">最值依据</td>
+                <td class="p-3 text-slate-600">三点共线且<strong>垂线段最短</strong></td>
+                <td class="p-3 text-slate-600">三点共线且<strong>两点之间线段最短</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 四大高频易错陷阱 -->
+      <div class="bg-rose-50/70 rounded-2xl border border-rose-200 p-5 sm:p-6">
+        <h3 class="font-bold text-rose-900 text-base sm:text-lg mb-4 flex items-center gap-2">
+          <span>⚠️</span> 考场四大高频易错陷阱（避坑必看）
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="bg-white rounded-xl p-4 border border-rose-100">
+            <div class="font-bold text-rose-800 mb-1">陷阱 1：盲目转化带系数线段，未验证 <span class="math">k</span> = <span class="math">r/OB</span></div>
+            <p class="text-slate-600">例如 <span class="math">r</span>=2, <span class="math">OA</span>=4, <span class="math">OB</span>=6，求 <span class="math">PA</span>+2<span class="math">PB</span>。若强行转化 2<span class="math">PB</span> 会发现无从下手；必须先提公因式 2 化为 2(<span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="math">PA</span>+<span class="math">PB</span>)，再转化 <span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="math">PA</span>。</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-rose-100">
+            <div class="font-bold text-rose-800 mb-1">陷阱 2：混淆 <span class="math">OM = k·r</span> 与 <span class="math">OM = k·OB</span></div>
+            <p class="text-slate-600">死记公式 <strong><span class="math">OM·OB = r</span><sup>2</sup></strong>！例如 <span class="math">r</span>=2, <span class="math">OB</span>=4，则 <span class="math">OM</span> = 2<sup>2</sup>/4 = 1，绝不是 <span class="frac"><span class="num">1</span><span class="den">2</span></span>×4 = 2。</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-rose-100">
+            <div class="font-bold text-rose-800 mb-1">陷阱 3：忽略动点仅在“圆弧”上运动</div>
+            <p class="text-slate-600">若题目限定 <span class="math">P</span> 在第一象限的 1/4 圆弧上，连结 <span class="math">AM</span> 后必须检查交点 <span class="math">P</span><sub>0</sub> 是否落在该段圆弧内；若不在，最值往往在圆弧端点处取得。</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-rose-100">
+            <div class="font-bold text-rose-800 mb-1">陷阱 4：点在圆内且 <span class="math">k</span> &gt; 1 时不会“由内向外”找 <span class="math">M</span></div>
+            <p class="text-slate-600">当定点 <span class="math">B</span> 在圆内时，同样满足 <span class="math">OB·OM = r</span><sup>2</sup>，此时 <span class="math">M</span> 构造在射线 <span class="math">OB</span> 的圆外延长线上，依然是母子相似！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块五：典型例题精讲与互动小测验 ==================== -->
+    <section id="sec-5" class="scroll-mt-24 space-y-8">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-xl bg-blue-800 text-white font-bold flex items-center justify-center text-sm shadow-sm">5</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">典型中考例题精讲与互动自测</h2>
+      </div>
+
+      <!-- 2 道典型例题 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 例题 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">例题 1 · 矩形与圆弧背景</span>
+            <span class="text-xs text-slate-400">难度：★★★☆☆</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            如图，在矩形 <span class="math">ABCD</span> 中，<span class="math">AB</span> = 4，<span class="math">AD</span> = 6，以点 <span class="math">A</span> 为圆心、半径为 2 作 ⊙<span class="math">A</span>。点 <span class="math">P</span> 是 ⊙<span class="math">A</span> 上的一个动点，求 <span class="math">PB</span> + <span class="frac"><span class="num">1</span><span class="den">3</span></span><span class="math">PD</span> 的最小值。
+          </p>
+          <details class="group rounded-xl bg-amber-50 border border-amber-200 p-3">
+            <summary class="text-xs font-bold text-amber-900 cursor-pointer flex justify-between items-center">
+              <span>💡 点击查看思路提示</span>
+              <span class="group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-xs text-amber-900/90 leading-relaxed">
+              圆心为 <span class="math">A</span>，半径 <span class="math">r</span> = 2。验证系数：<span class="frac"><span class="num math">r</span><span class="den math">AD</span></span> = <span class="frac"><span class="num">2</span><span class="den">6</span></span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span>，正好匹配 <span class="frac"><span class="num">1</span><span class="den">3</span></span><span class="math">PD</span>！因此在 <span class="math">AD</span> 上取点 <span class="math">M</span> 使 <span class="math">AM·AD = r</span><sup>2</sup>。
+            </p>
+          </details>
+          <details class="group rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <summary class="text-xs font-bold text-blue-900 cursor-pointer flex justify-between items-center">
+              <span>📝 点击展开标准解题步骤</span>
+              <span class="group-open:rotate-180 transition">▼</span>
+            </summary>
+            <div class="mt-2.5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+              <p><strong>解：</strong>在边 <span class="math">AD</span> 上取点 <span class="math">M</span>，使 <span class="math">AM</span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span>（满足 <span class="math">AM·AD</span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span>×6 = 4 = <span class="math">r</span><sup>2</sup>）。</p>
+              <p>连接 <span class="math">AP</span>、<span class="math">PM</span>。在 △<span class="math">APM</span> 与 △<span class="math">ADP</span> 中，</p>
+              <p>∵ <span class="frac"><span class="num math">AM</span><span class="den math">AP</span></span> = <span class="frac"><span class="num math">AP</span><span class="den math">AD</span></span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span>，且 ∠<span class="math">MAP</span> = ∠<span class="math">PAD</span>，</p>
+              <p>∴ △<span class="math">APM</span> ∽ △<span class="math">ADP</span>（SAS），故 <span class="math">PM</span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span><span class="math">PD</span>。</p>
+              <p>∴ <span class="math">PB</span> + <span class="frac"><span class="num">1</span><span class="den">3</span></span><span class="math">PD</span> = <span class="math">PB + PM ≥ BM</span>。</p>
+              <p>在 Rt△<span class="math">ABM</span> 中，<span class="math">BM</span> = <span class="sqrt">√<span class="sqrt-rad">4<sup>2</sup> + (2/3)<sup>2</sup></span></span> = <span class="frac"><span class="num">2√37</span><span class="den">3</span></span>。</p>
+              <p class="font-bold text-emerald-700">答：最小值为 <span class="frac"><span class="num">2√37</span><span class="den">3</span></span>。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 例题 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 text-xs font-bold">例题 2 · 提系数综合压轴</span>
+            <span class="text-xs text-slate-400">难度：★★★★☆</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            在平面直角坐标系中，⊙<span class="math">O</span> 的半径为 3，点 <span class="math">A</span>(0, 5)，点 <span class="math">B</span>(4, 0)，点 <span class="math">P</span> 是 ⊙<span class="math">O</span> 上一动点，求 3<span class="math">PA</span> + 5<span class="math">PB</span> 的最小值。
+          </p>
+          <details class="group rounded-xl bg-amber-50 border border-amber-200 p-3">
+            <summary class="text-xs font-bold text-amber-900 cursor-pointer flex justify-between items-center">
+              <span>💡 点击查看思路提示</span>
+              <span class="group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-xs text-amber-900/90 leading-relaxed">
+              两项都有系数！先提较大系数 5，化为 5(<span class="frac"><span class="num">3</span><span class="den">5</span></span><span class="math">PA + PB</span>)。检查比值：<span class="frac"><span class="num math">r</span><span class="den math">OA</span></span> = <span class="frac"><span class="num">3</span><span class="den">5</span></span>，完美吻合！
+            </p>
+          </details>
+          <details class="group rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <summary class="text-xs font-bold text-blue-900 cursor-pointer flex justify-between items-center">
+              <span>📝 点击展开标准解题步骤</span>
+              <span class="group-open:rotate-180 transition">▼</span>
+            </summary>
+            <div class="mt-2.5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+              <p><strong>解：</strong>原式 = 5(<span class="frac"><span class="num">3</span><span class="den">5</span></span><span class="math">PA + PB</span>)。</p>
+              <p>在 <span class="math">OA</span> 上取点 <span class="math">M</span>(0, <span class="frac"><span class="num">9</span><span class="den">5</span></span>)，满足 <span class="math">OM·OA</span> = <span class="frac"><span class="num">9</span><span class="den">5</span></span>×5 = 9 = <span class="math">r</span><sup>2</sup>。</p>
+              <p>由母子相似 △<span class="math">OMP</span> ∽ △<span class="math">OPA</span>，得 <span class="math">PM</span> = <span class="frac"><span class="num">3</span><span class="den">5</span></span><span class="math">PA</span>。</p>
+              <p>∴ 原式 = 5(<span class="math">PM + PB</span>) ≥ 5<span class="math">BM</span>。</p>
+              <p>在 Rt△<span class="math">OBM</span> 中，<span class="math">BM</span> = <span class="sqrt">√<span class="sqrt-rad">4<sup>2</sup> + (9/5)<sup>2</sup></span></span> = <span class="frac"><span class="num">√481</span><span class="den">5</span></span>。</p>
+              <p class="font-bold text-emerald-700">答：最小值为 5 × <span class="frac"><span class="num">√481</span><span class="den">5</span></span> = √481。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 互动小测验（3道选择题） -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base sm:text-lg">随堂互动小测验（即时批改）</h3>
+            <p class="text-xs text-slate-500">点击选项即可查看对错反馈与详细解析</p>
+          </div>
+          <span id="quiz-score" class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-bold">已完成：0 / 3</span>
+        </div>
+
+        <div id="quiz-container" class="space-y-5">
+          <!-- Q1 -->
+          <div class="quiz-item p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3" data-ans="B">
+            <p class="text-sm font-semibold text-slate-900">
+              1. 已知 ⊙<span class="math">O</span> 的半径为 4，圆外定点 <span class="math">B</span> 满足 <span class="math">OB</span> = 10，动点 <span class="math">P</span> 在 ⊙<span class="math">O</span> 上。为了将 <span class="frac"><span class="num">2</span><span class="den">5</span></span><span class="math">PB</span> 转化为 <span class="math">PM</span>，应在射线 <span class="math">OB</span> 上取点 <span class="math">M</span>，使 <span class="math">OM</span> 等于（ &nbsp;&nbsp; ）
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button data-opt="A" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">A. 2</button>
+              <button data-opt="B" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">B. 1.6</button>
+              <button data-opt="C" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">C. 4</button>
+              <button data-opt="D" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">D. 2.5</button>
+            </div>
+            <div class="quiz-fb hidden text-xs p-3 rounded-lg"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="quiz-item p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3" data-ans="C">
+            <p class="text-sm font-semibold text-slate-900">
+              2. 已知 ⊙<span class="math">O</span> 半径 <span class="math">r</span> = 2，<span class="math">OA</span> = 6，<span class="math">OB</span> = 5，<span class="math">P</span> 在 ⊙<span class="math">O</span> 上，求 <span class="math">PA</span> + 3<span class="math">PB</span> 的最小值时，正确的第一步转化策略是（ &nbsp;&nbsp; ）
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button data-opt="A" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">A. 直接在 OB 上找点 M 转化 3PB</button>
+              <button data-opt="B" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">B. 直接在 OA 上找点 M 转化 PA</button>
+              <button data-opt="C" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">C. 提公因式 3 化为 3(1/3 PA + PB)，在 OA 上找 M</button>
+              <button data-opt="D" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">D. 使用胡不归模型作垂线转化</button>
+            </div>
+            <div class="quiz-fb hidden text-xs p-3 rounded-lg"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="quiz-item p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3" data-ans="A">
+            <p class="text-sm font-semibold text-slate-900">
+              3. 关于“胡不归”与“阿氏圆”模型的区别，下列说法<strong>正确</strong>的是（ &nbsp;&nbsp; ）
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button data-opt="A" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">A. 动点在直线上用胡不归，在圆弧上用阿氏圆</button>
+              <button data-opt="B" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">B. 两个模型都必须用锐角三角函数作垂线</button>
+              <button data-opt="C" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">C. 阿氏圆中 k=1 时轨迹仍是一个圆</button>
+              <button data-opt="D" class="quiz-opt px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium hover:border-blue-400 transition text-left">D. 两个模型都不需要考虑动点的运动范围</button>
+            </div>
+            <div class="quiz-fb hidden text-xs p-3 rounded-lg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    初中几何压轴专题 · 阿氏圆动态可视化交互教学网页 · 纯原生 SVG &amp; JS 驱动
+  </footer>
+
+  <!-- ==================== 交互与几何引擎脚本 ==================== -->
+  <script>
+    // 通用工具：将鼠标/触屏事件坐标转换为 SVG viewBox 坐标
+    function getSvgPoint(svg, evt) {
+      const rect = svg.getBoundingClientRect();
+      const vb = svg.viewBox.baseVal;
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * vb.width,
+        y: ((clientY - rect.top) / rect.height) * vb.height
+      };
+    }
+
+    function dist(x1, y1, x2, y2) {
+      return Math.hypot(x2 - x1, y2 - y1);
+    }
+
+    // 通用拖拽绑定
+    function makeDraggable(svg, el, onMove) {
+      let dragging = false;
+      const start = (e) => {
+        e.preventDefault();
+        dragging = true;
+      };
+      const move = (e) => {
+        if (!dragging) return;
+        e.preventDefault();
+        onMove(getSvgPoint(svg, e));
+      };
+      const end = () => { dragging = false; };
+
+      el.addEventListener('pointerdown', start);
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      el.addEventListener('touchstart', start, { passive: false });
+      window.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    /* ============================================================
+       模块一：动态 SVG #1（阿氏圆定义与性质）
+    ============================================================ */
+    (function initSVG1() {
+      const svg = document.getElementById('svg1');
+      const Ox = 205, Oy = 190, R = 105; // 对应数学半径 r = 4 (1单位 = 26.25px)
+      const scale = R / 4;
+      let k = 0.50;
+      let angle = -Math.PI / 3;
+      let playing = false;
+      let rafId = null;
+
+      const el = {
+        ptA: document.getElementById('s1-pt-a'),
+        txtA: document.getElementById('s1-txt-a'),
+        ptB: document.getElementById('s1-pt-b'),
+        txtB: document.getElementById('s1-txt-b'),
+        ptP: document.getElementById('s1-pt-p'),
+        ptPHalo: document.getElementById('s1-pt-p-halo'),
+        txtP: document.getElementById('s1-txt-p'),
+        linePA: document.getElementById('s1-line-pa'),
+        linePB: document.getElementById('s1-line-pb'),
+        lblPA: document.getElementById('s1-lbl-pa'),
+        bgPA: document.getElementById('s1-bg-pa'),
+        lblPB: document.getElementById('s1-lbl-pb'),
+        bgPB: document.getElementById('s1-bg-pb'),
+        linePC: document.getElementById('s1-line-pc'),
+        linePD: document.getElementById('s1-line-pd'),
+        rightAngle: document.getElementById('s1-right-angle'),
+        lineOP: document.getElementById('s1-line-op'),
+        txtR: document.getElementById('s1-txt-r'),
+        valPA: document.getElementById('s1-val-pa'),
+        valPB: document.getElementById('s1-val-pb'),
+        valRatio: document.getElementById('s1-val-ratio'),
+        valOAOB: document.getElementById('s1-val-oaob'),
+        kSlider: document.getElementById('s1-k-slider'),
+        kDisplay: document.getElementById('s1-k-display'),
+        playBtn: document.getElementById('svg1-play-btn'),
+        glow: document.getElementById('s1-circle-glow')
+      };
+
+      function render() {
+        // OA = k * R, OB = R / k
+        const Ax = Ox + k * R, Ay = Oy;
+        const Bx = Ox + R / k, By = Oy;
+        const Px = Ox + R * Math.cos(angle);
+        const Py = Oy + R * Math.sin(angle);
+        const Cx = Ox + R, Cy = Oy;
+        const Dx = Ox - R, Dy = Oy;
+
+        el.ptA.setAttribute('cx', Ax); el.txtA.setAttribute('x', Ax);
+        el.ptB.setAttribute('cx', Bx); el.txtB.setAttribute('x', Bx);
+
+        el.ptP.setAttribute('cx', Px); el.ptP.setAttribute('cy', Py);
+        el.ptPHalo.setAttribute('cx', Px); el.ptPHalo.setAttribute('cy', Py);
+        const lx = Ox + (R + 20) * Math.cos(angle);
+        const ly = Oy + (R + 20) * Math.sin(angle) + 5;
+        el.txtP.setAttribute('x', lx); el.txtP.setAttribute('y', ly);
+
+        // PA, PB 连线
+        el.linePA.setAttribute('x1', Px); el.linePA.setAttribute('y1', Py);
+        el.linePA.setAttribute('x2', Ax); el.linePA.setAttribute('y2', Ay);
+        el.linePB.setAttribute('x1', Px); el.linePB.setAttribute('y1', Py);
+        el.linePB.setAttribute('x2', Bx); el.linePB.setAttribute('y2', By);
+
+        const lenPA = dist(Px, Py, Ax, Ay) / scale;
+        const lenPB = dist(Px, Py, Bx, By) / scale;
+
+        // 线段中点标签
+        const mPAx = (Px + Ax) / 2, mPAy = (Py + Ay) / 2;
+        el.lblPA.setAttribute('x', mPAx); el.lblPA.setAttribute('y', mPAy + 4);
+        el.lblPA.textContent = lenPA.toFixed(2);
+        el.bgPA.setAttribute('x', mPAx - 18); el.bgPA.setAttribute('y', mPAy - 8);
+        el.bgPA.setAttribute('width', 36); el.bgPA.setAttribute('height', 16);
+
+        const mPBx = (Px + Bx) / 2, mPBy = (Py + By) / 2;
+        el.lblPB.setAttribute('x', mPBx); el.lblPB.setAttribute('y', mPBy + 4);
+        el.lblPB.textContent = lenPB.toFixed(2);
+        el.bgPB.setAttribute('x', mPBx - 18); el.bgPB.setAttribute('y', mPBy - 8);
+        el.bgPB.setAttribute('width', 36); el.bgPB.setAttribute('height', 16);
+
+        // 内外角平分线 PC, PD 与直角符号
+        el.linePC.setAttribute('x1', Px); el.linePC.setAttribute('y1', Py);
+        el.linePC.setAttribute('x2', Cx); el.linePC.setAttribute('y2', Cy);
+        el.linePD.setAttribute('x1', Px); el.linePD.setAttribute('y1', Py);
+        el.linePD.setAttribute('x2', Dx); el.linePD.setAttribute('y2', Dy);
+
+        const dPC = dist(Px, Py, Cx, Cy), dPD = dist(Px, Py, Dx, Dy);
+        if (dPC > 15 && dPD > 15) {
+          const s = 12;
+          const ux = (Cx - Px) / dPC * s, uy = (Cy - Py) / dPC * s;
+          const vx = (Dx - Px) / dPD * s, vy = (Dy - Py) / dPD * s;
+          el.rightAngle.setAttribute('d', `M ${Px + ux} ${Py + uy} L ${Px + ux + vx} ${Py + uy + vy} L ${Px + vx} ${Py + vy}`);
+        } else {
+          el.rightAngle.setAttribute('d', '');
+        }
+
+        // 半径 OP
+        el.lineOP.setAttribute('x1', Ox); el.lineOP.setAttribute('y1', Oy);
+        el.lineOP.setAttribute('x2', Px); el.lineOP.setAttribute('y2', Py);
+        el.txtR.setAttribute('x', (Ox + Px) / 2 - 8);
+        el.txtR.setAttribute('y', (Oy + Py) / 2 - 6);
+
+        // 仪表盘
+        el.valPA.textContent = lenPA.toFixed(2);
+        el.valPB.textContent = lenPB.toFixed(2);
+        el.valRatio.textContent = (lenPA / lenPB).toFixed(3);
+        const oaMath = (k * R) / scale;
+        const obMath = (R / k) / scale;
+        el.valOAOB.textContent = `${(oaMath * obMath).toFixed(2)} = 16.00`;
+      }
+
+      makeDraggable(svg, el.ptP, (pt) => {
+        angle = Math.atan2(pt.y - Oy, pt.x - Ox);
+        render();
+      });
+
+      el.kSlider.addEventListener('input', (e) => {
+        k = parseFloat(e.target.value);
+        el.kDisplay.textContent = k.toFixed(2);
+        render();
+      });
+
+      document.querySelectorAll('.s1-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          k = parseFloat(btn.dataset.k);
+          el.kSlider.value = k.toFixed(2);
+          el.kDisplay.textContent = k.toFixed(2);
+          render();
+        });
+      });
+
+      document.getElementById('s1-chk-cd').addEventListener('change', (e) => {
+        document.getElementById('s1-layer-cd').classList.toggle('hidden', !e.target.checked);
+      });
+      document.getElementById('s1-chk-bisector').addEventListener('change', (e) => {
+        document.getElementById('s1-layer-bisector').classList.toggle('hidden', !e.target.checked);
+      });
+      document.getElementById('s1-chk-radius').addEventListener('change', (e) => {
+        document.getElementById('s1-layer-radius').classList.toggle('hidden', !e.target.checked);
+      });
+
+      function tick() {
+        if (!playing) return;
+        angle -= 0.015;
+        render();
+        rafId = requestAnimationFrame(tick);
+      }
+      el.playBtn.addEventListener('click', () => {
+        playing = !playing;
+        el.playBtn.innerHTML = playing ? '<span>⏸</span> 暂停运动' : '<span>▶</span> 自动运动';
+        el.glow.setAttribute('opacity', playing ? '0.65' : '0');
+        if (playing) tick();
+        else cancelAnimationFrame(rafId);
+      });
+
+      render();
+    })();
+
+    /* ============================================================
+       模块二：动态 SVG #2（母子型相似分步推导）
+    ============================================================ */
+    (function initSVG2() {
+      const svg = document.getElementById('svg2');
+      const Ox = 170, Oy = 175, R = 110; // 数学 r = 3, OB = 9, OM = 1
+      const Bx = 500, By = 175;
+      const Mx = Ox + R / 3, My = 175; // 206.67
+      const scale = R / 3;
+      let deg = 62;
+      let step = 1;
+
+      const el = {
+        ptP: document.getElementById('s2-pt-p'),
+        ptPHalo: document.getElementById('s2-pt-p-halo'),
+        txtP: document.getElementById('s2-txt-p'),
+        lineOP: document.getElementById('s2-line-op'),
+        linePB: document.getElementById('s2-line-pb'),
+        linePM: document.getElementById('s2-line-pm'),
+        lineOM: document.getElementById('s2-line-om'),
+        groupM: document.getElementById('s2-group-m'),
+        triOPB: document.getElementById('s2-tri-opb'),
+        triOMP: document.getElementById('s2-tri-omp'),
+        angleO: document.getElementById('s2-angle-o'),
+        angleTxt: document.getElementById('s2-angle-txt'),
+        banner: document.getElementById('s2-step-banner'),
+        slider: document.getElementById('s2-angle-slider'),
+        angleVal: document.getElementById('s2-angle-val'),
+        valPM: document.getElementById('s2-val-pm'),
+        valPB: document.getElementById('s2-val-pb'),
+        ratioPMPB: document.getElementById('s2-ratio-pmpb')
+      };
+
+      const banners = {
+        1: '步骤 1：连接半径 OP 与线段 OB（已知 r=3, OB=9, k=1/3）',
+        2: '步骤 2：在 OB 上截取定点 M，使 OM·OB = r²（即 OM = 1）',
+        3: '步骤 3：高亮 △OMP(橙) 与 △OPB(蓝)，两边成比例且夹角相等',
+        4: '步骤 4：由 △OMP ∽ △OPB，直接得出 PM = (1/3)·PB！'
+      };
+
+      function render() {
+        const rad = (-deg * Math.PI) / 180;
+        const Px = Ox + R * Math.cos(rad);
+        const Py = Oy + R * Math.sin(rad);
+
+        el.ptP.setAttribute('cx', Px); el.ptP.setAttribute('cy', Py);
+        el.ptPHalo.setAttribute('cx', Px); el.ptPHalo.setAttribute('cy', Py);
+        el.txtP.setAttribute('x', Ox + (R + 18) * Math.cos(rad));
+        el.txtP.setAttribute('y', Oy + (R + 18) * Math.sin(rad) + 5);
+
+        el.lineOP.setAttribute('x2', Px); el.lineOP.setAttribute('y2', Py);
+        el.linePB.setAttribute('x1', Px); el.linePB.setAttribute('y1', Py);
+        el.linePB.setAttribute('x2', Bx); el.linePB.setAttribute('y2', By);
+        el.linePM.setAttribute('x1', Px); el.linePM.setAttribute('y1', Py);
+        el.linePM.setAttribute('x2', Mx); el.linePM.setAttribute('y2', My);
+
+        el.triOPB.setAttribute('points', `${Ox},${Oy} ${Px},${Py} ${Bx},${By}`);
+        el.triOMP.setAttribute('points', `${Ox},${Oy} ${Mx},${My} ${Px},${Py}`);
+
+        // 公共角弧线
+        const ar = 26;
+        const ax = Ox + ar * Math.cos(rad), ay = Oy + ar * Math.sin(rad);
+        const sweep = deg < 180 ? 0 : 1;
+        el.angleO.setAttribute('d', `M ${Ox + ar} ${Oy} A ${ar} ${ar} 0 0 ${sweep} ${ax} ${ay}`);
+        el.angleTxt.setAttribute('x', Ox + 30);
+        el.angleTxt.setAttribute('y', deg < 180 ? Oy - 12 : Oy + 22);
+
+        // 控制各步骤显隐
+        el.groupM.classList.toggle('hidden', step < 2);
+        el.lineOM.classList.toggle('hidden', step < 2);
+        el.linePM.classList.toggle('hidden', step < 2);
+        el.triOPB.classList.toggle('hidden', step < 3);
+        el.triOMP.classList.toggle('hidden', step < 3);
+        el.angleO.classList.toggle('hidden', step < 3);
+        el.angleTxt.classList.toggle('hidden', step < 3);
+
+        el.linePM.setAttribute('stroke-width', step === 4 ? '4' : '2.5');
+        el.linePB.setAttribute('stroke-width', step === 4 ? '3.5' : '2.2');
+        el.banner.textContent = banners[step];
+
+        const lenPM = dist(Px, Py, Mx, My) / scale;
+        const lenPB = dist(Px, Py, Bx, By) / scale;
+        el.valPM.textContent = lenPM.toFixed(2);
+        el.valPB.textContent = lenPB.toFixed(2);
+        el.ratioPMPB.textContent = (lenPM / lenPB).toFixed(3);
+      }
+
+      document.querySelectorAll('.s2-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          step = parseInt(btn.dataset.step, 10);
+          document.querySelectorAll('.s2-step-btn').forEach(b => {
+            const active = parseInt(b.dataset.step, 10) === step;
+            b.className = active
+              ? 's2-step-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white transition'
+              : 's2-step-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          });
+          render();
+        });
+      });
+
+      el.slider.addEventListener('input', (e) => {
+        deg = parseInt(e.target.value, 10);
+        el.angleVal.textContent = deg + '°';
+        render();
+      });
+
+      makeDraggable(svg, el.ptP, (pt) => {
+        let a = -Math.atan2(pt.y - Oy, pt.x - Ox) * (180 / Math.PI);
+        if (a < 0) a += 360;
+        deg = Math.max(15, Math.min(345, Math.round(a)));
+        el.slider.value = deg;
+        el.angleVal.textContent = deg + '°';
+        render();
+      });
+
+      render();
+    })();
+
+    /* ============================================================
+       模块三：动态 SVG #3（中考最值实战实验室）
+    ============================================================ */
+    (function initSVG3() {
+      const svg = document.getElementById('svg3');
+      const Ox = 200, Oy = 260, unit = 45; // 1数学单位 = 45px
+      let mode = 1;
+      let isDiffMode = false;
+      let rMath = 2.0;
+      let A = { x: 0, y: 4 };
+      let B = { x: 4, y: 0 };
+      let pAngle = Math.PI / 4; // 数学坐标系逆时针角度
+      let playing = false;
+      let rafId = null;
+
+      const el = {
+        desc: document.getElementById('s3-problem-desc'),
+        circle: document.getElementById('s3-circle'),
+        ptA: document.getElementById('s3-pt-a'), txtA: document.getElementById('s3-txt-a'),
+        ptB: document.getElementById('s3-pt-b'), txtB: document.getElementById('s3-txt-b'),
+        ptM: document.getElementById('s3-pt-m'), txtM: document.getElementById('s3-txt-m'),
+        ptP: document.getElementById('s3-pt-p'), ptPHalo: document.getElementById('s3-pt-p-halo'), txtP: document.getElementById('s3-txt-p'),
+        ptP0: document.getElementById('s3-pt-p0'),
+        txtO: document.getElementById('s3-txt-o'),
+        linePA: document.getElementById('s3-line-pa'),
+        linePB: document.getElementById('s3-line-pb'),
+        lineT1: document.getElementById('s3-line-t1'),
+        lineT2: document.getElementById('s3-line-t2'),
+        lineOpt: document.getElementById('s3-line-opt'),
+        lineExt: document.getElementById('s3-line-ext'),
+        lineOP: document.getElementById('s3-line-op'),
+        callout: document.getElementById('s3-callout'),
+        calloutBg: document.getElementById('s3-callout-bg'),
+        calloutTxt: document.getElementById('s3-callout-txt'),
+        exprLabel: document.getElementById('s3-expr-label'),
+        curVal: document.getElementById('s3-cur-val'),
+        optLabel: document.getElementById('s3-opt-label'),
+        optVal: document.getElementById('s3-opt-val'),
+        diffVal: document.getElementById('s3-diff-val'),
+        bar: document.getElementById('s3-progress-bar'),
+        paramK: document.getElementById('s3-param-k'),
+        paramM: document.getElementById('s3-param-m'),
+        paramExact: document.getElementById('s3-param-exact'),
+        rWrap: document.getElementById('s3-radius-wrap'),
+        rSlider: document.getElementById('s3-r-slider'),
+        rVal: document.getElementById('s3-r-val'),
+        playBtn: document.getElementById('s3-play-btn'),
+        locateBtn: document.getElementById('s3-locate-btn'),
+        diffToggle: document.getElementById('s3-diff-toggle')
+      };
+
+      const toSvg = (pt) => ({ x: Ox + pt.x * unit, y: Oy - pt.y * unit });
+
+      function getMathState() {
+        // 模式2：Rt△背景，OA=4, OB=6, r=2，求 PA + 2PB = 2(0.5 PA + PB)，故在 OA 上取 M
+        const scaleFactor = mode === 2 ? 2 : 1;
+        const targetPt = mode === 2 ? A : B; // 构造 M 所在的射线端点
+        const otherPt = mode === 2 ? B : A;  // 另一端点
+        const dTarget = Math.hypot(targetPt.x, targetPt.y);
+        const k = rMath / dTarget;
+        const om = (rMath * rMath) / dTarget;
+        const M = { x: (targetPt.x / dTarget) * om, y: (targetPt.y / dTarget) * om };
+        const P = { x: rMath * Math.cos(pAngle), y: rMath * Math.sin(pAngle) };
+
+        const dPA = dist(P.x, P.y, A.x, A.y);
+        const dPB = dist(P.x, P.y, B.x, B.y);
+        const dOtherM = dist(otherPt.x, otherPt.y, M.x, M.y);
+
+        // 求最值点 P0（线段 otherPt-M 与圆交点，或反向延长线交点）
+        // 参数方程：M + t * (otherPt - M)，求 |M + t*u|^2 = r^2
+        const ux = otherPt.x - M.x, uy = otherPt.y - M.y;
+        const a = ux * ux + uy * uy;
+        const b = 2 * (M.x * ux + M.y * uy);
+        const c = M.x * M.x + M.y * M.y - rMath * rMath;
+        const disc = Math.max(0, b * b - 4 * a * c);
+        const t1 = (-b + Math.sqrt(disc)) / (2 * a); // t > 0，在 M->otherPt 方向（最小值点）
+        const t2 = (-b - Math.sqrt(disc)) / (2 * a); // t < 0，反向延长线（差值最大值点）
+        const tOpt = isDiffMode ? t2 : t1;
+        const P0 = { x: M.x + tOpt * ux, y: M.y + tOpt * uy };
+
+        let curVal, optVal;
+        if (!isDiffMode) {
+          curVal = mode === 2 ? (dPA + 2 * dPB) : (dPA + k * dPB);
+          optVal = scaleFactor * dOtherM;
+        } else {
+          curVal = mode === 2 ? Math.abs(2 * dPB - dPA) : Math.abs(dPA - k * dPB);
+          optVal = scaleFactor * dOtherM;
+        }
+
+        return { scaleFactor, targetPt, otherPt, k, om, M, P, P0, curVal, optVal, dOtherM };
+      }
+
+      function render() {
+        const st = getMathState();
+        const sA = toSvg(A), sB = toSvg(B), sM = toSvg(st.M), sP = toSvg(st.P), sP0 = toSvg(st.P0);
+        const sOther = toSvg(st.otherPt);
+
+        el.circle.setAttribute('r', rMath * unit);
+        el.txtO.textContent = mode === 2 ? 'C' : 'O';
+
+        el.ptA.setAttribute('cx', sA.x); el.ptA.setAttribute('cy', sA.y);
+        el.txtA.setAttribute('x', sA.x - 14); el.txtA.setAttribute('y', sA.y - 10);
+        el.ptB.setAttribute('cx', sB.x); el.ptB.setAttribute('cy', sB.y);
+        el.txtB.setAttribute('x', sB.x + 12); el.txtB.setAttribute('y', sB.y + 20);
+        el.ptM.setAttribute('cx', sM.x); el.ptM.setAttribute('cy', sM.y);
+        el.txtM.setAttribute('x', sM.x + (mode === 2 ? -16 : 0));
+        el.txtM.setAttribute('y', sM.y + (mode === 2 ? 5 : 20));
+
+        el.ptP.setAttribute('cx', sP.x); el.ptP.setAttribute('cy', sP.y);
+        el.ptPHalo.setAttribute('cx', sP.x); el.ptPHalo.setAttribute('cy', sP.y);
+        el.txtP.setAttribute('x', Ox + (rMath * unit + 18) * Math.cos(pAngle));
+        el.txtP.setAttribute('y', Oy - (rMath * unit + 18) * Math.sin(pAngle) + 5);
+
+        el.ptP0.setAttribute('cx', sP0.x); el.ptP0.setAttribute('cy', sP0.y);
+
+        // 原折线与转化折线
+        el.linePA.setAttribute('x1', sP.x); el.linePA.setAttribute('y1', sP.y);
+        el.linePA.setAttribute('x2', sA.x); el.linePA.setAttribute('y2', sA.y);
+        el.linePB.setAttribute('x1', sP.x); el.linePB.setAttribute('y1', sP.y);
+        el.linePB.setAttribute('x2', sB.x); el.linePB.setAttribute('y2', sB.y);
+
+        el.lineT1.setAttribute('x1', sP.x); el.lineT1.setAttribute('y1', sP.y);
+        el.lineT1.setAttribute('x2', sOther.x); el.lineT1.setAttribute('y2', sOther.y);
+        el.lineT2.setAttribute('x1', sP.x); el.lineT2.setAttribute('y1', sP.y);
+        el.lineT2.setAttribute('x2', sM.x); el.lineT2.setAttribute('y2', sM.y);
+
+        el.lineOpt.setAttribute('x1', sOther.x); el.lineOpt.setAttribute('y1', sOther.y);
+        el.lineOpt.setAttribute('x2', sM.x); el.lineOpt.setAttribute('y2', sM.y);
+
+        el.lineExt.classList.toggle('hidden', !isDiffMode);
+        if (isDiffMode) {
+          el.lineExt.setAttribute('x1', sM.x); el.lineExt.setAttribute('y1', sM.y);
+          el.lineExt.setAttribute('x2', sP0.x); el.lineExt.setAttribute('y2', sP0.y);
+        }
+
+        el.lineOP.setAttribute('x1', Ox); el.lineOP.setAttribute('y1', Oy);
+        el.lineOP.setAttribute('x2', sP.x); el.lineOP.setAttribute('y2', sP.y);
+
+        // 监控数据更新
+        const kStr = mode === 1 ? '1/2' : (mode === 2 ? '1/2' : st.k.toFixed(2));
+        if (!isDiffMode) {
+          el.exprLabel.textContent = mode === 2 ? '当前值 PA + 2PB' : `当前值 PA + ${kStr}·PB`;
+          el.optLabel.textContent = mode === 2 ? '理论最小值 2·MB' : '理论最小值 AM';
+        } else {
+          el.exprLabel.textContent = mode === 2 ? '当前值 |2PB − PA|' : `当前值 |PA − ${kStr}·PB|`;
+          el.optLabel.textContent = mode === 2 ? '理论最大值 2·MB' : '理论最大值 AM';
+        }
+
+        el.curVal.textContent = st.curVal.toFixed(3);
+        el.optVal.textContent = st.optVal.toFixed(3);
+
+        const diff = Math.abs(st.curVal - st.optVal);
+        el.diffVal.textContent = (isDiffMode ? '-' : '+') + diff.toFixed(3);
+        const pct = Math.min(100, Math.max(4, (diff / (st.optVal * 0.6)) * 100));
+        el.bar.style.width = (isDiffMode ? (100 - pct) : pct) + '%';
+
+        // 三点共线提示气泡
+        const isAtOpt = diff < 0.03;
+        el.callout.classList.toggle('hidden', !isAtOpt);
+        if (isAtOpt) {
+          const cx = Math.min(480, Math.max(120, sP0.x));
+          const cy = Math.max(36, sP0.y - 28);
+          el.calloutTxt.textContent = isDiffMode ? '三点共线，两边之差最大！' : '三点共线，两点之间线段最短！';
+          el.calloutTxt.setAttribute('x', cx); el.calloutTxt.setAttribute('y', cy);
+          el.calloutBg.setAttribute('x', cx - 95); el.calloutBg.setAttribute('y', cy - 16);
+          el.calloutBg.setAttribute('width', 190); el.calloutBg.setAttribute('height', 24);
+        }
+
+        el.paramK.textContent = `${kStr} (${st.k.toFixed(2)})`;
+        el.paramM.textContent = mode === 2 ? `CM = ${st.om.toFixed(2)}` : `OM = ${st.om.toFixed(2)}`;
+        if (mode === 1) el.paramExact.textContent = '√17 ≈ 4.123';
+        else if (mode === 2) el.paramExact.textContent = '2√37 ≈ 12.166';
+        else el.paramExact.textContent = st.optVal.toFixed(3);
+      }
+
+      function setMode(m) {
+        mode = m;
+        document.querySelectorAll('.s3-mode-btn').forEach(b => {
+          const active = parseInt(b.dataset.mode, 10) === m;
+          b.className = active
+            ? 's3-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition'
+            : 's3-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition';
+        });
+        el.rWrap.classList.toggle('hidden', m !== 3);
+
+        if (m === 1) {
+          rMath = 2.0; A = { x: 0, y: 4 }; B = { x: 4, y: 0 }; pAngle = 0.9;
+          el.desc.innerHTML = '<strong>模式 1（经典基础）：</strong>⊙<span class="math">O</span> 半径 <span class="math">r</span>=2，<span class="math">A</span>(0,4)，<span class="math">B</span>(4,0)，<span class="math">P</span> 在 ⊙<span class="math">O</span> 上，求 <span class="math">PA</span> + <span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="math">PB</span> 的最值。构造 <span class="math">M</span>(1,0) 得 <span class="math">PM</span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="math">PB</span>。';
+        } else if (m === 2) {
+          rMath = 2.0; A = { x: 0, y: 4 }; B = { x: 6, y: 0 }; pAngle = 0.5;
+          el.desc.innerHTML = '<strong>模式 2（提系数进阶）：</strong>Rt△ 中 ∠<span class="math">C</span>=90°，<span class="math">CA</span>=4，<span class="math">CB</span>=6，⊙<span class="math">C</span> 半径 <span class="math">r</span>=2，求 <span class="math">PA</span> + 2<span class="math">PB</span> = 2(<span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="math">PA</span> + <span class="math">PB</span>) 的最值。在 <span class="math">CA</span> 上取 <span class="math">M</span> 使 <span class="math">CM</span>=1。';
+        } else {
+          rMath = 2.0; A = { x: -1.5, y: 4.2 }; B = { x: 4.5, y: 1.0 }; pAngle = 0.7;
+          el.rSlider.value = 2.0; el.rVal.textContent = '2.0';
+          el.desc.innerHTML = '<strong>模式 3（自由探索）：</strong>可直接拖动定点 <span class="math">A</span>、<span class="math">B</span> 和动点 <span class="math">P</span>，并滑动调节半径 <span class="math">r</span>，系统将自动按 <span class="math">OM·OB = r</span><sup>2</sup> 计算定点 <span class="math">M</span>。';
+        }
+        render();
+      }
+
+      document.querySelectorAll('.s3-mode-btn').forEach(b => {
+        b.addEventListener('click', () => setMode(parseInt(b.dataset.mode, 10)));
+      });
+
+      el.diffToggle.addEventListener('change', (e) => {
+        isDiffMode = e.target.checked;
+        render();
+      });
+
+      el.rSlider.addEventListener('input', (e) => {
+        rMath = parseFloat(e.target.value);
+        el.rVal.textContent = rMath.toFixed(1);
+        render();
+      });
+
+      makeDraggable(svg, el.ptP, (pt) => {
+        pAngle = Math.atan2(Oy - pt.y, pt.x - Ox);
+        render();
+      });
+
+      makeDraggable(svg, el.ptA, (pt) => {
+        if (mode !== 3) return;
+        A.x = Math.max(-3.5, Math.min(7.5, (pt.x - Ox) / unit));
+        A.y = Math.max(-2.5, Math.min(4.8, (Oy - pt.y) / unit));
+        render();
+      });
+
+      makeDraggable(svg, el.ptB, (pt) => {
+        if (mode !== 3) return;
+        const nx = (pt.x - Ox) / unit, ny = (Oy - pt.y) / unit;
+        if (Math.hypot(nx, ny) > rMath + 0.5) {
+          B.x = Math.max(-3.5, Math.min(7.5, nx));
+          B.y = Math.max(-2.5, Math.min(4.8, ny));
+          render();
+        }
+      });
+
+      // 一键平滑定位最值点 P0
+      el.locateBtn.addEventListener('click', () => {
+        playing = false;
+        el.playBtn.textContent = '▶ 播放动画';
+        cancelAnimationFrame(rafId);
+        const st = getMathState();
+        const targetAngle = Math.atan2(st.P0.y, st.P0.x);
+        let diff = targetAngle - pAngle;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+        while (diff < -Math.PI) diff += 2 * Math.PI;
+        const startAngle = pAngle;
+        const startTime = performance.now();
+        const dur = 450;
+        function anim(now) {
+          const t = Math.min(1, (now - startTime) / dur);
+          const ease = 1 - Math.pow(1 - t, 3);
+          pAngle = startAngle + diff * ease;
+          render();
+          if (t < 1) requestAnimationFrame(anim);
+        }
+        requestAnimationFrame(anim);
+      });
+
+      function tick() {
+        if (!playing) return;
+        pAngle += 0.018;
+        render();
+        rafId = requestAnimationFrame(tick);
+      }
+      el.playBtn.addEventListener('click', () => {
+        playing = !playing;
+        el.playBtn.textContent = playing ? '⏸ 暂停动画' : '▶ 播放动画';
+        if (playing) tick();
+        else cancelAnimationFrame(rafId);
+      });
+
+      setMode(1);
+    })();
+
+    /* ============================================================
+       模块四：动态 SVG #4（胡不归 vs 阿氏圆并排对比）
+    ============================================================ */
+    (function initSVG4() {
+      // 1. 胡不归
+      const svgH = document.getElementById('svg4-hbg');
+      const Ax = 110, Ay = 45, Bx = 360, By = 130;
+      let px = 220;
+      const elH = {
+        ptP: document.getElementById('hbg-pt-p'),
+        txtP: document.getElementById('hbg-txt-p'),
+        ptM: document.getElementById('hbg-pt-m'),
+        txtM: document.getElementById('hbg-txt-m'),
+        pa: document.getElementById('hbg-pa'),
+        pm: document.getElementById('hbg-pm'),
+        pb: document.getElementById('hbg-pb'),
+        val: document.getElementById('hbg-val')
+      };
+      // 射线方向：从 B(360, 130) 向左下方 30°，单位向量 (-cos30, sin30) = (-0.866, 0.5)
+      const ux = -Math.cos(Math.PI / 6), uy = Math.sin(Math.PI / 6);
+      function renderHbg() {
+        const py = 130;
+        const proj = (px - Bx) * ux + (py - By) * uy;
+        const mx = Bx + proj * ux, my = By + proj * uy;
+
+        elH.ptP.setAttribute('cx', px); elH.txtP.setAttribute('x', px);
+        elH.ptM.setAttribute('cx', mx); elH.ptM.setAttribute('cy', my);
+        elH.txtM.setAttribute('x', mx - 14); elH.txtM.setAttribute('y', my + 16);
+
+        elH.pa.setAttribute('x1', Ax); elH.pa.setAttribute('y1', Ay);
+        elH.pa.setAttribute('x2', px); elH.pa.setAttribute('y2', py);
+        elH.pm.setAttribute('x1', px); elH.pm.setAttribute('y1', py);
+        elH.pm.setAttribute('x2', mx); elH.pm.setAttribute('y2', my);
+        elH.pb.setAttribute('x1', px); elH.pb.setAttribute('y1', py);
+        elH.pb.setAttribute('x2', Bx); elH.pb.setAttribute('y2', By);
+
+        const total = (dist(Ax, Ay, px, py) + dist(px, py, mx, my)) / 40;
+        elH.val.textContent = total.toFixed(2);
+      }
+      makeDraggable(svgH, elH.ptP, (pt) => {
+        px = Math.max(50, Math.min(340, pt.x));
+        renderHbg();
+      });
+      document.getElementById('s4-hbg-opt').addEventListener('click', () => {
+        // 过 A 作射线垂线与 y=130 的交点：法向量 (-uy, ux) = (-0.5, -0.866)
+        // 从 A(110, 45) 沿 (0.5, 0.866) 到 y=130: t = (130-45)/0.866
+        px = Ax + ((130 - Ay) / Math.cos(Math.PI / 6)) * Math.sin(Math.PI / 6);
+        renderHbg();
+      });
+      renderHbg();
+
+      // 2. 阿氏圆
+      const svgA = document.getElementById('svg4-acy');
+      const Ox = 150, Oy = 175, R = 70;
+      const aX = 150, aY = 35, bX = 290, bY = 175, mX = 185, mY = 175;
+      let ang = -Math.PI / 4;
+      const elA = {
+        ptP: document.getElementById('acy-pt-p'),
+        txtP: document.getElementById('acy-txt-p'),
+        pa: document.getElementById('acy-pa'),
+        pm: document.getElementById('acy-pm'),
+        pb: document.getElementById('acy-pb'),
+        val: document.getElementById('acy-val')
+      };
+      function renderAcy() {
+        const pX = Ox + R * Math.cos(ang), pY = Oy + R * Math.sin(ang);
+        elA.ptP.setAttribute('cx', pX); elA.ptP.setAttribute('cy', pY);
+        elA.txtP.setAttribute('x', Ox + (R + 16) * Math.cos(ang));
+        elA.txtP.setAttribute('y', Oy + (R + 16) * Math.sin(ang) + 5);
+        elA.pa.setAttribute('x1', aX); elA.pa.setAttribute('y1', aY);
+        elA.pa.setAttribute('x2', pX); elA.pa.setAttribute('y2', pY);
+        elA.pm.setAttribute('x1', pX); elA.pm.setAttribute('y1', pY);
+        elA.pm.setAttribute('x2', mX); elA.pm.setAttribute('y2', mY);
+        elA.pb.setAttribute('x1', pX); elA.pb.setAttribute('y1', pY);
+        elA.pb.setAttribute('x2', bX); elA.pb.setAttribute('y2', bY);
+        const total = (dist(aX, aY, pX, pY) + dist(pX, pY, mX, mY)) / 35;
+        elA.val.textContent = total.toFixed(2);
+      }
+      makeDraggable(svgA, elA.ptP, (pt) => {
+        ang = Math.atan2(pt.y - Oy, pt.x - Ox);
+        renderAcy();
+      });
+      document.getElementById('s4-acy-opt').addEventListener('click', () => {
+        // 线段 AM 与圆交点
+        const ux = aX - mX, uy = aY - mY;
+        const dx = mX - Ox, dy = mY - Oy;
+        const a = ux * ux + uy * uy, b = 2 * (dx * ux + dy * uy), c = dx * dx + dy * dy - R * R;
+        const t = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+        ang = Math.atan2(mY + t * uy - Oy, mX + t * ux - Ox);
+        renderAcy();
+      });
+      renderAcy();
+    })();
+
+    /* ============================================================
+       模块五：互动小测验逻辑
+    ============================================================ */
+    (function initQuiz() {
+      const explanations = [
+        '解析：由黄金公式 OM·OB = r²，得 OM = 4² / 10 = 16 / 10 = 1.6。',
+        '解析：直接看 3PB 系数大于 1，且 r/OA = 2/6 = 1/3，故先提公因式 3 化为 3(1/3 PA + PB)，在 OA 上取点 M 即可。',
+        '解析：动点在直线上用胡不归（作垂线），在圆弧上用阿氏圆（母子相似）；k=1 时轨迹为垂直平分线，且必须检验动点范围。'
+      ];
+      let answered = new Set();
+      document.querySelectorAll('.quiz-item').forEach((item, idx) => {
+        const correct = item.dataset.ans;
+        const fb = item.querySelector('.quiz-fb');
+        item.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pick = btn.dataset.opt;
+            item.querySelectorAll('.quiz-opt').forEach(b => {
+              b.classList.remove('bg-emerald-50', 'border-emerald-500', 'text-emerald-800', 'bg-rose-50', 'border-rose-500', 'text-rose-800');
+            });
+            const isRight = pick === correct;
+            btn.classList.add(
+              isRight ? 'bg-emerald-50' : 'bg-rose-50',
+              isRight ? 'border-emerald-500' : 'border-rose-500',
+              isRight ? 'text-emerald-800' : 'text-rose-800'
+            );
+            fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-rose-50', 'text-rose-800');
+            fb.classList.add(isRight ? 'bg-emerald-50' : 'bg-rose-50', isRight ? 'text-emerald-800' : 'text-rose-800');
+            fb.innerHTML = (isRight ? '<strong>✅ 回答正确！</strong>' : `<strong>❌ 回答错误，正确答案是 ${correct}。</strong>`) + explanations[idx];
+            answered.add(idx);
+            document.getElementById('quiz-score').textContent = `已完成：${answered.size} / 3`;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
